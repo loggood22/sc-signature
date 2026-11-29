@@ -1,0 +1,7 @@
+<ActionProfiles>
+  <actionmap name="synthetic_ship">
+    <action name="v_open_all_doors"><rebind input="kb1_mouse4"/></action>
+    <action name="v_close_all_doors"><rebind input="kb1_mouse5"/></action>
+    <action name="v_unlock_all_doors"><rebind input="kb1_insert"/></action>
+  </actionmap>
+</ActionProfiles>

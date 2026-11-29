@@ -1,0 +1,12 @@
+# build outputs and local machine settings
+build/
+.gradle/
+.kotlin/
+local.properties
+*.apk
+captures/
+.idea/
+*.iml
+# RSI Fankit assets are supplied by the owner and are NOT distributed (see ../README.md).
+# The build copies them from ../ios/FankitBundle/fankit into build/ only; never commit a copy here.
+app/src/main/assets/fankit/

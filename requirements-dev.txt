@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=7
+grpcio-tools>=1.80.1        # only to regenerate the telemetry stubs (tools/descriptor_to_proto.py)
+pyobjc-framework-Vision; sys_platform == "darwin"   # OCR tests on a Mac

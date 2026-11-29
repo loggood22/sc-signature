@@ -1,0 +1,5 @@
+{
+  "type": "command",
+  "action": "v_lights",
+  "id": 7
+}

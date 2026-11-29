@@ -1,0 +1,45 @@
+{
+ "_about": "pairing v2 test vectors (docs/PROTOCOL.md); made by tools/make_pairing_vectors.py",
+ "alphabet": "0123456789ABCDEFGHJKMNPQRSTVWXYZ",
+ "cases": [
+  {
+   "code": "K7QM4XRT",
+   "device_nonce": "ffeeddccbbaa99887766554433221100",
+   "device_proof": "da13cdd2acd4cb788302e0ab3c36ed320d1b71b5d92ad37d9065ae9f5db7b5fc",
+   "fp": "3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f",
+   "key": "ea33df07c9381b2d40f80ac03535d300d8c07f6f8bd76417c704dd69390b4412",
+   "server_nonce": "00112233445566778899aabbccddeeff",
+   "server_proof": "cd98b7a8fc52b44b368e1d0b074fb7a8d1bccd71b76a92a555b891e591dbe9c0",
+   "typed": "K7QM-4XRT"
+  },
+  {
+   "code": "K7QM4XRT",
+   "device_nonce": "ffeeddccbbaa99887766554433221100",
+   "device_proof": "da13cdd2acd4cb788302e0ab3c36ed320d1b71b5d92ad37d9065ae9f5db7b5fc",
+   "fp": "3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f",
+   "key": "ea33df07c9381b2d40f80ac03535d300d8c07f6f8bd76417c704dd69390b4412",
+   "server_nonce": "00112233445566778899aabbccddeeff",
+   "server_proof": "cd98b7a8fc52b44b368e1d0b074fb7a8d1bccd71b76a92a555b891e591dbe9c0",
+   "typed": "k7qm 4xrt"
+  },
+  {
+   "code": "00111ZZZ",
+   "device_nonce": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+   "device_proof": "ba79afbfb10feb639c01e48cafd21be5cfde11a0dae5c20edc2a6b5e5e20cd0e",
+   "fp": "a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0",
+   "key": "f9410fb68bb4f65e1f700631fe55248bc0cfbcb813e7b98ad58902b9ad776068",
+   "server_nonce": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+   "server_proof": "a0b4df094ffe1a6f562cfc9270b03a8fa464da2d3bca923821a0cba1324afc80",
+   "typed": "0O1IL-ZZZ"
+  }
+ ],
+ "iterations": 100000,
+ "not_codes": [
+  "",
+  "1234567",
+  "123456789",
+  "UUUU-UUUU",
+  "ABCD-123!"
+ ],
+ "salt_prefix": "scsig-pair-v2:"
+}

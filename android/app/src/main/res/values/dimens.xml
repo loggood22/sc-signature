@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ship → Weapons: the PWR / RDY / GRP columns (ON / OFF, YES / NO) -->
+    <dimen name="weapon_cell">46dp</dimen>
+</resources>

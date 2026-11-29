@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "source": "synthetic",
+  "context": "ship",
+  "frames": {
+    "vehicle": {
+      "state": {
+        "name": "Cutlass Black",
+        "class_name": "DRAK_Cutlass_Black_100000001",
+        "manufacturer_name": "Drake",
+        "display_name": "Cutlass Black",
+        "flight": {
+          "instruments": {
+            "speed": 123.0,
+            "in_space": true
+          }
+        }
+      }
+    }
+  },
+  "age": {
+    "vehicle": 0.0
+  },
+  "events": []
+}

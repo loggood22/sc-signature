@@ -1,0 +1,71 @@
+name: "sc/game/telemetry/v1/api.proto"
+package: "sc.game.telemetry.v1"
+dependency: "sc/game/telemetry/v1/types.proto"
+message_type {
+  name: "TelemetryStreamRequest"
+}
+message_type {
+  name: "TelemetryStreamResponse"
+  field {
+    name: "vehicle"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.VehicleFrame"
+  }
+  field {
+    name: "weapons"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.WeaponsFrame"
+  }
+  field {
+    name: "events"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.EventsFrame"
+  }
+  field {
+    name: "actor"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.ActorFrame"
+  }
+  field {
+    name: "force_feedback"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.ForceFeedbackFrame"
+  }
+  field {
+    name: "turret"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.TurretFrame"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+service {
+  name: "GameTelemetryService"
+  method {
+    name: "TelemetryStream"
+    input_type: ".sc.game.telemetry.v1.TelemetryStreamRequest"
+    output_type: ".sc.game.telemetry.v1.TelemetryStreamResponse"
+    options {
+    }
+    server_streaming: true
+  }
+}
+syntax: "proto3"

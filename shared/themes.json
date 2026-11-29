@@ -1,0 +1,656 @@
+{
+ "_about": "Dashboard themes for every client (iOS and Android). One entry = one theme. Custom palettes and shapes take inspiration from each manufacturer's brand mood. Cockpit styling is enabled only for visually verified themes; all others keep it off.",
+ "version": 1,
+ "themes": [
+  {
+   "id": "default",
+   "name": "Default",
+   "mood": "Neutral graphite, quiet",
+   "aliases": [],
+   "class_prefixes": [],
+   "bg": "#101214",
+   "panel": "#171A1D",
+   "line": "#2C3136",
+   "text": "#ECECEC",
+   "dim": "#8D949B",
+   "accent": "#A9C7E3",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "rounded",
+    "size": 8.0
+   },
+   "line_width": 1.0,
+   "spacing": 14.0,
+   "design": "default",
+   "width": "standard",
+   "weight": "semibold",
+   "uppercase": true,
+   "tracking": 1.2,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "aegis",
+   "name": "Aegis Dynamics",
+   "mood": "Military, strict, dense",
+   "aliases": [
+    "aegis"
+   ],
+   "class_prefixes": [
+    "AEGS_"
+   ],
+   "bg": "#0D1115",
+   "panel": "#131A20",
+   "line": "#2A3743",
+   "text": "#E4ECF2",
+   "dim": "#7F8F9C",
+   "accent": "#7FB6E0",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "sharp",
+    "size": 0.0
+   },
+   "line_width": 1.0,
+   "spacing": 10.0,
+   "design": "default",
+   "width": "condensed",
+   "weight": "bold",
+   "uppercase": true,
+   "tracking": 1.6,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "anvil",
+   "name": "Anvil Aerospace",
+   "mood": "Military aviation, curves and circles",
+   "aliases": [
+    "anvil"
+   ],
+   "class_prefixes": [
+    "ANVL_"
+   ],
+   "bg": "#0E120F",
+   "panel": "#151B16",
+   "line": "#2D3A2F",
+   "text": "#E6EEE4",
+   "dim": "#86958A",
+   "accent": "#B4D39A",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "rounded",
+    "size": 14.0
+   },
+   "line_width": 1.5,
+   "spacing": 12.0,
+   "design": "default",
+   "width": "standard",
+   "weight": "semibold",
+   "uppercase": true,
+   "tracking": 1.2,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "aopoa",
+   "name": "Aopoa",
+   "mood": "Xi'an: hexagonal, light and precise",
+   "aliases": [
+    "aopoa"
+   ],
+   "class_prefixes": [
+    "XNAA_",
+    "XIAN_"
+   ],
+   "bg": "#0A1414",
+   "panel": "#10201F",
+   "line": "#1F3B38",
+   "text": "#E2F4EF",
+   "dim": "#7FA39B",
+   "accent": "#6FD8BA",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "chamfer",
+    "size": 12.0
+   },
+   "line_width": 1.0,
+   "spacing": 16.0,
+   "design": "default",
+   "width": "expanded",
+   "weight": "light",
+   "uppercase": true,
+   "tracking": 2.2,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "argo",
+   "name": "Argo Astronautics",
+   "mood": "Utilitarian work vehicles, orange UI",
+   "aliases": [
+    "argo"
+   ],
+   "class_prefixes": [
+    "ARGO_"
+   ],
+   "bg": "#0C0C0C",
+   "panel": "#161412",
+   "line": "#3A2E22",
+   "text": "#F2ECE4",
+   "dim": "#9C8F82",
+   "accent": "#FF9F45",
+   "caution": "#FFE08A",
+   "alert": "#FF7A6B",
+   "corner": {
+    "kind": "sharp",
+    "size": 0.0
+   },
+   "line_width": 2.0,
+   "spacing": 11.0,
+   "design": "default",
+   "width": "condensed",
+   "weight": "heavy",
+   "uppercase": true,
+   "tracking": 1.4,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "banu",
+   "name": "Banu",
+   "mood": "Traders' eclectic warmth",
+   "aliases": [
+    "banu"
+   ],
+   "class_prefixes": [
+    "BANU_"
+   ],
+   "bg": "#14100C",
+   "panel": "#1D1712",
+   "line": "#3E3024",
+   "text": "#F3E9DC",
+   "dim": "#A69380",
+   "accent": "#E0A86A",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "rounded",
+    "size": 18.0
+   },
+   "line_width": 1.5,
+   "spacing": 15.0,
+   "design": "rounded",
+   "width": "standard",
+   "weight": "semibold",
+   "uppercase": false,
+   "tracking": 0.4,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "cnou",
+   "name": "Consolidated Outland",
+   "mood": "Ambitious upstart: sleek, quick",
+   "aliases": [
+    "consolidated",
+    "outland",
+    "cnou"
+   ],
+   "class_prefixes": [
+    "CNOU_"
+   ],
+   "bg": "#0E1317",
+   "panel": "#141B21",
+   "line": "#26343F",
+   "text": "#E8F1F7",
+   "dim": "#84979F",
+   "accent": "#5CCBF2",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "rounded",
+    "size": 10.0
+   },
+   "line_width": 1.0,
+   "spacing": 13.0,
+   "design": "default",
+   "width": "standard",
+   "weight": "bold",
+   "uppercase": true,
+   "tracking": 0.8,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "crusader",
+   "name": "Crusader Industries",
+   "mood": "Large civil transports: calm and airy",
+   "aliases": [
+    "crusader"
+   ],
+   "class_prefixes": [
+    "CRUS_"
+   ],
+   "bg": "#0E1219",
+   "panel": "#141A24",
+   "line": "#293446",
+   "text": "#EDF2FA",
+   "dim": "#8C98AD",
+   "accent": "#BCD4F5",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "rounded",
+    "size": 6.0
+   },
+   "line_width": 1.0,
+   "spacing": 18.0,
+   "design": "default",
+   "width": "standard",
+   "weight": "light",
+   "uppercase": false,
+   "tracking": 0.3,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "drake",
+   "name": "Drake Interplanetary",
+   "mood": "Rough industrial: robust and geometric",
+   "aliases": [
+    "drake"
+   ],
+   "class_prefixes": [
+    "DRAK_"
+   ],
+   "bg": "#11100D",
+   "panel": "#1A1813",
+   "line": "#3D3724",
+   "text": "#F0EBDD",
+   "dim": "#9E9679",
+   "accent": "#E9BD36",
+   "caution": "#F7E08B",
+   "alert": "#FF7F66",
+   "corner": {
+    "kind": "chamfer",
+    "size": 8.0
+   },
+   "line_width": 2.5,
+   "spacing": 10.0,
+   "design": "monospaced",
+   "width": "standard",
+   "weight": "heavy",
+   "uppercase": true,
+   "tracking": 0.6,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "esperia",
+   "name": "Esperia",
+   "mood": "Conservative restorer of alien hulls",
+   "aliases": [
+    "esperia"
+   ],
+   "class_prefixes": [
+    "ESPR_"
+   ],
+   "bg": "#130F10",
+   "panel": "#1B1617",
+   "line": "#3A2C2E",
+   "text": "#F2E8E6",
+   "dim": "#A38F8C",
+   "accent": "#D9A3A0",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "chamfer",
+    "size": 10.0
+   },
+   "line_width": 1.0,
+   "spacing": 15.0,
+   "design": "serif",
+   "width": "standard",
+   "weight": "medium",
+   "uppercase": false,
+   "tracking": 0.4,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "gatac",
+   "name": "Gatac Manufacture",
+   "mood": "From the Hyun cockpit: lavender neon, slanted tags",
+   "aliases": [
+    "gatac"
+   ],
+   "class_prefixes": [
+    "GAMA_",
+    "GATAC_"
+   ],
+   "bg": "#110E1E",
+   "panel": "#1C1834",
+   "line": "#4A4285",
+   "text": "#F1EEFF",
+   "dim": "#A59DD6",
+   "accent": "#AD9FFF",
+   "caution": "#FFD27A",
+   "alert": "#FF4D6A",
+   "corner": {
+    "kind": "chamfer",
+    "size": 10.0
+   },
+   "line_width": 1.0,
+   "spacing": 14.0,
+   "design": "rounded",
+   "width": "standard",
+   "weight": "semibold",
+   "uppercase": true,
+   "tracking": 2.0,
+   "font": "Quicksand",
+   "slant": 10,
+   "segmented": true,
+   "chevrons": true,
+   "glow": true,
+   "verified": true
+  },
+  {
+   "id": "greycat",
+   "name": "Greycat Industrial",
+   "mood": "Clean, functional, safety first",
+   "aliases": [
+    "greycat"
+   ],
+   "class_prefixes": [
+    "GRIN_"
+   ],
+   "bg": "#111213",
+   "panel": "#18191B",
+   "line": "#33363A",
+   "text": "#EDEDE8",
+   "dim": "#95968F",
+   "accent": "#DCD66A",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "rounded",
+    "size": 4.0
+   },
+   "line_width": 1.5,
+   "spacing": 12.0,
+   "design": "default",
+   "width": "standard",
+   "weight": "bold",
+   "uppercase": true,
+   "tracking": 1.0,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "kruger",
+   "name": "Kruger Intergalactic",
+   "mood": "Precision craft, retro-futurist silver",
+   "aliases": [
+    "kruger"
+   ],
+   "class_prefixes": [
+    "KRIG_"
+   ],
+   "bg": "#101215",
+   "panel": "#171A1F",
+   "line": "#323842",
+   "text": "#F2F4F7",
+   "dim": "#98A0AB",
+   "accent": "#D9DEE5",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "sharp",
+    "size": 0.0
+   },
+   "line_width": 0.75,
+   "spacing": 14.0,
+   "design": "default",
+   "width": "expanded",
+   "weight": "regular",
+   "uppercase": true,
+   "tracking": 2.6,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "misc",
+   "name": "MISC",
+   "mood": "Industrial, practical, orderly",
+   "aliases": [
+    "misc",
+    "musashi"
+   ],
+   "class_prefixes": [
+    "MISC_"
+   ],
+   "bg": "#0E1311",
+   "panel": "#141B18",
+   "line": "#283832",
+   "text": "#E6F0EC",
+   "dim": "#84988F",
+   "accent": "#66C7A5",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "rounded",
+    "size": 6.0
+   },
+   "line_width": 1.25,
+   "spacing": 12.0,
+   "design": "default",
+   "width": "standard",
+   "weight": "semibold",
+   "uppercase": true,
+   "tracking": 1.0,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "mirai",
+   "name": "Mirai",
+   "mood": "Performance and speed",
+   "aliases": [
+    "mirai"
+   ],
+   "class_prefixes": [
+    "MRAI_"
+   ],
+   "bg": "#0B0D14",
+   "panel": "#11141F",
+   "line": "#262C46",
+   "text": "#EAEDFA",
+   "dim": "#8A90B0",
+   "accent": "#8A98FF",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "chamfer",
+    "size": 16.0
+   },
+   "line_width": 1.5,
+   "spacing": 12.0,
+   "design": "default",
+   "width": "expanded",
+   "weight": "heavy",
+   "uppercase": true,
+   "tracking": 1.4,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "origin",
+   "name": "Origin Jumpworks",
+   "mood": "Luxury, minimal, refined lines",
+   "aliases": [
+    "origin"
+   ],
+   "class_prefixes": [
+    "ORIG_"
+   ],
+   "bg": "#0E0E0F",
+   "panel": "#151516",
+   "line": "#2A2928",
+   "text": "#F4F1EC",
+   "dim": "#9C978F",
+   "accent": "#E8D6B5",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "rounded",
+    "size": 2.0
+   },
+   "line_width": 0.75,
+   "spacing": 15.0,
+   "design": "default",
+   "width": "standard",
+   "weight": "ultraLight",
+   "uppercase": false,
+   "tracking": 0.6,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "rsi",
+   "name": "Roberts Space Industries",
+   "mood": "Classic, dependable",
+   "aliases": [
+    "roberts",
+    "rsi"
+   ],
+   "class_prefixes": [
+    "RSI_"
+   ],
+   "bg": "#0B1118",
+   "panel": "#111A24",
+   "line": "#243446",
+   "text": "#E8F0F8",
+   "dim": "#8496AA",
+   "accent": "#6AB0EE",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "rounded",
+    "size": 5.0
+   },
+   "line_width": 1.25,
+   "spacing": 13.0,
+   "design": "default",
+   "width": "standard",
+   "weight": "semibold",
+   "uppercase": true,
+   "tracking": 1.1,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  },
+  {
+   "id": "tumbril",
+   "name": "Tumbril Land Systems",
+   "mood": "Rugged field equipment",
+   "aliases": [
+    "tumbril"
+   ],
+   "class_prefixes": [
+    "TMBL_"
+   ],
+   "bg": "#12130F",
+   "panel": "#1A1C16",
+   "line": "#3A3C2C",
+   "text": "#EEEDE2",
+   "dim": "#9E9C84",
+   "accent": "#CDB882",
+   "caution": "#F2C14E",
+   "alert": "#FF6B5E",
+   "corner": {
+    "kind": "rounded",
+    "size": 3.0
+   },
+   "line_width": 2.0,
+   "spacing": 11.0,
+   "design": "monospaced",
+   "width": "condensed",
+   "weight": "bold",
+   "uppercase": true,
+   "tracking": 0.8,
+   "font": null,
+   "slant": 0,
+   "segmented": false,
+   "chevrons": false,
+   "glow": false,
+   "verified": false
+  }
+ ]
+}

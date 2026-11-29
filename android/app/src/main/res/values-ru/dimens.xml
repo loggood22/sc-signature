@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- «ВЫКЛ» is wider than «OFF»: the column grows so the word stays on one line -->
+    <dimen name="weapon_cell">56dp</dimen>
+</resources>

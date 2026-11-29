@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SC Signature mark: radar scope, sweep arm and one contact. Original drawing; no Fankit asset. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M54,54 L25.74,49.02 A28.70,28.70 0 0,1 54.00,25.30 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="sweep" android:centerX="54" android:centerY="54">
+                <item android:offset="0" android:color="#0046D6E6"/>
+                <item android:offset="0.527" android:color="#0046D6E6"/>
+                <item android:offset="0.75" android:color="#9946D6E6"/>
+                <item android:offset="0.7501" android:color="#0046D6E6"/>
+                <item android:offset="1" android:color="#0046D6E6"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#6E46D6E6" android:strokeWidth="1.80" android:pathData="M38.42,54.00 a15.58,15.58 0 1,0 31.16,0 a15.58,15.58 0 1,0 -31.16,0 Z"/>
+    <path android:strokeColor="#FF46D6E6" android:strokeWidth="4.51" android:pathData="M25.30,54.00 a28.70,28.70 0 1,0 57.40,0 a28.70,28.70 0 1,0 -57.40,0 Z"/>
+    <path android:strokeColor="#FF46D6E6" android:strokeWidth="3.69" android:pathData="M54,54 L54,28.01"/>
+    <path android:fillColor="#FF46D6E6" android:pathData="M49.90,54.00 a4.10,4.10 0 1,0 8.20,0 a4.10,4.10 0 1,0 -8.20,0 Z"/>
+    <path android:strokeColor="#96FFB230" android:strokeWidth="1.80" android:pathData="M34.07,39.41 a9.33,9.33 0 1,0 18.66,0 a9.33,9.33 0 1,0 -18.66,0 Z"/>
+    <path android:fillColor="#FFFFB230" android:pathData="M38.07,39.41 a5.33,5.33 0 1,0 10.66,0 a5.33,5.33 0 1,0 -10.66,0 Z"/>
+</vector>

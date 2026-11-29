@@ -1,0 +1,7 @@
+{
+  "type": "command_result",
+  "action": "v_lights",
+  "id": 7,
+  "ok": false,
+  "reason": "control from tablet is off on the PC"
+}

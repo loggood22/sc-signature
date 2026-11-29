@@ -1,0 +1,1133 @@
+name: "sc/game/telemetry/v1/types.proto"
+package: "sc.game.telemetry.v1"
+message_type {
+  name: "Availability"
+  field {
+    name: "enabled"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "active"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+}
+message_type {
+  name: "Gauge"
+  field {
+    name: "current"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "max"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+}
+message_type {
+  name: "VehicleDoorState"
+  field {
+    name: "open_state"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleDoorState.DoorOpenState"
+  }
+  field {
+    name: "lock_state"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleDoorState.DoorLockState"
+  }
+  enum_type {
+    name: "DoorOpenState"
+    value {
+      name: "DOOR_OPEN_STATE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "DOOR_OPEN_STATE_OPENED"
+      number: 1
+    }
+    value {
+      name: "DOOR_OPEN_STATE_CLOSED"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "DoorLockState"
+    value {
+      name: "DOOR_LOCK_STATE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "DOOR_LOCK_STATE_UNLOCKED"
+      number: 1
+    }
+    value {
+      name: "DOOR_LOCK_STATE_LOCKED"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "VehicleFlightSettings"
+  field {
+    name: "ifcs_coupled"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Availability"
+  }
+  field {
+    name: "ifcs_esp"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Availability"
+  }
+  field {
+    name: "ifcs_gravity_compensation"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Availability"
+  }
+  field {
+    name: "ifcs_g_safe"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Availability"
+  }
+  field {
+    name: "ifcs_cruise_mode"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Availability"
+  }
+  field {
+    name: "ifcs_spacebreak_enables_boost"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "ifcs_speed_limiter"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Availability"
+  }
+  field {
+    name: "ifcs_proximity_assist"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Availability"
+  }
+  field {
+    name: "ifcs_proximity_assist_landing"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Availability"
+  }
+  field {
+    name: "ifcs_stability"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Availability"
+  }
+  field {
+    name: "ifcs_core"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Availability"
+  }
+  field {
+    name: "advanced_hud_enabled_scm"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "advanced_hud_enabled_nav"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "advanced_hud_labels"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "course_prediction"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "ifcs_wind_compensation"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Availability"
+  }
+  field {
+    name: "ifcs_g_safe_disabled_by_boost"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "ifcs_command_behaviour"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Availability"
+  }
+  field {
+    name: "flight_light_amplification"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+}
+message_type {
+  name: "VehicleFlightState"
+  field {
+    name: "is_landed"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "gear"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleComponentDeploymentState"
+    oneof_index: 0
+    proto3_optional: true
+  }
+  field {
+    name: "vtol"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleComponentDeploymentState"
+    oneof_index: 1
+    proto3_optional: true
+  }
+  field {
+    name: "transformation"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleComponentDeploymentState"
+    oneof_index: 2
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_gear"
+  }
+  oneof_decl {
+    name: "_vtol"
+  }
+  oneof_decl {
+    name: "_transformation"
+  }
+}
+message_type {
+  name: "VehicleFlight"
+  field {
+    name: "state"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.VehicleFlightState"
+  }
+  field {
+    name: "settings"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.VehicleFlightSettings"
+  }
+  field {
+    name: "instruments"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.VehicleFlightInstruments"
+  }
+}
+message_type {
+  name: "VehicleFlightInstruments"
+  field {
+    name: "speed"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "hydrogen_fuel"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "quantum_fuel"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "g_meter"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Gauge"
+    oneof_index: 0
+    proto3_optional: true
+  }
+  field {
+    name: "boost"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.VehicleThrusterBoost"
+  }
+  field {
+    name: "altitude"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "radar_altitude"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "vertical_speed_indicator"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "atmospheric_density"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "heading"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  oneof_decl {
+    name: "_g_meter"
+  }
+}
+message_type {
+  name: "VehicleThrusterBoost"
+  field {
+    name: "engaged"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "output"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "reserves"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "critical"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+}
+message_type {
+  name: "VehiclePowerState"
+  field {
+    name: "powerplants"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "engines"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "weapons"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "coolers"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "life_support"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "gravity_generators"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "sensors"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "shield_generators"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "shield_emitters"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+}
+message_type {
+  name: "VehicleAnnunciator"
+  field {
+    name: "pwr"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleAnnunciator.AnnunciatorState"
+  }
+  field {
+    name: "wpn"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleAnnunciator.AnnunciatorState"
+  }
+  field {
+    name: "thr"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleAnnunciator.AnnunciatorState"
+  }
+  field {
+    name: "shld"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleAnnunciator.AnnunciatorState"
+  }
+  field {
+    name: "cool"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleAnnunciator.AnnunciatorState"
+  }
+  field {
+    name: "qdrv"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleAnnunciator.AnnunciatorState"
+  }
+  field {
+    name: "radr"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleAnnunciator.AnnunciatorState"
+  }
+  field {
+    name: "prox"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleAnnunciator.AnnunciatorState"
+  }
+  field {
+    name: "hit"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleAnnunciator.AnnunciatorState"
+  }
+  field {
+    name: "misl"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleAnnunciator.AnnunciatorState"
+  }
+  enum_type {
+    name: "AnnunciatorState"
+    value {
+      name: "ANNUNCIATOR_STATE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ANNUNCIATOR_STATE_NOMINAL"
+      number: 1
+    }
+    value {
+      name: "ANNUNCIATOR_STATE_OFF"
+      number: 2
+    }
+    value {
+      name: "ANNUNCIATOR_STATE_MINOR_FLASHING"
+      number: 3
+    }
+    value {
+      name: "ANNUNCIATOR_STATE_MINOR_ON"
+      number: 4
+    }
+    value {
+      name: "ANNUNCIATOR_STATE_MAJOR_FLASHING"
+      number: 5
+    }
+    value {
+      name: "ANNUNCIATOR_STATE_MAJOR_ON"
+      number: 6
+    }
+  }
+}
+message_type {
+  name: "VehicleState"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+  }
+  field {
+    name: "class_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+  }
+  field {
+    name: "manufacturer"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+  }
+  field {
+    name: "type"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.VehicleType"
+  }
+  field {
+    name: "lights_enabled"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "doors"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.VehicleDoorState"
+    oneof_index: 0
+    proto3_optional: true
+  }
+  field {
+    name: "annunciators"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.VehicleAnnunciator"
+    oneof_index: 1
+    proto3_optional: true
+  }
+  field {
+    name: "flight"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.VehicleFlight"
+    oneof_index: 2
+    proto3_optional: true
+  }
+  field {
+    name: "power"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.VehiclePowerState"
+    oneof_index: 3
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_doors"
+  }
+  oneof_decl {
+    name: "_annunciators"
+  }
+  oneof_decl {
+    name: "_flight"
+  }
+  oneof_decl {
+    name: "_power"
+  }
+}
+message_type {
+  name: "VehicleFrame"
+  field {
+    name: "state"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.VehicleState"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+message_type {
+  name: "WeaponsSettings"
+  field {
+    name: "fallback_convergence_distance"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "magnified_ui"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "precision_lines"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "staggered_fire"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "use_lag_pips"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "use_single_pips"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "use_fading_pips"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "gimbals_locked"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+}
+message_type {
+  name: "WeaponState"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+  }
+  field {
+    name: "is_powered"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "ready_to_fire"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+  field {
+    name: "contained_in_preset"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+}
+message_type {
+  name: "Countermeasures"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.Countermeasures.CountermeasureType"
+  }
+  field {
+    name: "amount"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+  }
+  enum_type {
+    name: "CountermeasureType"
+    value {
+      name: "COUNTERMEASURE_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "COUNTERMEASURE_TYPE_DECOY"
+      number: 1
+    }
+    value {
+      name: "COUNTERMEASURE_TYPE_NOISE"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "WeaponsFrame"
+  field {
+    name: "settings"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.WeaponsSettings"
+  }
+  field {
+    name: "preset_index"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+  }
+  field {
+    name: "preset_name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+  }
+  field {
+    name: "weapons"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.WeaponState"
+  }
+  field {
+    name: "countermeasures"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Countermeasures"
+  }
+}
+message_type {
+  name: "GameEvent"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.GameEvent.GameEventType"
+  }
+  enum_type {
+    name: "GameEventType"
+    value {
+      name: "GAME_EVENT_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "GAME_EVENT_TYPE_ACTOR_SPAWN"
+      number: 1
+    }
+    value {
+      name: "GAME_EVENT_TYPE_ACTOR_DEAD"
+      number: 2
+    }
+    value {
+      name: "GAME_EVENT_TYPE_ACTOR_ENTER_SEAT"
+      number: 3
+    }
+    value {
+      name: "GAME_EVENT_TYPE_ACTOR_LEAVE_SEAT"
+      number: 4
+    }
+    value {
+      name: "GAME_EVENT_TYPE_ACTOR_RESPAWN"
+      number: 5
+    }
+    value {
+      name: "GAME_EVENT_TYPE_ACTOR_DOWNED"
+      number: 6
+    }
+  }
+}
+message_type {
+  name: "EventsFrame"
+  field {
+    name: "events"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.GameEvent"
+  }
+}
+message_type {
+  name: "AxisFeedback"
+  field {
+    name: "resistance"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "damping"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+}
+message_type {
+  name: "FeedbackAxes"
+  field {
+    name: "x"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.AxisFeedback"
+  }
+  field {
+    name: "y"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.AxisFeedback"
+  }
+  field {
+    name: "z"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.AxisFeedback"
+  }
+}
+message_type {
+  name: "ForceFeedbackFrame"
+  field {
+    name: "angular"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.FeedbackAxes"
+  }
+  field {
+    name: "linear"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.FeedbackAxes"
+  }
+  field {
+    name: "gunfire"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "stick_shaker"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+message_type {
+  name: "ActorVitals"
+  field {
+    name: "health"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Gauge"
+  }
+  field {
+    name: "oxygen"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Gauge"
+  }
+  field {
+    name: "hunger"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Gauge"
+  }
+  field {
+    name: "thirst"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Gauge"
+  }
+  field {
+    name: "body_temperature"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.Gauge"
+  }
+  field {
+    name: "heart_rate"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "gravity"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "pressure"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "intoxication_level"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+}
+message_type {
+  name: "ActorEnvironment"
+  field {
+    name: "external_temperature"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "ambient_radiation_rate"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+  }
+  field {
+    name: "breathable_atmosphere"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+}
+message_type {
+  name: "ActorState"
+  field {
+    name: "locomotion"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.ActorLocomotionState"
+  }
+  field {
+    name: "crew_role"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.ActorCrewRole"
+  }
+  field {
+    name: "seat_name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+  }
+  field {
+    name: "uec_balance"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+  }
+}
+message_type {
+  name: "ActorFrame"
+  field {
+    name: "vitals"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.ActorVitals"
+  }
+  field {
+    name: "state"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.ActorState"
+  }
+  field {
+    name: "environment"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.ActorEnvironment"
+  }
+}
+message_type {
+  name: "TurretFrame"
+  field {
+    name: "light_amplification"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+}
+enum_type {
+  name: "VehicleComponentDeploymentState"
+  value {
+    name: "VEHICLE_COMPONENT_DEPLOYMENT_STATE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "VEHICLE_COMPONENT_DEPLOYMENT_STATE_RETRACTED"
+    number: 1
+  }
+  value {
+    name: "VEHICLE_COMPONENT_DEPLOYMENT_STATE_DEPLOYING"
+    number: 2
+  }
+  value {
+    name: "VEHICLE_COMPONENT_DEPLOYMENT_STATE_DEPLOYED"
+    number: 3
+  }
+  value {
+    name: "VEHICLE_COMPONENT_DEPLOYMENT_STATE_RETRACTING"
+    number: 4
+  }
+}
+enum_type {
+  name: "VehicleType"
+  value {
+    name: "VEHICLE_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "VEHICLE_TYPE_SPACESHIP"
+    number: 1
+  }
+  value {
+    name: "VEHICLE_TYPE_GROUND"
+    number: 2
+  }
+  value {
+    name: "VEHICLE_TYPE_GRAVLEV"
+    number: 3
+  }
+  value {
+    name: "VEHICLE_TYPE_BOAT"
+    number: 4
+  }
+}
+enum_type {
+  name: "ActorLocomotionState"
+  value {
+    name: "ACTOR_LOCOMOTION_STATE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "ACTOR_LOCOMOTION_STATE_ON_FOOT"
+    number: 1
+  }
+  value {
+    name: "ACTOR_LOCOMOTION_STATE_EVA"
+    number: 2
+  }
+  value {
+    name: "ACTOR_LOCOMOTION_STATE_SEATED"
+    number: 3
+  }
+}
+enum_type {
+  name: "ActorCrewRole"
+  value {
+    name: "ACTOR_CREW_ROLE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "ACTOR_CREW_ROLE_PILOT"
+    number: 1
+  }
+  value {
+    name: "ACTOR_CREW_ROLE_GUNNER"
+    number: 2
+  }
+  value {
+    name: "ACTOR_CREW_ROLE_CREW"
+    number: 3
+  }
+}
+syntax: "proto3"

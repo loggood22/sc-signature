@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+*.spec
+!packaging/windows/SCSignature.spec
+config.json
+config.tmp
+.pytest_cache/
+# RSI Fankit assets are supplied by the owner and are NOT distributed (see README)
+assets/fankit/*
+!assets/fankit/PUT_FANKIT_FILES_HERE.txt
+ios/FankitBundle/fankit/*
+!ios/FankitBundle/fankit/README.txt
+# Xcode
+ios/build/
+xcuserdata/
+*.xcuserstate
+
+# diagnostic outputs from the Windows PC
+*_win*.txt
+logs/
+ios/build-0.2.1/

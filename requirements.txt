@@ -1,0 +1,21 @@
+# SC Signature — PC client (Windows 10/11, Python 3.11–3.13)
+mss>=9.0
+Pillow>=13.0                 # older releases contain image-decoder advisories fixed in 13.x
+numpy>=1.24                  # own digit reader
+websockets>=13.0,<16
+cryptography>=42           # this PC's own TLS certificate for the device link (made locally, never online)
+zeroconf>=0.149.16           # fixes the 0.148/early-0.149 discovery advisories
+pytesseract>=0.3.10          # used only if Windows OCR is unavailable and Tesseract is installed
+grpcio>=1.80.1               # telemetry (generated stubs need >= the version they were made with)
+protobuf>=6.33.5,<7
+pystray>=0.19; sys_platform == "win32"
+psutil>=5.9; sys_platform == "win32"   # the game's listening ports (telemetry) and this PC's subnet (device link)
+winrt-runtime>=2.0; sys_platform == "win32"
+winrt-Windows.Foundation>=2.0; sys_platform == "win32"
+winrt-Windows.Foundation.Collections>=2.0; sys_platform == "win32"
+winrt-Windows.Globalization>=2.0; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging>=2.0; sys_platform == "win32"
+winrt-Windows.Media.Ocr>=2.0; sys_platform == "win32"
+winrt-Windows.Storage.Streams>=2.0; sys_platform == "win32"
+winrt-Windows.Data.Xml.Dom>=2.0; sys_platform == "win32"
+winrt-Windows.UI.Notifications>=2.0; sys_platform == "win32"

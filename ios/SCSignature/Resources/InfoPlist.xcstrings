@@ -1,0 +1,24 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "comment": "Local network permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finds your SC Signature PC and, while this app is open, lets that PC connect back on your local network. Pairing compares six digits and pins both certificates. Nothing goes to the internet."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Находит ваш ПК с SC Signature и, пока приложение открыто, позволяет ПК подключиться в обратном направлении по локальной сети. При сопряжении сравниваются шесть цифр и закрепляются оба сертификата. В интернет ничего не отправляется."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

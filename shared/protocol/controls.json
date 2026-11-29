@@ -1,0 +1,389 @@
+{
+  "type": "controls",
+  "allowed": false,
+  "groups": [
+    {
+      "name": "Flight",
+      "buttons": [
+        {
+          "action": "v_toggle_landing_system",
+          "label": "Landing gear",
+          "binding": "N",
+          "bound": true,
+          "source": "default",
+          "hint": "gear"
+        },
+        {
+          "action": "v_vtol_toggle",
+          "label": "VTOL",
+          "binding": "K",
+          "bound": true,
+          "source": "default",
+          "hint": "vtol"
+        },
+        {
+          "action": "v_lights",
+          "label": "Lights",
+          "binding": "L",
+          "bound": true,
+          "source": "default",
+          "hint": "lights"
+        },
+        {
+          "action": "v_ifcs_toggle_esp",
+          "label": "ESP",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": "esp"
+        },
+        {
+          "action": "v_ifcs_speed_limiter_toggle",
+          "label": "Speed limiter",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": "limiter"
+        },
+        {
+          "action": "v_ifcs_vector_decoupling_toggle",
+          "label": "Coupled / decoupled",
+          "binding": "C",
+          "bound": true,
+          "source": "default",
+          "hint": "coupled"
+        },
+        {
+          "action": "v_toggle_quantum_mode",
+          "label": "Quantum mode",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "v_flightready",
+          "label": "Flight ready",
+          "binding": "RAlt + R",
+          "bound": true,
+          "source": "default",
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "name": "Power",
+      "buttons": [
+        {
+          "action": "v_engineering_assignment_weapons_increase",
+          "label": "Weapons +",
+          "binding": "F5",
+          "bound": true,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "v_engineering_assignment_weapons_decrease",
+          "label": "Weapons −",
+          "binding": "LAlt + F5",
+          "bound": true,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "v_engineering_assignment_engine_increase",
+          "label": "Engines +",
+          "binding": "F6",
+          "bound": true,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "v_engineering_assignment_engine_decrease",
+          "label": "Engines −",
+          "binding": "LAlt + F6",
+          "bound": true,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "v_engineering_assignment_shields_increase",
+          "label": "Shields +",
+          "binding": "F7",
+          "bound": true,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "v_engineering_assignment_shields_decrease",
+          "label": "Shields −",
+          "binding": "LAlt + F7",
+          "bound": true,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "v_engineering_assignment_reset",
+          "label": "Balance power",
+          "binding": "F8",
+          "bound": true,
+          "source": "default",
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "name": "Systems",
+      "buttons": [
+        {
+          "action": "v_power_toggle",
+          "label": "Power",
+          "binding": "U",
+          "bound": true,
+          "source": "default",
+          "hint": "power"
+        },
+        {
+          "action": "v_power_toggle_shields",
+          "label": "Shields",
+          "binding": "O",
+          "bound": true,
+          "source": "default",
+          "hint": "shields"
+        },
+        {
+          "action": "v_power_toggle_thrusters",
+          "label": "Engines",
+          "binding": "I",
+          "bound": true,
+          "source": "default",
+          "hint": "engines"
+        },
+        {
+          "action": "v_power_toggle_weapons",
+          "label": "Weapons power",
+          "binding": "P",
+          "bound": true,
+          "source": "default",
+          "hint": "weapons_power"
+        },
+        {
+          "action": "v_toggle_all_doors",
+          "label": "Doors",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": "doors"
+        },
+        {
+          "action": "v_open_all_doors",
+          "label": "Open doors",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": "doors"
+        },
+        {
+          "action": "v_close_all_doors",
+          "label": "Close doors",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": "doors"
+        },
+        {
+          "action": "v_toggle_all_doorlocks",
+          "label": "Lock / unlock",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": "locks"
+        },
+        {
+          "action": "v_lock_all_doors",
+          "label": "Lock doors",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": "locks"
+        },
+        {
+          "action": "v_unlock_all_doors",
+          "label": "Unlock doors",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": "locks"
+        }
+      ]
+    },
+    {
+      "name": "Combat",
+      "buttons": [
+        {
+          "action": "v_weapon_countermeasure_decoy_launch",
+          "label": "Decoy",
+          "binding": "H",
+          "bound": true,
+          "source": "default",
+          "hint": "decoy"
+        },
+        {
+          "action": "v_weapon_countermeasure_noise_launch",
+          "label": "Noise",
+          "binding": "J",
+          "bound": true,
+          "source": "default",
+          "hint": "noise"
+        },
+        {
+          "action": "v_weapon_gimbals_state_toggle",
+          "label": "Gimbal lock",
+          "binding": "G",
+          "bound": true,
+          "source": "default",
+          "hint": "gimbal"
+        },
+        {
+          "action": "v_weapon_preset_next",
+          "label": "Next weapon group",
+          "binding": "Wheel down",
+          "bound": true,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "v_weapon_preset_prev",
+          "label": "Previous weapon group",
+          "binding": "Wheel up",
+          "bound": true,
+          "source": "default",
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "name": "Scanner",
+      "buttons": [
+        {
+          "action": "v_toggle_scan_mode",
+          "label": "Scan mode",
+          "binding": "V",
+          "bound": true,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "v_invoke_ping",
+          "label": "Ping",
+          "binding": "Tab",
+          "bound": true,
+          "source": "default",
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "name": "Emotes",
+      "buttons": [
+        {
+          "action": "emote_wave",
+          "label": "Wave",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "emote_salute",
+          "label": "Salute",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "emote_agree",
+          "label": "Agree",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "emote_disagree",
+          "label": "Disagree",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "emote_point",
+          "label": "Point",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "emote_come",
+          "label": "Come here",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "emote_cheer",
+          "label": "Cheer",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "emote_clap",
+          "label": "Clap",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "emote_laugh",
+          "label": "Laugh",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "emote_dance",
+          "label": "Dance",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "emote_sit",
+          "label": "Sit",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        },
+        {
+          "action": "emote_wait",
+          "label": "Wait",
+          "binding": "no key bound",
+          "bound": false,
+          "source": "default",
+          "hint": ""
+        }
+      ]
+    }
+  ],
+  "actionmaps": null
+}

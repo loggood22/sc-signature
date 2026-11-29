@@ -1,0 +1,37 @@
+# Star Citizen signature (RS) for ONE rock or object. A group is base × integer N.
+# Checked 2026-11-28 against the four open references listed in README.md.
+# The scanner shows every exact integer fit up to its configured cap.
+name;category;base;note;source;source_url
+Quantainium;ship;3170;;SCMINER Mineral Directory;https://scminer.rocks/data/mineral-directory
+Stileron;ship;3185;;SCMINER Mineral Directory;https://scminer.rocks/data/mineral-directory
+Savrilium;ship;3200;;SCMINER Mineral Directory;https://scminer.rocks/data/mineral-directory
+Ouratite;ship;3370;;SCMINER Mineral Directory;https://scminer.rocks/data/mineral-directory
+Riccite;ship;3385;;SCMINER Mineral Directory;https://scminer.rocks/data/mineral-directory
+Lindinium;ship;3400;;SCMINER Mineral Directory;https://scminer.rocks/data/mineral-directory
+Beryl;ship;3540;;Citizen Starter Guide;https://citizen-starter-guide.com/star-citizen-mining-material-finder/
+Taranite;ship;3555;;Citizen Starter Guide;https://citizen-starter-guide.com/star-citizen-mining-material-finder/
+Borase;ship;3570;;Citizen Starter Guide;https://citizen-starter-guide.com/star-citizen-mining-material-finder/
+Gold;ship;3585;;Citizen Starter Guide;https://citizen-starter-guide.com/star-citizen-mining-material-finder/
+Bexalite;ship;3600;;Citizen Starter Guide;https://citizen-starter-guide.com/star-citizen-mining-material-finder/
+Laranite;ship;3825;;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md
+Aslarite;ship;3840;;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md
+Titanium;ship;3855;;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md
+Tungsten;ship;3870;;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md
+Agricium;ship;3885;;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md
+Torite;ship;3900;;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md
+Hephaestanite;ship;4180;;GrimHEX Radar Signatures;https://grimhex.net/
+Tin;ship;4195;;GrimHEX Radar Signatures;https://grimhex.net/
+Quartz;ship;4210;;GrimHEX Radar Signatures;https://grimhex.net/
+Corundum;ship;4225;;GrimHEX Radar Signatures;https://grimhex.net/
+Copper;ship;4240;;GrimHEX Radar Signatures;https://grimhex.net/
+Silicon;ship;4255;;GrimHEX Radar Signatures;https://grimhex.net/
+Iron;ship;4270;;GrimHEX Radar Signatures;https://grimhex.net/
+Aluminium;ship;4285;Also spelled Aluminum;GrimHEX Radar Signatures;https://grimhex.net/
+Ice;ship;4300;Pressurized Ice;GrimHEX Radar Signatures;https://grimhex.net/
+ROC deposit;ground;4000;Size only: the mineral cannot be identified from this value;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md
+Hand deposit;ground;3000;Size only: the mineral cannot be identified from this value;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md
+Salvage panel;debris;2000;Scanner object signature only;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md
+Wreck debris S;debris;1700;Scanner object signature only;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md
+Wreck debris M;debris;1850;Scanner object signature only;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md
+Wreck debris L;debris;2400;Scanner object signature only;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md
+Wreck debris capital;debris;3000;Scanner object signature only;Diftic SignatureValue;https://github.com/Diftic/SC_Signature_Scanner/blob/master/SignatureValue.md

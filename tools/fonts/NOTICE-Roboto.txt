@@ -1,0 +1,6 @@
+Roboto Classic 3.005 font software
+Copyright 2011 Google Inc. All Rights Reserved.
+
+The bundled Roboto-Android.ttf is the same system font used as the Cyrillic
+fallback on the tested Android client. It is redistributed under the Apache
+License, Version 2.0; see APACHE-2.0-Roboto.txt in this directory.

@@ -1,0 +1,6 @@
+{
+ "nonce": "00112233445566778899aabbccddeeff",
+ "pairing": true,
+ "type": "challenge",
+ "v": 2
+}

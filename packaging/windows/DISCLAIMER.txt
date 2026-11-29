@@ -1,0 +1,16 @@
+﻿SC Signature - community-made companion. Free and non-commercial.
+Star Citizen®, Roberts Space Industries® and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC.
+
+PLEASE READ. By installing you confirm that you understand the following.
+
+1. Community fan tool. This site is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd.. Star Citizen®, Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.
+
+2. No warranty. The software is provided "as is", without warranty of any kind. The numbers it shows are help, not truth: the game decides. The authors are not liable for any loss, in the game or outside it.
+
+3. What it does. It reads small areas of the screen around the crosshair (like streaming tools do) and, if you switch it on, the game's own read-only telemetry on this PC. A tap on your paired phone or tablet presses ONE key in the game (like a Stream Deck button), only if you allow control in the tray, only for a fixed list of short-press game actions, only while Star Citizen is the active window. No macros, no sequences, no automation.
+
+4. What it never does. It never reads or writes the game's memory, injects nothing, hooks nothing, and changes no game file except one line in USER.cfg if you agree in the next steps (removed again on uninstall).
+
+5. Your decision. Whether third-party tools may be used with Star Citizen is governed by Cloud Imperium's Terms of Service and EULA. Using SC Signature is your own decision and your own responsibility, including any consequence for your game account.
+
+6. Privacy. Nothing leaves your local network. No accounts, no sign-in, no analytics, no ads, no update checks; it never asks for your RSI login. Your devices get data only after you pair them with a code shown on this PC, over an encrypted link. Private, Public and Domain profiles all work; the pairing code and encryption provide the protection. Full text: docs\PRIVACY.md and docs\SECURITY.md in the program folder.

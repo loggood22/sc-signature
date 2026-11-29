@@ -1,0 +1,10 @@
+{
+  "type": "mode",
+  "tab": "ship",
+  "activity": null,
+  "context": "ship",
+  "operator": null,
+  "ship_class": "DRAK_Cutlass_Black_100000001",
+  "route_edge": true,
+  "time": 0.0
+}

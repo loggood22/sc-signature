@@ -1,0 +1,26 @@
+{
+  "type": "scan",
+  "scan": {
+    "value": 19200,
+    "status": "exact",
+    "headline": "multiple exact fits",
+    "candidates": [
+      {
+        "name": "Savrilium",
+        "count": 6,
+        "base": 3200,
+        "category": "ship",
+        "exact": true
+      },
+      {
+        "name": "Aslarite",
+        "count": 5,
+        "base": 3840,
+        "category": "ship",
+        "exact": true
+      }
+    ],
+    "time": 0.0
+  },
+  "history": []
+}
