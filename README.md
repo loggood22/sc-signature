@@ -67,6 +67,8 @@ tablet control on the PC.
 
 ## Requirements
 
+- **Game:** Star Citizen 4.10 LIVE (current). The scanner works out of the box; ship and on-foot data need the game's
+  local telemetry switched on once — see [Telemetry](docs/TELEMETRY.md)
 - **PC:** 64-bit Windows 10 version 2004 (build 19041) or newer, or Windows 11
 - **Tablet or phone (optional):** Android 8.0 or newer, on the same local network as the PC or connected with USB
   tethering. Without one, the PC shows the signature on screen — see [Without a tablet](#without-a-tablet)
