@@ -9,14 +9,14 @@ The owner adds those image files before publication; Fankit binaries are not sto
 <h1 align="center">SC Signature</h1>
 
 <p align="center">
-  <b>A free companion for Star Citizen on an Android tablet or phone: scanner signatures decoded, ship status at a glance.</b><br>
+  <b>A free companion for Star Citizen on an iPad, iPhone or Android device: scanner signatures decoded, ship status at a glance.</b><br>
   Reads the screen and the game's local telemetry. Sends nothing to the game but the keys you press.
 </p>
 
 <p align="center">
   <a href="https://github.com/loggood22/sc-signature/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/loggood22/sc-signature?label=release"></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Android-informational">
-  <img alt="iOS: on the way" src="https://img.shields.io/badge/iOS-on%20the%20way-lightgrey">
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Android%20%7C%20iOS-informational">
+  <a href="https://apps.apple.com/app/sc-signature/id6841329179"><img alt="App Store" src="https://img.shields.io/badge/App%20Store-iPhone%20%7C%20iPad-informational?logo=apple"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
   <img alt="Languages" src="https://img.shields.io/badge/languages-English%20%7C%20Russian-lightgrey">
 </p>
@@ -63,22 +63,22 @@ tablet control on the PC.
 - No hidden key sequences. The PC refuses a button request unless control is enabled and Star Citizen is in front.
 - No account, cloud service, analytics, advertising or tracking.
 - Nothing leaves the local network during normal use.
-- No iOS release yet and no Linux client.
+- No Linux client.
 
 ## Requirements
 
 - **Game:** Star Citizen 4.10 LIVE (current). The scanner works out of the box; ship and on-foot data need the game's
   local telemetry switched on once — see [Telemetry](docs/TELEMETRY.md)
 - **PC:** 64-bit Windows 10 version 2004 (build 19041) or newer, or Windows 11
-- **Tablet or phone (optional):** Android 8.0 or newer, on the same local network as the PC or connected with USB
-  tethering. Without one, the PC shows the signature on screen — see [Without a tablet](#without-a-tablet)
+- **Tablet or phone (optional):** iPad or iPhone with iOS 17 or newer ([App Store](https://apps.apple.com/app/sc-signature/id6841329179)), or Android 8.0 or newer;
+  on the same local network as the PC or connected with USB tethering. Without one, the PC shows the signature on screen — see [Without a tablet](#without-a-tablet)
 
 ## Get started
 
 1. Download `SCSignature-Setup-<version>.exe` and `SCSignature-<version>.apk` from [Releases](https://github.com/loggood22/sc-signature/releases/latest) and check them against `SHA256SUMS.txt` from the same page (`certutil -hashfile <file> SHA256` on Windows).
 2. Install the PC client. Keep local read-only telemetry enabled when setup offers it; the exact game setting is documented in [Telemetry](docs/TELEMETRY.md).
-3. Install the APK and put both devices on the same Wi-Fi. If that is awkward, use USB tethering and turn mobile data off while playing so the game does not route through the phone.
-4. On the PC open **Settings → Connection → Pair a new device…**, then enter its eight-character code on Android. The code expires after two minutes and allows five attempts.
+3. Install SC Signature on the tablet or phone — from the [App Store](https://apps.apple.com/app/sc-signature/id6841329179) on iPad or iPhone, or the APK on Android — and put both devices on the same Wi-Fi. If that is awkward, use USB tethering and turn mobile data off while playing so the game does not route through the phone.
+4. On the PC open **Settings → Connection → Pair a new device…**, then enter its eight-character code on the tablet or phone. The code expires after two minutes and allows five attempts.
 
 Pairing is encrypted and certificate-pinned. The devices reconnect automatically. The installer can add one narrow
 Windows Firewall rule for this program, its TCP port and the local subnet on every network profile. If that rule is
@@ -143,8 +143,8 @@ machine only if you create it, inspect it and send it yourself.
 
 <details><summary><b>iPhone, iPad or Linux?</b></summary>
 
-Windows PC plus Android tablet or phone today. **iOS is on the way** and is intended to be free on the App Store. Linux
-is not planned.
+Yes for iPad and iPhone: SC Signature is free on the [App Store](https://apps.apple.com/app/sc-signature/id6841329179) (iOS 17 or newer) and pairs with the PC client
+the same way as Android. Linux is not planned.
 </details>
 
 <details><summary><b>Something does not work</b></summary>
