@@ -1,0 +1,8 @@
+{
+  "version": "5.0.0-ptu.sample",
+  "globalParams": {"miningPower": 1.0},
+  "lasers": [{"name": "Sample laser"}],
+  "modules": [{"name": "Sample module"}],
+  "gadgets": [{"name": "Sample gadget"}],
+  "fpsTools": [{"name": "Sample multi-tool"}]
+}

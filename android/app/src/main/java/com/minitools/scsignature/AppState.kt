@@ -57,7 +57,8 @@ internal fun shouldShowVpnLanHint(failures: Int): Boolean = failures >= 2
  * (pinned to the PC's certificate, docs/PROTOCOL.md "Connection"), then listens. When that direction gives no
  * link for a few seconds (the PC's firewall, a VPN), the device also opens its listener (ReverseListener) and
  * the PC connects to it; the same login runs on that socket (LinkLogin). The person never chooses a direction. The only things it ever sends after that are
- * `command` (one tap = one message, the PC presses the bound key once or refuses).
+ * `command` (one tap = one message, the PC presses the bound key once or refuses), plus a paired-device
+ * `set_channel` settings message. Channel selection never grants or sends game input.
  * All state lives here as Compose state; network callbacks are posted to the main thread.
  */
 class AppState(private val ctx: Context) {
@@ -94,6 +95,14 @@ class AppState(private val ctx: Context) {
     init {
         io.execute { listenerFp = ReverseListener.fingerprint(ctx) }
     }
+    var showActivity by mutableStateOf(prefs.getBoolean("showActivity", true))
+        private set
+    fun updateActivity(value: Boolean) {
+        showActivity = value
+        prefs.edit().putBoolean("showActivity", value).apply()
+    }
+    var receivedTelemetryMs = 0L
+        private set
     var autoRouteEnabled by mutableStateOf(prefs.getBoolean("autoRoutingEnabled", true)); private set
 
     /** The Fankit Agreement 2g notice was shown once (at the first start); it lives in About from then on. */
@@ -109,18 +118,13 @@ class AppState(private val ctx: Context) {
         if (enabled) resumeAuto()
     }
 
-    /** The PC's mode when the person last picked a tab by hand (routeOnModeEdge); null = AUTO follows freely. */
-    var routeHold by mutableStateOf<String?>(null); private set
-    fun holdRoute() { routeHold = modeTab ?: NO_HOLD }
     /** The PC's mode before the latest edge (on foot <-> in a seat is told from it). */
     var routePrevious by mutableStateOf<String?>(null); private set
 
     /** A tap on AUTO: drop the hand-picked hold and go to the current mode's tab at once. */
     fun resumeAuto() {
-        routeHold = null
         if (autoRouteEnabled && modeTab != null) { routePrevious = modeTab; modeSeq += 1 }
     }
-    internal fun routeConsumed(hold: String?) { routeHold = hold }
     private val main = Handler(Looper.getMainLooper())
     var helpImproveEnabled by mutableStateOf(prefs.getBoolean("helpImproveEnabled", false)); private set
     private val connectionDiagnostics = ConnectionDiagnostics(ctx, helpImproveEnabled)
@@ -147,8 +151,14 @@ class AppState(private val ctx: Context) {
     var scan by mutableStateOf<ScanPayload?>(null); private set
     var history by mutableStateOf(listOf<ScanPayload>()); private set
     var telemetry by mutableStateOf<Telemetry?>(null); private set
+    var availableChannels by mutableStateOf(listOf<ChannelInfo>()); private set
+    var activeChannel by mutableStateOf<ChannelInfo?>(null); private set
+    var protocolVersion by mutableStateOf(3)
+        private set
+    val supportsV4: Boolean get() = phase is Phase.Demo || protocolVersion >= 4
     var controls by mutableStateOf<ControlsCatalogue?>(null); private set
     /** the tab most recently requested by the PC, and a counter that changes on every `mode` event */
+    var modeOperator by mutableStateOf<String?>(null); private set
     var modeTab by mutableStateOf<String?>(null); private set
     var modeSeq by mutableIntStateOf(0); private set
     private var firstModeAfterHello = true
@@ -923,6 +933,9 @@ class AppState(private val ctx: Context) {
      * Remember this PC as the last one and keep its address current for the next start.
      */
     private fun loggedIn(a: Attempt, env: Envelope) {
+        protocolVersion = env.v ?: 3
+        controls = null
+        telemetry = null
         if (a.reverse != null) {
             disconnectForward()               // a device -> PC attempt still running is not needed any more
             a.reverse.loggedIn()
@@ -1000,6 +1013,7 @@ class AppState(private val ctx: Context) {
             "hello" -> {
                 serverName = env.server ?: pinnedTo?.name ?: target?.name ?: "PC"
                 firstModeAfterHello = true
+                modeOperator = null
                 modeTab = null
                 clearLocalLinkFailures()
                 phase = Phase.Connected(serverName ?: "PC")
@@ -1009,9 +1023,18 @@ class AppState(private val ctx: Context) {
                 env.history?.let { history = it }
                 env.scan?.let { scan = it }
             }
+            "status" -> if (env.telemetry == kotlinx.serialization.json.JsonPrimitive("unauthenticated")) {
+                telemetry = Telemetry(status = "unauthenticated")
+            }
             "telemetry" -> env.telemetryFrame()?.let { frame ->
                 navigation = navigation.telemetry(frame)
+                receivedTelemetryMs = System.currentTimeMillis()
                 telemetry = frame
+                frame.channel?.let { activeChannel = it }
+            }
+            "channels" -> {
+                env.available?.let { availableChannels = it }
+                env.active?.let { activeChannel = it }
             }
             "controls" -> env.groups?.let { controls = ControlsCatalogue(env.allowed ?: false, it, env.actionmaps) }
             "command_result" -> when (commandNotice(env.ok ?: false, env.reason)) {
@@ -1022,11 +1045,19 @@ class AppState(private val ctx: Context) {
                 CommandNotice.MOUSE_BINDING -> refusedCommand(env.action, R.string.cmd_mouse_binding)
                 CommandNotice.UNSUPPORTED -> refusedCommand(env.action, R.string.cmd_unsupported)
                 CommandNotice.WRONG_MODE -> refusedCommand(env.action, R.string.cmd_wrong_mode)
+                CommandNotice.RATE_LIMITED -> refusedCommand(env.action, R.string.live_rate)
+                CommandNotice.FILTERED -> refusedCommand(env.action, R.string.live_filtered)
+                CommandNotice.MAP_INACTIVE -> refusedCommand(env.action, R.string.live_inactive)
+                CommandNotice.HOLD_NOT_ALLOWED -> refusedCommand(env.action, R.string.live_hold)
+                CommandNotice.UNKNOWN_ACTION -> refusedCommand(env.action, R.string.live_unknown)
+                CommandNotice.FAILED -> refusedCommand(env.action, R.string.live_failed)
+                CommandNotice.UNAUTHENTICATED -> refusedCommand(env.action, R.string.live_auth)
+                CommandNotice.TRIGGER_ACTIONS_OFF -> refusedCommand(env.action, R.string.live_trigger_off)
             }
             "mode" -> {
-                // every fresh edge is counted; the tab decides by routeOnModeEdge (AUTO, hand-picked hold,
-                // and on foot <-> in a seat always)
-                if (freshRouteEdge(modeTab, env, firstModeAfterHello)) { routePrevious = modeTab; modeSeq += 1 }
+                if (env.tab !in listOf("ship", "scanner", "body")) return
+                if (freshRouteEdge(modeTab, env, firstModeAfterHello, modeOperator)) { routePrevious = modeTab; modeSeq += 1 }
+                modeOperator = env.operatorMode
                 modeTab = env.tab
                 firstModeAfterHello = false
             }
@@ -1050,7 +1081,12 @@ class AppState(private val ctx: Context) {
     }
 
     /** One tap = one command message. Taps closer than 150 ms are dropped here too (the PC drops them anyway). */
-    fun send(action: String) {
+    fun send(action: String) = send(action, 0)
+
+    fun send(action: String, holdMs: Long) {
+        if (holdMs != 0L && controls?.groups?.flatMap { it.buttons }?.none {
+                it.action == action && it.holdable == true && action in durationActions
+            } != false) return
         val now = System.currentTimeMillis()
         if (now - lastSentMs < 150) return
         lastSentMs = now
@@ -1061,13 +1097,21 @@ class AppState(private val ctx: Context) {
             return
         }
         commandId += 1
-        ws.send(Outgoing.command(action, commandId))
+        ws.send(Outgoing.command(action, commandId, holdMs))
+    }
+
+    /** A paired PC applies and echoes this setting; it is intentionally separate from [send] game commands. */
+    fun setChannel(channel: String) {
+        if (phase is Phase.Demo || phase !is Phase.Connected || live == null) return
+        if (channel != "auto" && channel !in availableChannels.mapNotNull { it.channel }) return
+        live?.send(Outgoing.setChannel(channel))
     }
 
     // ------------------------------------------------------------ demo
 
     private var demoFeed: DemoFeed? = null
 
+    var liveShot: String? = null
     /** Debug/screenshot override: major | minor; null keeps the normal cycling demo. */
     var demoCaution: String? = null
 
@@ -1085,6 +1129,7 @@ class AppState(private val ctx: Context) {
             demoCaution,
             demoPlayback,
             demoSeed,
+            liveShot,
         )
         history = feed.initialScans.mapIndexed { i, s -> s.copy(time = nowS - 4.0 * i) }
         scan = history.firstOrNull()
@@ -1094,7 +1139,7 @@ class AppState(private val ctx: Context) {
             history = (listOf(s) + history.filterNot { it.value == s.value && it.headline == s.headline }).take(12)
             lastMessageMs = System.currentTimeMillis()
         }
-        feed.onTelemetry = { t -> navigation = navigation.telemetry(t); telemetry = t; lastMessageMs = System.currentTimeMillis() }
+        feed.onTelemetry = { t -> navigation = navigation.telemetry(t); receivedTelemetryMs = System.currentTimeMillis(); telemetry = t; lastMessageMs = System.currentTimeMillis() }
         feed.start()
         demoFeed = feed
     }

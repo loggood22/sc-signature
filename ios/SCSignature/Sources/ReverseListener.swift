@@ -4,28 +4,32 @@ import Network
 import Security
 import UIKit
 
-/// PC-initiated direction. The listener starts with the foreground app and stops in the background.
+/// The PC -> device fallback. `Link` runs the same challenge / pair / hello conversation here as
+/// it does on the device -> PC socket; this type only owns TLS, Bonjour and WebSocket framing.
 final class ReverseListener {
-    typealias State = (_ code: String?, _ address: String?, _ qr: String?) -> Void
-    private let queue = DispatchQueue(label: "reverse-listener")
-    private let onState: State
-    private let onMessage: (Data) -> Void
-    private let onDisconnect: () -> Void
-    private var listener: NWListener?
-    private var service: NetService?
-    private var session: Session?
-    private var fp = ""
+    typealias Admit = (_ session: ReverseSession, _ pcFingerprint: String) -> Bool
+    typealias Message = (_ session: ReverseSession, _ data: Data) -> Void
 
-    init(onState: @escaping State, onMessage: @escaping (Data) -> Void,
-         onDisconnect: @escaping () -> Void = {}) {
-        self.onState = onState; self.onMessage = onMessage; self.onDisconnect = onDisconnect
+    private let queue = DispatchQueue(label: "reverse-listener")
+    private let admit: Admit
+    private let onMessage: Message
+    private let onDisconnect: (ReverseSession) -> Void
+    private var listener: NWListener?
+    private var discoveryListener: NWListener?
+    private var service: NetService?
+    private(set) var fingerprint = ""
+    private var sessions: [ObjectIdentifier: ReverseSession] = [:]
+
+    init(admit: @escaping Admit, onMessage: @escaping Message,
+         onDisconnect: @escaping (ReverseSession) -> Void = { _ in }) {
+        self.admit = admit; self.onMessage = onMessage; self.onDisconnect = onDisconnect
     }
 
     func start() -> Bool {
         if listener != nil { return true }
         do {
-            let (identity, _, fingerprint) = try DeviceIdentity.loadOrCreate()
-            fp = fingerprint
+            let (identity, _, fp) = try DeviceIdentity.loadOrCreate()
+            fingerprint = fp
             let tls = NWProtocolTLS.Options()
             let sec = tls.securityProtocolOptions
             sec_protocol_options_set_min_tls_protocol_version(sec, .TLSv12)
@@ -33,128 +37,125 @@ final class ReverseListener {
             sec_protocol_options_set_peer_authentication_required(sec, true)
             sec_protocol_options_set_verify_block(sec, { _, trust, complete in
                 let ref = sec_trust_copy_ref(trust).takeRetainedValue()
-                let cert = (SecTrustCopyCertificateChain(ref) as? [SecCertificate])?.first
-                complete(cert != nil)
+                complete((SecTrustCopyCertificateChain(ref) as? [SecCertificate])?.first != nil)
             }, queue)
-            let params = NWParameters(tls: tls, tcp: NWProtocolTCP.Options())
-            let made = try NWListener(using: params, on: .any)
+            let made = try NWListener(using: NWParameters(tls: tls, tcp: NWProtocolTCP.Options()), on: .any)
             made.newConnectionHandler = { [weak self] in self?.accept($0) }
             made.stateUpdateHandler = { [weak self, weak made] state in
-                guard let self, let made else { return }
-                if case .ready = state, let port = made.port {
-                    self.publish(port: port)
-                    let address = Self.address(port: port.rawValue)
-                    let qr = address.map { "scsig://device?address=\($0)&id=\(self.fp.prefix(16))" }
-                    DispatchQueue.main.async { self.onState(nil, address, qr) }
-                }
+                guard let self, let made, case .ready = state, let port = made.port else { return }
+                self.publish(port: port)
+                self.startDirectDiscovery(port: port)
             }
-            listener = made
-            made.start(queue: queue)
+            listener = made; made.start(queue: queue)
             return true
-        } catch {
-            stop(); return false
-        }
+        } catch { stop(); return false }
     }
 
     func stop() {
-        session?.close(notify: false); session = nil
+        sessions.values.forEach { $0.close(notify: false) }; sessions.removeAll()
         listener?.cancel(); listener = nil
+        discoveryListener?.cancel(); discoveryListener = nil
         service?.stop(); service = nil
-        DispatchQueue.main.async { self.onState(nil, nil, nil) }
     }
 
-    func closeClient() { session?.close(notify: false); session = nil }
-    func send(_ data: Data) -> Bool { session?.send(data) ?? false }
+    func close(except kept: ReverseSession? = nil) {
+        if let kept {
+            sessions.values.filter { $0 !== kept }.forEach { $0.close(notify: false) }
+            sessions = [ObjectIdentifier(kept): kept]
+        } else {
+            sessions.values.forEach { $0.close(notify: false) }
+            sessions.removeAll()
+        }
+    }
 
     private func publish(port: NWEndpoint.Port) {
-        let record = ["v": Data("2".utf8), "path": Data("/pc".utf8), "tls": Data("1".utf8),
-                      "id": Data(fp.prefix(16).utf8), "name": Data(UIDevice.current.model.utf8)]
-        let s = NetService(domain: "local.", type: "_scsig-device._tcp.",
-                           name: "SC Signature — \(UIDevice.current.model)", port: Int32(port.rawValue))
-        s.setTXTRecord(NetService.data(fromTXTRecord: record)); s.publish(); service = s
+        // PC 0.6.0 accepts only v=3; v=2 was the removed six-digit comparison protocol.
+        let record = ["v": Data("3".utf8), "path": Data("/pc".utf8), "tls": Data("1".utf8),
+                      "id": Data(fingerprint.prefix(16).utf8), "name": Data(UIDevice.current.model.utf8)]
+        let service = NetService(domain: "local.", type: "_scsig-device._tcp.",
+                                 name: "SC Signature — \(UIDevice.current.model)", port: Int32(port.rawValue))
+        service.setTXTRecord(NetService.data(fromTXTRecord: record)); service.publish(); self.service = service
+    }
+
+    /// PC 0.6.0 also broadcasts a nonce-bound local probe when mDNS is filtered by a VPN. This small
+    /// responder is discovery only; the TLS WebSocket remains the authenticated transport.
+    private func startDirectDiscovery(port: NWEndpoint.Port) {
+        guard discoveryListener == nil else { return }
+        do {
+            let udp = try NWListener(using: .udp, on: NWEndpoint.Port(rawValue: 47_654)!)
+            udp.newConnectionHandler = { [weak self] connection in
+                guard let self else { connection.cancel(); return }
+                connection.start(queue: self.queue)
+                connection.receiveMessage { data, _, _, _ in
+                    guard let data, let request = String(data: data, encoding: .utf8),
+                          let nonce = Self.discoveryNonce(request) else { connection.cancel(); return }
+                    let reply: [String: Any] = ["type": "scsig_device_v1", "v": 1, "proto": 3, "nonce": nonce,
+                                                "name": UIDevice.current.model, "port": Int(port.rawValue),
+                                                "id": String(self.fingerprint.prefix(16))]
+                    guard let body = try? JSONSerialization.data(withJSONObject: reply) else { connection.cancel(); return }
+                    connection.send(content: body, completion: .contentProcessed { _ in connection.cancel() })
+                }
+            }
+            udp.start(queue: queue); discoveryListener = udp
+        } catch {
+            // Bonjour remains available; a failed UDP bind is never a pairing failure.
+        }
+    }
+
+    private static func discoveryNonce(_ request: String) -> String? {
+        let prefix = "SCSIG_DISCOVER_V1 "
+        let nonce = request.hasPrefix(prefix) ? String(request.dropFirst(prefix.count)) : ""
+        return nonce.range(of: "^[0-9a-f]{32}$", options: .regularExpression) != nil ? nonce : nil
     }
 
     private func accept(_ connection: NWConnection) {
-        session?.close(notify: false)
-        let s = Session(connection: connection, deviceFP: fp, nonce: Pairing.randomHex(16),
-                        onCode: { [weak self] code in
-            guard let self, let port = self.listener?.port else { return }
-            let address = Self.address(port: port.rawValue)
-            let qr = address.map { "scsig://device?address=\($0)&id=\(self.fp.prefix(16))" }
-            DispatchQueue.main.async { self.onState(code, address, qr) }
-        }, onMessage: onMessage, onClose: { [weak self] closed in
-            guard let self, self.session === closed else { return }
-            self.session = nil
-            DispatchQueue.main.async { self.onDisconnect() }
+        let session = ReverseSession(connection: connection, onMessage: { [weak self] session, data in
+            self?.onMessage(session, data)
+        }, onReady: { [weak self] session, fp in
+            guard let self, self.sessions.count < 4, self.admit(session, fp) else { return false }
+            self.sessions[ObjectIdentifier(session)] = session
+            return true
+        }, onClose: { [weak self] session in
+            guard let self else { return }
+            self.sessions.removeValue(forKey: ObjectIdentifier(session)); self.onDisconnect(session)
         })
-        session = s; s.start(queue: queue)
-    }
-
-    private static func address(port: UInt16) -> String? {
-        var ptr: UnsafeMutablePointer<ifaddrs>?
-        guard getifaddrs(&ptr) == 0, let first = ptr else { return nil }
-        defer { freeifaddrs(ptr) }
-        for item in sequence(first: first, next: { $0.pointee.ifa_next }) {
-            let flags = Int32(item.pointee.ifa_flags)
-            guard flags & IFF_UP != 0, flags & IFF_LOOPBACK == 0,
-                  item.pointee.ifa_addr.pointee.sa_family == UInt8(AF_INET) else { continue }
-            var addr = item.pointee.ifa_addr.pointee
-            var host = [CChar](repeating: 0, count: Int(NI_MAXHOST))
-            if getnameinfo(&addr, socklen_t(addr.sa_len), &host, socklen_t(host.count), nil, 0,
-                           NI_NUMERICHOST) == 0 {
-                let value = String(cString: host)
-                if value.hasPrefix("10.") || value.hasPrefix("192.168.") || value.hasPrefix("172.") {
-                    return "\(value):\(port)"
-                }
-            }
-        }
-        return nil
+        session.start(queue: queue)
     }
 }
 
-private final class Session {
+/// One mutual-TLS PC socket. Authentication stays in `Link` so both TCP directions share exact messages.
+final class ReverseSession {
     private let connection: NWConnection
-    private let deviceFP: String, nonce: String
-    private let onCode: (String) -> Void
-    private let onMessage: (Data) -> Void
-    private let onClose: (Session) -> Void
-    private var input = Data()
-    private var websocket = false, authenticated = false
-    private var closed = false
-    private var pcFP = "", code = ""
-    private var saved: PairedPC?
+    private let onMessage: (ReverseSession, Data) -> Void
+    private let onReady: (ReverseSession, String) -> Bool
+    private let onClose: (ReverseSession) -> Void
+    private var input = Data(), websocket = false, closed = false
+    private(set) var pcFingerprint = ""
 
-    init(connection: NWConnection, deviceFP: String, nonce: String,
-         onCode: @escaping (String) -> Void, onMessage: @escaping (Data) -> Void,
-         onClose: @escaping (Session) -> Void) {
-        self.connection = connection; self.deviceFP = deviceFP; self.nonce = nonce
-        self.onCode = onCode; self.onMessage = onMessage; self.onClose = onClose
+    init(connection: NWConnection, onMessage: @escaping (ReverseSession, Data) -> Void,
+         onReady: @escaping (ReverseSession, String) -> Bool, onClose: @escaping (ReverseSession) -> Void) {
+        self.connection = connection; self.onMessage = onMessage; self.onReady = onReady; self.onClose = onClose
     }
 
     func start(queue: DispatchQueue) {
         connection.stateUpdateHandler = { [weak self] state in
+            guard let self else { return }
             if case .ready = state {
-                guard let self, let fp = Self.peerFingerprint(self.connection) else {
-                    self?.close(); return
-                }
-                self.pcFP = fp
-                self.receive()
-            }
-            if case .failed = state { self?.close() }
+                guard let fp = Self.peerFingerprint(self.connection), self.onReady(self, fp) else { self.close(); return }
+                self.pcFingerprint = fp; self.receive()
+            } else if case .failed = state { self.close() }
         }
         connection.start(queue: queue)
     }
 
     func close(notify: Bool = true) {
-        guard !closed else { return }
-        closed = true; authenticated = false
-        connection.cancel()
+        guard !closed else { return }; closed = true; connection.cancel()
         if notify { onClose(self) }
     }
 
     func send(_ data: Data) -> Bool {
-        guard authenticated, data.count <= 16 * 1024 else { return false }
-        sendFrame(data); return true
+        guard !closed, data.count <= 16 * 1024 else { return false }
+        sendRawFrame(0x81, data); return true
     }
 
     private func receive() {
@@ -167,45 +168,23 @@ private final class Session {
 
     private func process() {
         if !websocket {
-            guard let end = input.range(of: Data("\r\n\r\n".utf8)) else {
-                if input.count > 8192 { close() }; return
-            }
+            guard let end = input.range(of: Data("\r\n\r\n".utf8)) else { if input.count > 8192 { close() }; return }
             let head = input[..<end.upperBound]; input.removeSubrange(..<end.upperBound)
             guard let text = String(data: head, encoding: .utf8), text.hasPrefix("GET /pc "),
                   !text.lowercased().contains("\r\norigin:"),
-                  let keyLine = text.split(separator: "\n").first(where: { $0.lowercased().hasPrefix("sec-websocket-key:") }),
-                  let key = keyLine.split(separator: ":", maxSplits: 1).last?.trimmingCharacters(in: .whitespacesAndNewlines)
+                  let line = text.split(separator: "\n").first(where: { $0.lowercased().hasPrefix("sec-websocket-key:") }),
+                  let key = line.split(separator: ":", maxSplits: 1).last?.trimmingCharacters(in: .whitespacesAndNewlines)
             else { close(); return }
             let digest = Insecure.SHA1.hash(data: Data((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").utf8))
-            let accept = Data(digest).base64EncodedString()
-            connection.send(content: Data(("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\n" +
-                "Connection: Upgrade\r\nSec-WebSocket-Accept: \(accept)\r\n\r\n").utf8), completion: .contentProcessed { _ in })
-            websocket = true; beginAuthentication()
+            let response = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: \(Data(digest).base64EncodedString())\r\n\r\n"
+            connection.send(content: Data(response.utf8), completion: .contentProcessed { _ in }); websocket = true
         }
-        while let frame = nextFrame() { handle(frame) }
-        // A legal partial maximum-size frame is 16 KiB plus its mask/header. Complete coalesced
-        // frames have already been consumed above, so anything larger is malformed.
-        if input.count > 16 * 1024 + 14 { close(); input.removeAll() }
-    }
-
-    private func beginAuthentication() {
-        guard !pcFP.isEmpty,
-              let compare = Pairing.comparisonCode(pcFP: pcFP, deviceFP: deviceFP, nonce: nonce) else {
-            close(); return
-        }
-        code = compare
-        saved = PairingStore.load().first { $0.fp == pcFP }
-        if saved == nil { onCode(compare) }
-        var challenge: [String: Any] = ["type": "reverse_challenge", "v": 2, "nonce": nonce,
-                                        "name": UIDevice.current.model]
-        if let saved { challenge["device"] = saved.device; challenge["token"] = saved.token }
-        sendJSON(challenge)
+        while let frame = nextFrame() { onMessage(self, frame) }
+        if input.count > 1024 * 1024 + 14 { input.removeAll(); close() }
     }
 
     private static func peerFingerprint(_ connection: NWConnection) -> String? {
-        guard let metadata = connection.metadata(definition: NWProtocolTLS.definition) as? NWProtocolTLS.Metadata else {
-            return nil
-        }
+        guard let metadata = connection.metadata(definition: NWProtocolTLS.definition) as? NWProtocolTLS.Metadata else { return nil }
         var fingerprint: String?
         let ok = sec_protocol_metadata_access_peer_certificate_chain(metadata.securityProtocolMetadata) { certificate in
             guard fingerprint == nil else { return }
@@ -215,66 +194,31 @@ private final class Session {
         return ok ? fingerprint : nil
     }
 
-    private func handle(_ data: Data) {
-        if authenticated { onMessage(data); return }
-        guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let type = obj["type"] as? String,
-              let proof = obj["proof"] as? String,
-              let key = Pairing.reverseKey(code: code, nonce: nonce),
-              proof == Pairing.reverseProof("pc", key: key, pcFP: pcFP, deviceFP: deviceFP, nonce: nonce)
-        else { close(); return }
-        if type == "reverse_pair" {
-            guard let device = obj["device"] as? String, let token = obj["token"] as? String,
-                  device.range(of: "^[0-9a-f]{16}$", options: .regularExpression) != nil,
-                  token.range(of: "^[0-9a-f]{64}$", options: .regularExpression) != nil else { close(); return }
-            var list = PairingStore.load(); list.removeAll { $0.fp == pcFP }
-            list.append(PairedPC(fp: pcFP, name: "PC", device: device, token: token, paired: Date()))
-            PairingStore.save(list)
-        } else if type != "reverse_accept" || saved == nil { close(); return }
-        sendJSON(["type": "reverse_ready", "proof": Pairing.reverseProof(
-            "device", key: key, pcFP: pcFP, deviceFP: deviceFP, nonce: nonce)])
-        authenticated = true
-    }
-
-    private func sendJSON(_ object: [String: Any]) {
-        guard let data = try? JSONSerialization.data(withJSONObject: object) else { return }
-        sendFrame(data)
-    }
-
-    private func sendFrame(_ body: Data) {
-        sendRawFrame(0x81, body)
-    }
-
     private func sendRawFrame(_ first: UInt8, _ body: Data) {
         var frame = Data([first])
         if body.count < 126 { frame.append(UInt8(body.count)) }
         else { frame.append(126); frame.append(UInt8(body.count >> 8)); frame.append(UInt8(body.count & 255)) }
-        frame.append(body)
-        connection.send(content: frame, completion: .contentProcessed { _ in })
+        frame.append(body); connection.send(content: frame, completion: .contentProcessed { _ in })
     }
 
     private func nextFrame() -> Data? {
         while true {
             guard input.count >= 2 else { return nil }
-            let bytes = [UInt8](input.prefix(min(input.count, 14)))
-            let opcode = bytes[0] & 0x0f
-            guard bytes[0] & 0x80 != 0 else { close(); input.removeAll(); return nil }
+            let bytes = [UInt8](input.prefix(min(input.count, 14))), opcode = bytes[0] & 0x0f
+            guard bytes[0] & 0x80 != 0 else { input.removeAll(); close(); return nil }
             var length = Int(bytes[1] & 0x7f), at = 2
-            if length == 126 {
-                guard input.count >= 4 else { return nil }
-                length = Int(bytes[2]) << 8 | Int(bytes[3]); at = 4
-            } else if length == 127 { close(); return nil }
-            guard bytes[1] & 0x80 != 0, length <= 16 * 1024 else {
-                close(); input.removeAll(); return nil
+            if length == 126 { guard input.count >= 4 else { return nil }; length = Int(bytes[2]) << 8 | Int(bytes[3]); at = 4 }
+            else if length == 127 {
+                guard input.count >= 10 else { return nil }
+                let count = bytes[2..<10].reduce(UInt64(0)) { ($0 << 8) | UInt64($1) }
+                guard count <= 1024 * 1024 else { close(); return nil }
+                length = Int(count); at = 10
             }
+            guard bytes[1] & 0x80 != 0, opcode < 8 || length <= 125 else { close(); return nil }
             guard input.count >= at + 4 + length else { return nil }
-            let start = input.startIndex
-            let maskStart = input.index(start, offsetBy: at)
-            let bodyStart = input.index(maskStart, offsetBy: 4)
-            let bodyEnd = input.index(bodyStart, offsetBy: length)
-            let mask = [UInt8](input[maskStart..<bodyStart])
-            var body = [UInt8](input[bodyStart..<bodyEnd])
-            for i in body.indices { body[i] ^= mask[i % 4] }
+            let maskStart = input.index(input.startIndex, offsetBy: at), bodyStart = input.index(maskStart, offsetBy: 4)
+            let bodyEnd = input.index(bodyStart, offsetBy: length), mask = [UInt8](input[maskStart..<bodyStart])
+            var body = [UInt8](input[bodyStart..<bodyEnd]); for i in body.indices { body[i] ^= mask[i % 4] }
             input.removeFirst(at + 4 + length)
             if opcode == 8 { close(); return nil }
             if opcode == 9 { sendRawFrame(0x8a, Data(body)); continue }

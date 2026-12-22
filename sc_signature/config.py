@@ -11,7 +11,7 @@ import threading
 from pathlib import Path
 from typing import Any, Dict
 
-CONFIG_VERSION = 10
+CONFIG_VERSION = 11
 
 DEFAULTS: Dict[str, Any] = {
     "config_version": CONFIG_VERSION,
@@ -81,6 +81,11 @@ DEFAULTS: Dict[str, Any] = {
         "enabled": True,         # local read-only game stream; an explicit saved off choice stays off
         "address": "127.0.0.1:2942",   # LIVE 4.10.201 default; other game ports are found automatically
         "publish_hz": 20,
+    },
+    "game": {
+        # Auto follows the running StarCitizen.exe; explicit values are channel
+        # directory names discovered by gamesetup (LIVE/PTU/EPTU/TECH-PREVIEW…).
+        "channel": "Auto",
     },
 }
 

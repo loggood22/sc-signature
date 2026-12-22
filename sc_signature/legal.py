@@ -11,7 +11,7 @@ FANKIT_DISCLAIMER = (
     "trademarks of Cloud Imperium Rights LLC. All rights reserved.")
 
 # Where the public signature values come from.
-SOURCES = "Signature values: open community references listed in README.md."
+SOURCES = "Data: SCMDB (scmdb.net); signature values: open community references listed in README.md."
 
 TRADEMARK_NOTICE = "Star Citizen®, Roberts Space Industries® and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC"
 
@@ -35,12 +35,12 @@ SECURITY = (
     "address out for a while.\n"
     "• Private, Public and Domain network profiles all work. Security comes from the pairing code, TLS "
     "encryption and the pinned PC certificate, not from the profile name.\n"
-    "• Control from a device is OFF until you switch it on here; then one tap = one key press of a "
+    "• Control from a device is OFF until you switch it on here. Each tap requests one action from a "
     "fixed list of game actions, only while Star Citizen is in front. No macros, no sequences.\n"
     "• The program never reads or writes the game's memory and injects nothing into it.")
 
 GAME_RULES = (
     "SC Signature is a community-made fan tool. It looks at the screen the way streaming and recording tools do, "
-    "and a tap on a device presses one key the way a Stream Deck button does. It does not read "
+    "and each tap requests one game action or one bound key press. It does not read "
     "or change the game's memory or files (apart from the one USER.cfg line you agree to). Whether to use it "
     "is your decision and your responsibility; it comes without any warranty.")

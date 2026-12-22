@@ -29,8 +29,8 @@ BTN = DIM
 BTN_HOVER = ACCENT
 FONT = "Segoe UI" if sys.platform == "win32" else "Helvetica"
 
-# Seven visible entries, no separator: consent stays in Settings; Export is also in the tray.
-TRAY_ITEM_KEYS = ("tablet_link", "control", "overlay", "threat", "settings", "export", "quit")
+# Ten visible entries: scanner reference and the blueprint library are direct destinations.
+TRAY_ITEM_KEYS = ("tablet_link", "control", "channel", "overlay", "threat", "settings", "blueprints", "reference", "export", "quit")
 
 
 
@@ -98,6 +98,7 @@ class App:
         self.ocr_backend = ocr_backend or cfg["ocr_backend"]
         self.table = load_table(signatures_path())
         self.hub = Hub(cfg)
+        self._blueprints = None
         self.ui_queue: "queue.Queue[Callable[[], None]]" = queue.Queue()
         self.status = ""
         self.tray = None
@@ -174,6 +175,7 @@ class App:
         bar.pack(fill="x", pady=(4, 0))
         self.bar = bar
         self.btn_settings = self._button(bar, "⚙", self.show_settings)
+        self._button(bar, "ORES", self.open_reference)
         for w in (f, self.lbl_main, self.lbl_adjust, self.lbl_status):
             w.bind("<ButtonPress-1>", self._drag_start)
             w.bind("<B1-Motion>", self._drag_move)
@@ -535,6 +537,24 @@ class App:
             self._settings = None
             raise
 
+    def show_blueprints(self) -> None:
+        """A first-class PC destination; it must not be hidden in Settings."""
+        from .blueprintsui import BlueprintsWindow
+        if self._blueprints and self._blueprints.exists():
+            self._blueprints.focus()
+            return
+        self._blueprints = BlueprintsWindow(self)
+
+    def open_reference(self, name: Optional[str] = None) -> None:
+        self.show_blueprints()
+        if name is None:
+            candidates = (self.hub.scan or {}).get("candidates") or []
+            name = candidates[0].get("name", "") if candidates else ""
+        if name:
+            self._blueprints.open_reference(name)
+        else:
+            self._blueprints._set_mode("reference")
+
     def set_ui_style(self, style: str) -> None:
         from .ui_style import PROFILE_IDS
         self.cfg["ui_style"] = style if style in PROFILE_IDS else "flight"
@@ -711,7 +731,12 @@ class App:
                 stamp = time.strftime("%H:%M:%S", time.localtime(e["time"]))
                 action = t(f"action.{e['action']}") if e["action"] in self.hub.controller.table else t("log.unknown_action")
                 reason = e["reason"]
-                if e["ok"]:
+                if reason == "OK":
+                    detail = t("settings.control.game")
+                elif reason in {"RATE_LIMITED", "FILTERED", "MAP_INACTIVE", "HOLD_NOT_ALLOWED",
+                                "UNKNOWN_ACTION", "FAILED", "UNAUTHENTICATED"}:
+                    detail = reason
+                elif e["ok"]:
                     detail = t("log.pressed", binding=reason.removeprefix("pressed "))
                 elif reason.startswith("binding not supported ("):
                     detail = t("log.unsupported", binding=reason[len("binding not supported ("):-1])
@@ -853,7 +878,7 @@ class App:
             return
         img = tray_icon_image(Image)
         self._pystray = pystray
-        self.tray = pystray.Icon("sc-signature", img, f"SC Signature {__version__}", self._tray_menu())
+        self.tray = pystray.Icon("sc-signature", img, self._tray_title(), self._tray_menu())
         self.tray.run_detached()
 
     def _tray_menu(self):
@@ -862,12 +887,15 @@ class App:
         q = self.ui_queue
         M = pystray.MenuItem
         return pystray.Menu(
+            M(lambda _i: self._tray_title(), None, enabled=False),
             M(lambda _i: self._tray_tablet_text(), tray_action(q, self.toggle_lan),
               checked=lambda _i: self.tablet_link_enabled()),
             # Owner 25.11: the tablet says "PC: tray icon -> Allow control from the tablet"; this is that one tap.
             # The same flag as Settings -> Controls (hub.set_control_allowed: saved, sent to the tablet at once).
             M(lambda _i: t("tray.control"), tray_action(q, self.toggle_control),
               checked=lambda _i: bool(self.cfg["control"]["allow"])),
+            # 30.11: game channel (LIVE/PTU) after control, so the owner's "one tap" control keeps its place
+            M(lambda _i: t("tray.channel", channel=self._channel_text()), self._tray_channel_menu()),
             M(lambda _i: t("tray.overlay_state",
                            status=t("state.on") if self.cfg["overlay"]["show"] else t("state.off")),
               tray_action(q, self.toggle_overlay), checked=lambda _i: bool(self.cfg["overlay"]["show"])),
@@ -877,9 +905,46 @@ class App:
               checked=lambda i: bool(self.cfg["threat_frame"].get("enabled")),
               enabled=True),
             M(t("tray.settings"), tray_action(q, self.show_settings)),
+            M(lambda _i: t("bp.title"), tray_action(q, self.show_blueprints)),
+            M(lambda _i: t("lib.open_reference"), tray_action(q, self.open_reference)),
             M(t("tray.export"), tray_action(q, self.save_diagnostics)),
             M(t("tray.quit"), tray_action(q, self.quit)),
         )
+
+    def _channel_text(self) -> str:
+        channel = self.hub.active_channel
+        name = channel.get("channel") or t("tray.channel_auto")
+        return " ".join(part for part in (name, channel.get("version")) if part)
+
+    def _tray_channel_menu(self):
+        """Discovered game channels; choosing one changes a setting, never sends a game command."""
+        pystray = self._pystray
+        q = self.ui_queue
+        M = pystray.MenuItem
+        options = self.hub.channels_message().get("available", [])
+        selected = self.cfg.get("game", {}).get("channel", "Auto")
+
+        def label(option):
+            channel = option.get("channel", "")
+            name = t("tray.channel_auto") if channel == "auto" else channel
+            return " ".join(part for part in (name, option.get("version")) if part)
+
+        return pystray.Menu(*[
+            M(label(option), tray_action(q, lambda channel=option["channel"]: self.set_game_channel(channel)),
+              checked=lambda _i, channel=option["channel"]: ("Auto" if channel == "auto" else channel) == selected)
+            for option in options
+        ])
+
+    def _tray_title(self) -> str:
+        channel = self.hub.active_channel
+        suffix = " ".join(x for x in (channel.get("channel"), channel.get("version")) if x)
+        return f"SC Signature {__version__}" + (f" · {suffix}" if suffix else "")
+
+    def set_game_channel(self, channel: str) -> None:
+        self.hub.set_channel(channel)
+        if self._blueprints and self._blueprints.exists():
+            self._blueprints._render()
+        self._update_tray()
 
     def set_language(self, setting: str) -> None:
         """Tray -> Language: switch at once (menu rebuilt, overlay texts refreshed)."""
@@ -1115,6 +1180,8 @@ class App:
         self.cfg["diagnostics"] = settings
         self.cfg.save()
         journal.enabled = bool(enabled)
+        from . import cmdlog
+        cmdlog.enabled = bool(enabled)
         self.worker.save_failures = bool(enabled)
         if not enabled:
             diagnostics_module.clear_collected_data((data_dir(), app_dir()))
@@ -1140,7 +1207,7 @@ class App:
         clear_failure_frames()
 
     def run(self, select: bool = False, pair: bool = False, settings: Optional[str] = None,
-            export_preview: bool = False) -> None:
+            export_preview: bool = False, blueprints: bool = False) -> None:
         self._start_tray()
         if self.demo:
             self.demo_scans = DemoScans(self.worker.evaluate, self._from_thread(self.hub.on_scan))
@@ -1169,6 +1236,8 @@ class App:
             self.root.after(150, self.show_pairing)
         if settings:
             self.root.after(150, lambda: self.show_settings(settings))
+        if blueprints:
+            self.root.after(150, self.show_blueprints)
         if export_preview:
             self.root.after(200, self.save_diagnostics)
         self.root.mainloop()
@@ -1184,6 +1253,7 @@ def main(argv=None) -> int:
                     choices=("tablet", "game", "overlay", "threat", "control", "diagnostics", "about"),
                     help="open Settings after launch, optionally at a named tab")
     ap.add_argument("--export-preview", action="store_true", help="open the diagnostics archive preview after launch")
+    ap.add_argument("--blueprints", action="store_true", help="open the BLUEPRINTS main tab after launch")
     ap.add_argument("--port", type=int, help="LAN port for this run")
     ap.add_argument("--bind", help="LAN address to bind for this run (default: this PC's LAN address)")
     ap.add_argument("--telemetry", action="store_true", help="read the game's telemetry stream for this run")
@@ -1232,10 +1302,13 @@ def main(argv=None) -> int:
     from . import journal
     from .netguard import remove_stale_autostart, single_instance
     journal.enabled = bool((cfg.get("diagnostics") or {}).get("help_improve", False))
+    from . import cmdlog
+    cmdlog.enabled = journal.enabled         # the command log is diagnostics too: opt-in with "Help improve"
     if not single_instance():
         return 0                             # already running: the tray icon is there
     remove_stale_autostart()
     App(cfg, demo=args.demo, ocr_backend=args.ocr, threat_demo=args.threat_frame_demo,
         language_override=args.lang).run(
-        select=args.select, pair=args.pair, settings=args.settings, export_preview=args.export_preview)
+        select=args.select, pair=args.pair, settings=args.settings, export_preview=args.export_preview,
+        blueprints=args.blueprints)
     return 0

@@ -18,7 +18,7 @@ SETTINGS_BY_TAB = {
     "tablet": ("tablet_link", "paired_devices", "pairing_code"),
     "overlay": ("overlay_enabled", "overlay_opacity", "overlay_position", "overlay_hold", "ui_style"),
     "threat": ("threat_enabled", "threat_levels", "threat_flashing", "threat_rules"),
-    "game": ("game_folder", "telemetry", "screen_area", "recognition_mode", "mode_keys", "hold_on_zoom"),
+    "game": ("game_folder", "telemetry", "game_channel", "screen_area", "recognition_mode", "mode_keys", "hold_on_zoom"),
     "control": ("tablet_control", "key_bindings"),
     "diagnostics": ("help_improve", "diagnostic_usage", "export_diagnostics"),
     "about": ("language", "about", "concept"),
@@ -382,6 +382,19 @@ class SettingsWindow:
                     self.app.set_telemetry_enabled)
         self.telemetry_label = tk.Label(box, bg=PANEL, fg=FG, anchor="w", font=(self.app.font_name, 10))
         self.telemetry_label.pack(fill="x", pady=(0, 6))
+        # Channel folders are discovered locally; the setting is intentionally a
+        # directory name, never a full personal install path.
+        try:
+            from .gamesetup import find_installs
+            channels = ["Auto"] + sorted({i.channel for i in find_installs()})
+        except Exception:
+            channels = ["Auto", "LIVE", "PTU"]
+        self._combo(box, "game_channel", t("settings.game.channel"), {x: x for x in channels},
+                    self.app.cfg.get("game", {}).get("channel", "Auto"), self.app.set_game_channel)
+        active = self.app.hub.active_channel
+        active_text = " ".join(x for x in (active.get("channel"), active.get("version")) if x) or t("tray.channel_auto")
+        tk.Label(box, text=t("settings.game.channel_active", channel=active_text),
+                 bg=PANEL, fg=DIM, anchor="w", font=(self.app.font_name, 10)).pack(fill="x", pady=(0, 6))
         area = self._row(box, t("settings.game.area"))
         ttk.Button(area, style="Settings.TButton", text=t("settings.game.select_area"), command=self.app.select_area).pack(side="left")
 
@@ -424,9 +437,10 @@ class SettingsWindow:
                     button["source"], t("settings.control.default"))
                 key = button["binding"] if button["bound"] else (
                     t("settings.control.mouse_key") if button["source"] == "mouse" else t("settings.control.unbound"))
+                if button["source"] == "game":
+                    key, source = t("settings.control.game"), t("settings.control.direct")
                 self.bindings.insert("", "end", values=(t(f"action.{button['action']}"), key, source))
 
-    # ---------------------------------------------------------------------- about
     def _diagnostics_tab(self, page) -> None:
         diagnostics = self._section(
             page, t("settings.diagnostics.title"), t("settings.diagnostics.hint"))
@@ -458,6 +472,9 @@ class SettingsWindow:
                  justify="left", font=(self.app.font_name, 10)).pack(fill="x", pady=4)
         tk.Label(about, text=legal.FANKIT_DISCLAIMER, bg=PANEL, fg=FG, wraplength=560, anchor="w",
                  justify="left", font=(self.app.font_name, 10)).pack(fill="x", pady=4)
+        source = tk.Label(about, text=legal.SOURCES, bg=PANEL, fg=ACCENT, wraplength=560, anchor="w",
+                          justify="left", font=(self.app.font_name, 10))
+        source.pack(fill="x", pady=4)
         ttk.Button(about, style="Settings.TButton", text=t("settings.about.concept"), command=self._concept).pack(anchor="w", pady=(8, 0))
 
     def _concept(self):
@@ -489,7 +506,7 @@ class SettingsWindow:
             self.vars["tablet_link"].set(self.app.tablet_link_enabled())
         if self.telemetry_label:
             status = self.app.hub.telemetry.status
-            if status not in ("off", "connecting", "live", "ended", "unavailable", "demo"):
+            if status not in ("off", "connecting", "live", "ended", "unavailable", "unauthenticated", "demo"):
                 status = "error"
             self.telemetry_label.configure(text=t(f"settings.telemetry.{status}"))
         if self.diagnostics_label:

@@ -16,7 +16,7 @@ val generatedAssets = layout.buildDirectory.dir("generated/scsig-assets")
 val syncSharedAssets by tasks.registering(Sync::class) {
     into(generatedAssets)
     from(File(scsigRoot, "shared")) {
-        include("themes.json", "protocol/*.json")
+        include("themes.json", "protocol/*.json", "scmdb/**/*.json", "scmdb/**/*.md")
     }
     from(File(scsigRoot, "ios/SCSignature/Fonts")) {
         include("*.ttf", "OFL-*.txt")
@@ -35,16 +35,16 @@ val syncSharedAssets by tasks.registering(Sync::class) {
 
 android {
     namespace = "com.minitools.scsignature"
-    compileSdk = 34
+    compileSdk = 36
     buildToolsVersion = "34.0.0"
 
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         applicationId = "com.minitools.scsignature"
         minSdk = 26
-        targetSdk = 34
-        versionCode = 41
-        versionName = "0.6.0"
+        targetSdk = 36
+        versionCode = 47
+        versionName = "0.9.2"
     }
 
     // Release signing: the key lives outside the repository (~/Projects/MiniTools/sc-signature-keys/), its password in

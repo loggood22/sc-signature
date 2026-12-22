@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "effectiveResistancePct": 12.5,
+      "instability": null,
+      "marginPct": 1606.25,
+      "mass": 1000.0,
+      "name": "easy",
+      "possible": true,
+      "power": 3900.0,
+      "powerAvailable": 3900.0,
+      "powerNeeded": 228.57,
+      "resistanceFactor": 1.25,
+      "resistancePct": 10.0
+    },
+    {
+      "effectiveResistancePct": 95.0,
+      "instability": null,
+      "marginPct": -2.5,
+      "mass": 1000.0,
+      "name": "hard",
+      "possible": false,
+      "power": 3900.0,
+      "powerAvailable": 3900.0,
+      "powerNeeded": 4000.0,
+      "resistanceFactor": 1.25,
+      "resistancePct": 80.0
+    }
+  ],
+  "schema": 1
+}

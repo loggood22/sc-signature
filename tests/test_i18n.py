@@ -39,7 +39,8 @@ def test_placeholders_match():
 
 def test_russian_is_actually_russian():
     cyr = re.compile("[а-яё]", re.I)
-    same_ok = {"lang.en", "lang.ru", "pair.pin", "status.lan_on"}   # names / numbers only
+    same_ok = {"lang.en", "lang.ru", "pair.pin", "status.lan_on",   # names / numbers only
+               "bp.method.ROC"}                                   # the vehicle's name
     for k, ru in TABLE["ru"].items():
         if k not in same_ok:
             assert cyr.search(ru), k

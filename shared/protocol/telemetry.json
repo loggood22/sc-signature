@@ -18,11 +18,48 @@
             }
           }
         }
+      },
+      "header": {
+        "game_time_unix_ms": 1795000000000
+      },
+      "game": {
+        "state": "IN_GAME",
+        "menu_open": false,
+        "game_mode": "SC_Default",
+        "debug": {
+          "fps": 59.8,
+          "frame_time_ms": 16.7,
+          "network": {
+            "ping_ms": 42.0,
+            "packet_loss_percent": 0.1
+          },
+          "shard_name": "Stanton Simulator"
+        }
+      },
+      "actor": {
+        "state": {
+          "operator_mode": "FLIGHT",
+          "missions": [
+            {
+              "contract_id": "demo",
+              "title": "Delivery",
+              "status": "tracked",
+              "revision": 2,
+              "objectives_completed": 1,
+              "objectives_total": 3,
+              "ends_at_unix_ms": 1795002520000
+            }
+          ]
+        }
       }
     },
     "age": {
       "vehicle": 0.0
     },
-    "events": []
+    "events": [],
+    "channel": {
+      "channel": "LIVE",
+      "version": "5.0.205.33738"
+    }
   }
 }

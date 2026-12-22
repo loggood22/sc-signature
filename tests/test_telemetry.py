@@ -69,7 +69,7 @@ def test_grpc_stream(fake_game):
         time.sleep(0.05)
     src.stop()
     assert st.frames["vehicle"]["state"]["name"] == "MISC Prospector"
-    assert st.frames["actor"]["state"]["uec_balance"] == 1284550
+    assert st.frames["actor"]["state"]["uec_balance"] == 1000000
 
 
 def test_stop_during_rpc_creation_cancels_without_reading(monkeypatch):
@@ -130,3 +130,30 @@ def test_readable_frames_are_rebuilt_only_for_a_new_frame(monkeypatch):
     state.apply(next(iter(T.demo_frames())))
     state.snapshot()
     assert len(calls) == 2
+
+
+def test_passphrase_is_sent_and_a_wrong_one_is_reported_as_unauthenticated():
+    """5.0 LIVE: the source sends the USER.cfg passphrase as Bearer; a wrong one is the 'unauthenticated' status."""
+    from tools.sim_telemetry import TelemetrySimulator
+    sim = TelemetrySimulator(port=0, hz=50, passphrase="right")
+    port = sim.start()
+    try:
+        bad = tm.TelemetryState()
+        src = tm.GrpcSource(f"127.0.0.1:{port}", bad, retry_s=0.2, discover=False, passphrase=lambda: "wrong")
+        src.start()
+        deadline = time.time() + 5
+        while time.time() < deadline and bad.status != "unauthenticated":
+            time.sleep(0.05)
+        seen = bad.status
+        src.stop()
+        assert seen == "unauthenticated" and not bad.frames
+        good = tm.TelemetryState()
+        src = tm.GrpcSource(f"127.0.0.1:{port}", good, retry_s=0.2, discover=False, passphrase=lambda: "right")
+        src.start()
+        deadline = time.time() + 5
+        while time.time() < deadline and "vehicle" not in good.frames:
+            time.sleep(0.05)
+        src.stop()
+        assert "vehicle" in good.frames and "game" in good.frames
+    finally:
+        sim.stop()

@@ -212,5 +212,25 @@ def game_in_foreground(clock: Callable[[], float] = time.monotonic) -> bool:
         return False
 
 
+def foreground_owner() -> str:
+    """Image name of the process that owns the foreground window (debug log only), or why it is unknown."""
+    if sys.platform != "win32":
+        return "not windows"
+    try:
+        import ctypes
+        from ctypes import wintypes
+        user32 = _user32()
+        hwnd = user32.GetForegroundWindow()
+        if not hwnd:
+            return "no foreground window"
+        pid = wintypes.DWORD()
+        if not (user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid)) and pid.value):
+            return "no owner pid"
+        import psutil
+        return psutil.Process(pid.value).name()
+    except Exception as e:
+        return f"error {type(e).__name__}"
+
+
 def make_sender():
     return WindowsSender() if sys.platform == "win32" else RecordingSender()

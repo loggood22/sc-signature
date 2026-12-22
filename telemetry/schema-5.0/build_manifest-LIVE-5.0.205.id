@@ -1,0 +1,14 @@
+{
+    "Data": {
+        "Branch": "sc-alpha-5.0.0",
+        "BuildDateStamp": "Fri Dec 18 2026",
+        "BuildId": "d3a8a3b1-7ae2-45b7-a0e7-771fe5ae2de2",
+        "BuildTimeStamp": "05:20:24 PM CST",
+        "Config": "shipping",
+        "Platform": "pc",
+        "RequestedP4ChangeNum": "13468618",
+        "Shelved_Change": "",
+        "Tag": "public",
+        "Version": "5.0.205.33738"
+    }
+}

@@ -150,7 +150,7 @@ class Phone:
             self.outcome = "wrong_pc"             # no code typed and not the paired PC: say nothing
             return
         challenge = json.loads(await ws.recv())
-        assert challenge["type"] == "challenge" and challenge["v"] == 2
+        assert challenge["type"] == "challenge" and challenge["v"] == 4
         state = None
         if self.known and self.known["fp"] == pc_fp:
             await self._send(ws, {"type": "hello", "device": self.known["device"], "token": self.known["token"]})

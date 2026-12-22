@@ -127,7 +127,8 @@ def clear_collected_data(roots: Iterable[Path]) -> int:
     removed = 0
     for root in {Path(root) for root in roots}:
         logs = root / "logs"
-        targets = [logs / "mode.log", logs / "mode.old.log", logs / "link.log", logs / "link.old.log"]
+        targets = [logs / "mode.log", logs / "mode.old.log", logs / "link.log", logs / "link.old.log",
+                   logs / "commands.log", logs / "commands.old.log"]
         targets += [p for folder in ("unread", "unknown") for p in (logs / folder).glob("*.png")]
         for path in targets:
             try:

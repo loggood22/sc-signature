@@ -35,7 +35,67 @@ struct DemoTourGenerator {
         return telemetry(profile: Self.ships[shipIndex], localTick: safe % Self.ticksPerShip, shipIndex: shipIndex)
     }
 
-    func stillTelemetry() -> Telemetry { telemetry(profile: Self.ships[1], localTick: 31, shipIndex: 1) }
+    func stillTelemetry(scene: String? = nil) -> Telemetry {
+        var result = telemetry(profile: Self.ships[1], localTick: 31, shipIndex: 1)
+        if scene == "auth" { return Telemetry(status: "unauthenticated", channel: result.channel) }
+        // Only public location names from the anonymised New Babbage fixture. No identity or balance.
+        if scene == "foot" {
+            let names = ["Stanton System", "Stanton", "microTech", "New Babbage"]
+            let location = ActorLocation(hierarchy: names.map { LocationName(displayName: $0) },
+                                         jurisdiction: LocationName(displayName: "microTech"), armisticeZone: false)
+            let full = Gauge(current: 100, max: 100)
+            let actor = ActorFrame(vitals: Vitals(health: full, oxygen: Gauge(current: 1, max: 1),
+                hunger: full, thirst: full, bodyTemperature: Gauge(current: 36.5, max: 100),
+                heartRate: 62.68, gravity: 1, pressure: 1), state: ActorState(locomotion: "ON_FOOT", location: location),
+                environment: ActorEnvironment(externalTemperature: 21, breathableAtmosphere: true))
+            return Telemetry(status: "demo", context: "on_foot", frames: Frames(actor: actor,
+                game: GameFrame(state: "IN_GAME", menuOpen: false, gameMode: "SC_Default")), channel: result.channel)
+        }
+        if scene == "contract" {
+            result.frames?.actor?.state?.trackedContract = ActorContract(details: ContractDetails(
+                title: "Delivery: Port Tressler", giverName: "Covalex",
+                currentObjective: ContractObjective(text: "Deliver the package to Port Tressler"),
+                objectivesCompleted: 1, objectivesTotal: 2))
+            result.frames?.game = GameFrame(state: "IN_GAME")
+            return result
+        }
+        guard var frames = result.frames, var vehicleFrame = frames.vehicle, var vehicle = vehicleFrame.state else { return result }
+        vehicle.health = 0.87
+        vehicle.masterMode = MasterMode(mode: "NAVIGATION", spooled: true)
+        vehicle.quantumTravel = QuantumTravel(state: "ALIGNING", spoolRatio: 1, calibrationRatio: 0.64,
+                                               destination: LocationName(id: nil, displayName: "ARC-L1"), etaSeconds: 200,
+                                               remainingDistanceM: 21_400_000_000)
+        vehicleFrame.state = vehicle
+        frames.vehicle = vehicleFrame
+        let debug = GameDebug(fps: 59.8, network: GameNetwork(pingMs: 42, packetLossPercent: 0.1), shardName: "Stanton Simulator")
+        frames.game = GameFrame(state: "IN_GAME", menuOpen: scene == "menu", gameMode: "SC_Default",
+                                debug: scene == "game" ? debug : nil)
+        if ["mining", "salvage", "turret"].contains(scene ?? "") { frames.actor?.state?.operatorMode = scene?.uppercased() }
+        if scene == "performance" {
+            frames.game?.debug = GameDebug(fps: 60, network: GameNetwork(pingMs: 42, bitsPerSecondIn: 240000,
+                bitsPerSecondOut: 84000), frameTimeMs: 16.7, mainThreadMs: 9, renderThreadMs: 11, gpuMs: 14,
+                vram: VideoMemory(usedMb: 8120, budgetMb: 12000),
+                server: ServerPerformance(fps: 30, minFrameTimeMs: 29, maxFrameTimeMs: 49, hitchCount: 2),
+                universeTimeUnixMs: 30928536000000)
+        }
+        if scene == "mission" || scene == "data" {
+            frames.header = FrameHeader(gameTimeUnixMs: 1795000000000)
+            frames.actor?.state?.missions = [
+                ContractDetails(title: "Delivery", giverName: "Covalex", currentObjective: ContractObjective(text: "Deliver to Port Tressler"),
+                    objectivesCompleted: 1, objectivesTotal: 3, endsAtUnixMs: 1795002520000, contractId: "a", status: "tracked",
+                    reward: "12500", systems: ["Stanton"],
+                    blueprints: [MissionBlueprint(id: "87e05846-69fd-4328-a809-5fd78c31c86c", name: "Aves Arms")]),
+                ContractDetails(title: "Patrol", currentObjective: ContractObjective(text: "Reach the beacon"),
+                    contractId: "b", status: "active"),
+                ContractDetails(title: "Survey", contractId: "c", status: "done", reputation: "50")]
+        }
+        if scene == "activity" {
+            frames.activity = [ActivityItem(time: "09:41:00", kind: "hangar"),
+                               ActivityItem(time: "09:34:07", kind: "shop", detail: "MedPen · 100 aUEC · Success")]
+        }
+        result.frames = frames
+        return result
+    }
 
     func telemetry(profile: DemoShipProfile, localTick: Int, shipIndex: Int = 0) -> Telemetry {
         let tick = min(Self.ticksPerShip - 1, max(0, localTick))
@@ -62,7 +122,26 @@ struct DemoTourGenerator {
 
         var annunciators = Dictionary(uniqueKeysWithValues:
             ["pwr", "wpn", "thr", "shld", "cool", "qdrv", "radr", "prox", "hit", "misl"].map { ($0, "NOMINAL") })
-        annunciators["qdrv"] = "OFF"
+        let quantumState: String
+        let spool: Double
+        let calibration: Double
+        let eta: Double
+        let distance: Double
+        switch tick {
+        case 0...7: quantumState = "OFF"; spool = 0; calibration = 0; eta = 0; distance = 0
+        case 8...15: quantumState = "IDLE"; spool = 0; calibration = 0; eta = 0; distance = 12_345_678
+        case 16...25:
+            quantumState = "ALIGNING"; spool = Double(tick - 16) / 9; calibration = Double(tick - 16) / 12
+            eta = 42; distance = 12_345_678
+        case 26...40:
+            quantumState = "TRAVELING"; spool = 1; calibration = 1
+            eta = Double(41 - tick) * 3; distance = Double(41 - tick) / 15 * 12_345_678
+        case 41...50:
+            quantumState = "COOLDOWN"; spool = 0; calibration = Double(50 - tick) / 9
+            eta = 0; distance = 0
+        default: quantumState = "IDLE"; spool = 0; calibration = 0; eta = 0; distance = 0
+        }
+        annunciators["qdrv"] = quantumState == "OFF" ? "OFF" : "NOMINAL"
         annunciators["shld"] = (22...42).contains(tick) ? "MINOR_ON" : "NOMINAL"
         annunciators["hit"] = (21...25).contains(tick) ? "MAJOR_ON" : "NOMINAL"
         let boostOn = (13...23).contains(tick)
@@ -84,7 +163,19 @@ struct DemoTourGenerator {
             "ifcsCoupled": .availability(.init(enabled: true, active: true)),
             "ifcsEsp": .availability(.init(enabled: true, active: true)),
             "ifcsGSafe": .availability(.init(enabled: true, active: true)),
-            "ifcsCruiseMode": .availability(.init(enabled: true, active: (20...39).contains(tick))),
+            "ifcsGravityCompensation": .flag(true),
+            "ifcsSpacebreakEnablesBoost": .flag(true),
+            "ifcsProximityAssistLanding": .flag(true),
+            "ifcsStability": .flag(true),
+            "ifcsCore": .flag(false),
+            "ifcsWindCompensation": .flag(true),
+            "ifcsCommandBehaviour": .flag(true),
+            "ifcsGSafeDisabledByBoost": .flag(false),
+            "advancedHudEnabledScm": .flag(true),
+            "advancedHudEnabledNav": .flag(true),
+            "advancedHudLabels": .flag(false),
+            "coursePrediction": .flag(true),
+            "flightLightAmplification": .flag(true),
             "ifcsSpeedLimiter": .availability(.init(enabled: true, active: false)),
             "ifcsProximityAssist": .availability(.init(enabled: true, active: true)),
         ]
@@ -98,8 +189,11 @@ struct DemoTourGenerator {
             power: ["powerplants": true, "engines": true, "weapons": true, "coolers": true,
                     "lifeSupport": true, "gravityGenerators": true, "sensors": true,
                     "shieldGenerators": true, "shieldEmitters": true],
-            shieldSectors: shields)
+            shieldSectors: shields, shields: Shields(level: shields.values.reduce(0, +) / Double(shields.count), faces: sectorNames.compactMap { shields[$0] }),
+            health: 0.94, masterMode: MasterMode(mode: tick < 20 ? "NAVIGATION" : tick < 40 ? "SCM" : "STEALTH", spooled: spool > 0),
+            quantumTravel: QuantumTravel(state: quantumState, spoolRatio: spool, calibrationRatio: calibration, destination: LocationName(id: nil, displayName: "ARC-L1"), etaSeconds: eta, remainingDistanceM: distance))
         let weapons = WeaponsFrame(
+            settings: ["gimbalsLocked": true, "precisionLines": false, "staggeredFire": true, "useLagPips": false, "useSinglePips": true, "useFadingPips": false, "magnifiedUi": true, "fallbackConvergenceDistance": false],
             presetIndex: 1, presetName: "Primary",
             weapons: [Weapon(name: "CF-337_Panther", display: "Panther repeater S3", isPowered: true, readyToFire: true, containedInPreset: true)],
             countermeasures: [Countermeasure(type: "DECOY", amount: profile.decoys), Countermeasure(type: "NOISE", amount: profile.noise)])
@@ -108,12 +202,13 @@ struct DemoTourGenerator {
                            hunger: Gauge(current: 68, max: 100), thirst: Gauge(current: 57, max: 100),
                            bodyTemperature: Gauge(current: 36.8, max: 42), heartRate: 72 + 5 * sin(seconds * 0.9),
                            gravity: 1, pressure: 1, intoxicationLevel: 0),
-            state: ActorState(locomotion: "SEATED", crewRole: "PILOT", seatName: "Pilot seat", seatDisplay: "Pilot Seat", uecBalance: nil),
+            state: ActorState(locomotion: "SEATED", crewRole: "PILOT", seatName: "Pilot seat", seatDisplay: "Pilot Seat", uecBalance: nil,
+                              operatorMode: "FLIGHT", location: ActorLocation(hierarchy: [LocationName(id: nil, displayName: "Stanton"), LocationName(id: nil, displayName: "Crusader")], jurisdiction: LocationName(id: nil, displayName: "Crusader Security"), armisticeZone: false), trackedContract: ActorContract(details: ContractDetails(title: "Demo delivery", giverName: "Covalex", currentObjective: ContractObjective(text: "Deliver the package"), objectivesCompleted: 1, objectivesTotal: 3, endsAtUnixMs: nil)), crimeStat: 2, playerName: "Demo Pilot"),
             environment: ActorEnvironment(externalTemperature: -12.5, ambientRadiationRate: 0.02 + 0.006 * sin(seconds), breathableAtmosphere: false))
         return Telemetry(status: "demo", source: "on-device synthetic demo", context: "ship",
                          frames: Frames(vehicle: VehicleFrame(state: vehicle), weapons: weapons, actor: actor),
                          age: ["vehicle": 0.05, "weapons": 0.05, "actor": 0.05],
-                         events: [GameEventItem(type: "ACTOR_ENTER_SEAT", ago: seconds)])
+                         events: [GameEventItem(type: "ACTOR_ENTER_SEAT", ago: seconds)], channel: ChannelInfo(channel: "LIVE", version: "5.0.205.33738"))
     }
 
     private func shieldHit(_ tick: Int, floor: Double) -> Double {
@@ -145,6 +240,7 @@ final class DemoFeed {
     private let playback: DemoPlayback
     private let generator: DemoTourGenerator
     private let fixedProfile: DemoShipProfile
+    private let contractEndsAtUnixMs: Int64
 
     init() {
         let defaults = UserDefaults.standard
@@ -156,6 +252,7 @@ final class DemoFeed {
         fixedProfile = DemoShipProfile(displayName: ship, manufacturer: maker,
             className: "\(maker.uppercased().prefix(4))_\(ship.replacingOccurrences(of: " ", with: "_"))",
             cruiseSpeed: 720, boostReserve: 0.68, hydrogenFuel: 0.76, quantumFuel: 0.63, decoys: 18, noise: 6)
+        contractEndsAtUnixMs = Int64(Date().timeIntervalSince1970 * 1000) + 42 * 60 * 1000
     }
 
     static let sampleScans: [ScanPayload] = {
@@ -202,9 +299,10 @@ final class DemoFeed {
         var result: Telemetry
         switch playback {
         case .tour: result = generator.telemetry(tick)
-        case .shot: result = generator.stillTelemetry()
+        case .shot: result = generator.stillTelemetry(scene: UserDefaults.standard.string(forKey: "liveShot"))
         case .loop: result = generator.telemetry(profile: fixedProfile, localTick: tick % DemoTourGenerator.ticksPerShip)
         }
+        result = withDemoContractEnd(result)
         if let forced = UserDefaults.standard.string(forKey: "cautionDemo")?.lowercased(),
            ["prox", "misl"].contains(forced), var frames = result.frames, var vehicle = frames.vehicle?.state {
             var values = Dictionary(uniqueKeysWithValues: (vehicle.annunciators ?? [:]).keys.map { ($0, "NOMINAL") })
@@ -213,6 +311,19 @@ final class DemoFeed {
             frames.vehicle = VehicleFrame(state: vehicle)
             result.frames = frames
         }
+        return result
+    }
+
+    private func withDemoContractEnd(_ telemetry: Telemetry) -> Telemetry {
+        var result = telemetry
+        guard var frames = result.frames, var actor = frames.actor, var state = actor.state,
+              var contract = state.trackedContract, var details = contract.details else { return result }
+        details.endsAtUnixMs = contractEndsAtUnixMs
+        contract.details = details
+        state.trackedContract = contract
+        actor.state = state
+        frames.actor = actor
+        result.frames = frames
         return result
     }
 }

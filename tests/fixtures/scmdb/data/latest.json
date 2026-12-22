@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "channels": {
+    "ptu": {
+      "version": "5.0.0-ptu.sample",
+      "generated_at": "2026-12-01T18:23:35Z",
+      "files": {
+        "mining_data": "mining_data-5.0.0-ptu.sample.json",
+        "mining_equipment": "mining_equipment-5.0.0-ptu.sample.json",
+        "crafting_blueprints": "crafting_blueprints-5.0.0-ptu.sample.json",
+        "merged": "merged-5.0.0-ptu.sample.json"
+      }
+    }
+  }
+}

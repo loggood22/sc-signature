@@ -342,3 +342,87 @@ def test_autostart_entries_of_other_folders_are_removed_current_stays():
         ("OneDrive", r'"C:\Program Files\Microsoft OneDrive\OneDrive.exe" /background'),
     ]
     assert netguard.stale_run_values(entries, own) == ["SCSig old", "SCSig unquoted"]
+
+
+# ----------------------------------------------------------------------------- 5.0 LIVE passphrase (19.12.2026)
+
+def fake_game_5(root: Path, channel: str = "LIVE", version: str = "5.0.205.33738") -> Path:
+    ch = fake_game(root, channel) / channel
+    (ch / "build_manifest.id").write_text(json.dumps({"Data": {"Version": version}}), encoding="utf-8")
+    return ch
+
+
+def test_passphrase_reading_last_assignment_wins_quotes_and_comments():
+    data = (b"; server.game.telemetry.passphrase = commented\r\n"
+            b"server.game.telemetry.passphrase = first\r\n"
+            b"Server.Game.Telemetry.Passphrase = \"a;b--c\"\r\n")
+    assert G.passphrase_in(data) == "a;b--c"
+    assert G.passphrase_in(b"server.game.telemetry.passphrase =   \r\n") is None
+    assert G.passphrase_in(b"grpc.client.server.enabled = 1\r\n") is None
+
+
+def test_5_0_enable_adds_a_generated_passphrase_never_recorded_and_disable_restores_bytes(tmp_path, state):
+    live = fake_game_5(tmp_path)
+    cfg = live / "USER.cfg"
+    original = b"sys_MaxFPS = 144\r\n"
+    cfg.write_bytes(original)
+    assert "added" in G.enable(live, state)
+    data = cfg.read_bytes()
+    for line in G.TELEMETRY_5_LINES:
+        assert line.encode("ascii") in data
+    secret = G.read_passphrase(cfg)
+    assert secret and re.fullmatch(r"[0-9a-f]{64}", secret)
+    assert G.passphrase_state(cfg) == "set"
+    saved = G.SetupState(state.path).path.read_text(encoding="utf-8")
+    assert secret not in saved and G.PASS_MASK in saved          # the state file never holds the secret
+    assert "already" in G.enable(live, state)                     # second run: nothing new
+    assert cfg.read_bytes() == data
+    assert "removed" in G.disable(cfg, state)
+    assert cfg.read_bytes() == original
+
+
+def test_5_0_their_own_passphrase_is_kept_and_not_duplicated(tmp_path, state):
+    live = fake_game_5(tmp_path)
+    cfg = live / "USER.cfg"
+    cfg.write_bytes(b"server.game.telemetry.passphrase = mine-is-this\r\n")
+    G.enable(live, state)
+    assert G.read_passphrase(cfg) == "mine-is-this"
+    assert cfg.read_bytes().lower().count(G.PASS_KEY.encode("ascii")) == 1
+
+
+def test_5_0_created_file_with_passphrase_is_removed_again(tmp_path, state):
+    live = fake_game_5(tmp_path)
+    cfg = live / "USER.cfg"
+    assert "created" in G.enable(live, state)
+    assert G.read_passphrase(cfg)
+    G.disable(cfg, state)
+    assert not cfg.exists()
+
+
+def test_5_0_generated_passphrase_goes_even_after_the_person_edited_the_file(tmp_path, state):
+    live = fake_game_5(tmp_path)
+    cfg = live / "USER.cfg"
+    cfg.write_bytes(b"a = 1\n")
+    G.enable(live, state)
+    cfg.write_bytes(cfg.read_bytes() + b"b = 2\n")                 # a foreign line after the added ones
+    G.disable(cfg, state)
+    left = cfg.read_bytes()
+    assert G.PASS_KEY.encode("ascii") not in left and b"b = 2" in left and left.startswith(b"a = 1\n")
+
+
+def test_5_0_profile_passphrase_is_read_and_not_duplicated_in_user_cfg(tmp_path, state):
+    """LIVE 5.0.205 (19.12.2026): with telemetry switched on in the game, the passphrase lives in the profile
+    (attributes.xml GameTelemetryPassphrase) and USER.cfg may have none. Read it; never add a second one."""
+    live = fake_game_5(tmp_path)
+    attrs = live / G.PROFILE_ATTRIBUTES
+    attrs.parent.mkdir(parents=True)
+    attrs.write_text('<Attributes>\n <Attr name="GameTelemetryEnabled" value="1"/>\n'
+                     ' <Attr name="GameTelemetryPassphrase" value="from-the-game&amp;x"/>\n</Attributes>\n', encoding="utf-8")
+    cfg = live / "USER.cfg"
+    cfg.write_bytes(b"g_language = english\r\n")
+    assert G.read_passphrase(cfg) == "from-the-game&x"
+    assert G.passphrase_state(cfg) == "profile"
+    G.enable(live, state)
+    assert G.PASS_KEY.encode("ascii") not in cfg.read_bytes()
+    cfg.write_bytes(cfg.read_bytes() + b"server.game.telemetry.passphrase = mine\r\n")
+    assert G.read_passphrase(cfg) == "mine"                          # an explicit USER.cfg value wins

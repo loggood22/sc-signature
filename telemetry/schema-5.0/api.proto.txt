@@ -1,0 +1,200 @@
+name: "sc/game/telemetry/v1/api.proto"
+package: "sc.game.telemetry.v1"
+dependency: "sc/game/telemetry/v1/types.proto"
+message_type {
+  name: "TelemetryStreamRequest"
+}
+message_type {
+  name: "TelemetryStreamResponse"
+  field {
+    name: "header"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.FrameHeader"
+  }
+  field {
+    name: "vehicle"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.VehicleFrame"
+  }
+  field {
+    name: "weapons"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.WeaponsFrame"
+  }
+  field {
+    name: "events"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.EventsFrame"
+  }
+  field {
+    name: "actor"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.ActorFrame"
+  }
+  field {
+    name: "force_feedback"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.ForceFeedbackFrame"
+  }
+  field {
+    name: "turret"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.TurretFrame"
+  }
+  field {
+    name: "game"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.GameFrame"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+message_type {
+  name: "TriggerGameActionRequest"
+  field {
+    name: "action_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+  }
+  field {
+    name: "hold_ms"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    oneof_index: 0
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_hold_ms"
+  }
+}
+message_type {
+  name: "TriggerGameActionResponse"
+  field {
+    name: "status"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".sc.game.telemetry.v1.TriggerGameActionStatus"
+  }
+  field {
+    name: "message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+  }
+}
+message_type {
+  name: "ListTriggerableActionsRequest"
+}
+message_type {
+  name: "TriggerableAction"
+  field {
+    name: "action_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+  }
+  field {
+    name: "category"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+  }
+  field {
+    name: "holdable"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+  }
+}
+message_type {
+  name: "ListTriggerableActionsResponse"
+  field {
+    name: "actions"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".sc.game.telemetry.v1.TriggerableAction"
+  }
+}
+enum_type {
+  name: "TriggerGameActionStatus"
+  value {
+    name: "TRIGGER_GAME_ACTION_STATUS_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "TRIGGER_GAME_ACTION_STATUS_OK"
+    number: 1
+  }
+  value {
+    name: "TRIGGER_GAME_ACTION_STATUS_UNKNOWN_ACTION"
+    number: 2
+  }
+  value {
+    name: "TRIGGER_GAME_ACTION_STATUS_MAP_INACTIVE"
+    number: 3
+  }
+  value {
+    name: "TRIGGER_GAME_ACTION_STATUS_RATE_LIMITED"
+    number: 4
+  }
+  value {
+    name: "TRIGGER_GAME_ACTION_STATUS_FAILED"
+    number: 5
+  }
+  value {
+    name: "TRIGGER_GAME_ACTION_STATUS_HOLD_NOT_ALLOWED"
+    number: 6
+  }
+  value {
+    name: "TRIGGER_GAME_ACTION_STATUS_FILTERED"
+    number: 7
+  }
+}
+service {
+  name: "GameTelemetryService"
+  method {
+    name: "TelemetryStream"
+    input_type: ".sc.game.telemetry.v1.TelemetryStreamRequest"
+    output_type: ".sc.game.telemetry.v1.TelemetryStreamResponse"
+    options {
+    }
+    server_streaming: true
+  }
+  method {
+    name: "TriggerGameAction"
+    input_type: ".sc.game.telemetry.v1.TriggerGameActionRequest"
+    output_type: ".sc.game.telemetry.v1.TriggerGameActionResponse"
+    options {
+    }
+  }
+  method {
+    name: "ListTriggerableActions"
+    input_type: ".sc.game.telemetry.v1.ListTriggerableActionsRequest"
+    output_type: ".sc.game.telemetry.v1.ListTriggerableActionsResponse"
+    options {
+    }
+  }
+}
+syntax: "proto3"

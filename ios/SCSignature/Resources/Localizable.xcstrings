@@ -1,6 +1,282 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "mobiGlas":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"mobiGlas"}},"ru":{"stringUnit":{"state":"translated","value":"mobiGlas"}}}},
+    "Helmet":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Helmet"}},"ru":{"stringUnit":{"state":"translated","value":"Шлем"}}}},
+    "Flashlight":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Flashlight"}},"ru":{"stringUnit":{"state":"translated","value":"Фонарь"}}}},
+    "Star map":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Star map"}},"ru":{"stringUnit":{"state":"translated","value":"Звёздная карта"}}}},
+    "Wipe visor":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Wipe visor"}},"ru":{"stringUnit":{"state":"translated","value":"Протереть визор"}}}},
+    "Inventory":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Inventory"}},"ru":{"stringUnit":{"state":"translated","value":"Инвентарь"}}}},
+    "Angry":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Angry"}},"ru":{"stringUnit":{"state":"translated","value":"Злость"}}}},
+    "At ease":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"At ease"}},"ru":{"stringUnit":{"state":"translated","value":"Вольно"}}}},
+    "Attention":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Attention"}},"ru":{"stringUnit":{"state":"translated","value":"Смирно"}}}},
+    "Blah blah":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Blah blah"}},"ru":{"stringUnit":{"state":"translated","value":"Болтовня"}}}},
+    "Bored":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Bored"}},"ru":{"stringUnit":{"state":"translated","value":"Скука"}}}},
+    "Bow":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Bow"}},"ru":{"stringUnit":{"state":"translated","value":"Поклон"}}}},
+    "Burp":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Burp"}},"ru":{"stringUnit":{"state":"translated","value":"Отрыжка"}}}},
+    "Chicken":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Chicken"}},"ru":{"stringUnit":{"state":"translated","value":"Трус"}}}},
+    "Cry":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Cry"}},"ru":{"stringUnit":{"state":"translated","value":"Плач"}}}},
+    "Failure":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Failure"}},"ru":{"stringUnit":{"state":"translated","value":"Провал"}}}},
+    "Flex":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Flex"}},"ru":{"stringUnit":{"state":"translated","value":"Мускулы"}}}},
+    "Flirt":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Flirt"}},"ru":{"stringUnit":{"state":"translated","value":"Флирт"}}}},
+    "Gasp":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Gasp"}},"ru":{"stringUnit":{"state":"translated","value":"Ахнуть"}}}},
+    "Gloat":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Gloat"}},"ru":{"stringUnit":{"state":"translated","value":"Злорадство"}}}},
+    "Greet":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Greet"}},"ru":{"stringUnit":{"state":"translated","value":"Приветствие"}}}},
+    "Launch":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Launch"}},"ru":{"stringUnit":{"state":"translated","value":"Старт"}}}},
+    "Rude":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Rude"}},"ru":{"stringUnit":{"state":"translated","value":"Грубость"}}}},
+    "Sleep":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Sleep"}},"ru":{"stringUnit":{"state":"translated","value":"Сон"}}}},
+    "Smell":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Smell"}},"ru":{"stringUnit":{"state":"translated","value":"Принюхаться"}}}},
+    "Taunt":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Taunt"}},"ru":{"stringUnit":{"state":"translated","value":"Насмешка"}}}},
+    "Threaten":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Threaten"}},"ru":{"stringUnit":{"state":"translated","value":"Угроза"}}}},
+    "Whistle":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Whistle"}},"ru":{"stringUnit":{"state":"translated","value":"Свист"}}}},
+    "FOIP channel":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"FOIP channel"}},"ru":{"stringUnit":{"state":"translated","value":"Канал FOIP"}}}},
+    "View self":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"View self"}},"ru":{"stringUnit":{"state":"translated","value":"Вид на себя"}}}},
+    "Head tracking":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Head tracking"}},"ru":{"stringUnit":{"state":"translated","value":"Движения головы"}}}},
+    "Centre tracking":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Centre tracking"}},"ru":{"stringUnit":{"state":"translated","value":"Сбросить центр"}}}},
+    "Centre VR":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Centre VR"}},"ru":{"stringUnit":{"state":"translated","value":"Центр VR"}}}},
+    "Theatre mode":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Theatre mode"}},"ru":{"stringUnit":{"state":"translated","value":"Кинозал"}}}},
+    "VR headset":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"VR headset"}},"ru":{"stringUnit":{"state":"translated","value":"VR-гарнитура"}}}},
+    "Remote turret 1":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Remote turret 1"}},"ru":{"stringUnit":{"state":"translated","value":"Турель 1"}}}},
+    "Remote turret 2":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Remote turret 2"}},"ru":{"stringUnit":{"state":"translated","value":"Турель 2"}}}},
+    "Remote turret 3":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Remote turret 3"}},"ru":{"stringUnit":{"state":"translated","value":"Турель 3"}}}},
+    "Night vision":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Night vision"}},"ru":{"stringUnit":{"state":"translated","value":"Ночное видение"}}}},
+    "Lock ports":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Lock ports"}},"ru":{"stringUnit":{"state":"translated","value":"Закрыть порты"}}}},
+    "Unlock ports":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Unlock ports"}},"ru":{"stringUnit":{"state":"translated","value":"Открыть порты"}}}},
+    "Docking request":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Docking request"}},"ru":{"stringUnit":{"state":"translated","value":"Стыковка"}}}},
+    "Consumable 1":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Consumable 1"}},"ru":{"stringUnit":{"state":"translated","value":"Расходник 1"}}}},
+    "Consumable 2":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Consumable 2"}},"ru":{"stringUnit":{"state":"translated","value":"Расходник 2"}}}},
+    "Consumable 3":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Consumable 3"}},"ru":{"stringUnit":{"state":"translated","value":"Расходник 3"}}}},
+    "Permanent module":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Permanent module"}},"ru":{"stringUnit":{"state":"translated","value":"Постоянный модуль"}}}},
+    "Laser type":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Laser type"}},"ru":{"stringUnit":{"state":"translated","value":"Тип лазера"}}}},
+    "Loading area":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Loading area"}},"ru":{"stringUnit":{"state":"translated","value":"Зона погрузки"}}}},
+    "Call ATC":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Call ATC"}},"ru":{"stringUnit":{"state":"translated","value":"Вызвать диспетчера"}}}},
+    "Advanced HUD":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Advanced HUD"}},"ru":{"stringUnit":{"state":"translated","value":"Расширенный HUD"}}}},
+    "Command behaviour":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Command behaviour"}},"ru":{"stringUnit":{"state":"translated","value":"Режим команд"}}}},
+    "IFCS core":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"IFCS core"}},"ru":{"stringUnit":{"state":"translated","value":"Ядро IFCS"}}}},
+    "Gravity compensation":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Gravity compensation"}},"ru":{"stringUnit":{"state":"translated","value":"Компенсация гравитации"}}}},
+    "Reset peak G":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Reset peak G"}},"ru":{"stringUnit":{"state":"translated","value":"Сброс пика G"}}}},
+    "Limiter −":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Limiter −"}},"ru":{"stringUnit":{"state":"translated","value":"Лимит −"}}}},
+    "Limiter +":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Limiter +"}},"ru":{"stringUnit":{"state":"translated","value":"Лимит +"}}}},
+    "Stability":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Stability"}},"ru":{"stringUnit":{"state":"translated","value":"Стабилиз."}}}},
+    "Normal throttle":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Normal throttle"}},"ru":{"stringUnit":{"state":"translated","value":"Обычная тяга"}}}},
+    "Sticky throttle":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Sticky throttle"}},"ru":{"stringUnit":{"state":"translated","value":"Фиксация тяги"}}}},
+    "G-safe":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"G-safe"}},"ru":{"stringUnit":{"state":"translated","value":"G-safe"}}}},
+    "Wind compensation":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Wind compensation"}},"ru":{"stringUnit":{"state":"translated","value":"Поправка на ветер"}}}},
+    "Deploy":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Deploy"}},"ru":{"stringUnit":{"state":"translated","value":"Развернуть"}}}},
+    "Retract":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Retract"}},"ru":{"stringUnit":{"state":"translated","value":"Свернуть"}}}},
+    "Tractor closer":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Tractor closer"}},"ru":{"stringUnit":{"state":"translated","value":"Притянуть"}}}},
+    "Tractor farther":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Tractor farther"}},"ru":{"stringUnit":{"state":"translated","value":"Отдалить"}}}},
+    "Focused module":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Focused module"}},"ru":{"stringUnit":{"state":"translated","value":"Модуль в фокусе"}}}},
+    "Left module":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Left module"}},"ru":{"stringUnit":{"state":"translated","value":"Левый модуль"}}}},
+    "Right module":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Right module"}},"ru":{"stringUnit":{"state":"translated","value":"Правый модуль"}}}},
+    "Structural module":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Structural module"}},"ru":{"stringUnit":{"state":"translated","value":"Модуль разбора"}}}},
+    "Spacing −":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Spacing −"}},"ru":{"stringUnit":{"state":"translated","value":"Интервал −"}}}},
+    "All heads":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"All heads"}},"ru":{"stringUnit":{"state":"translated","value":"Все головки"}}}},
+    "Focus left":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Focus left"}},"ru":{"stringUnit":{"state":"translated","value":"Фокус слева"}}}},
+    "Focus right":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Focus right"}},"ru":{"stringUnit":{"state":"translated","value":"Фокус справа"}}}},
+    "Spacing +":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Spacing +"}},"ru":{"stringUnit":{"state":"translated","value":"Интервал +"}}}},
+    "Reset gimbal":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Reset gimbal"}},"ru":{"stringUnit":{"state":"translated","value":"Сброс подвеса"}}}},
+    "Spacing axis":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Spacing axis"}},"ru":{"stringUnit":{"state":"translated","value":"Ось разведения"}}}},
+    "Gimbal mode":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Gimbal mode"}},"ru":{"stringUnit":{"state":"translated","value":"Режим подвеса"}}}},
+    "Focus −":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Focus −"}},"ru":{"stringUnit":{"state":"translated","value":"Фокус −"}}}},
+    "Focus +":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Focus +"}},"ru":{"stringUnit":{"state":"translated","value":"Фокус +"}}}},
+    "Scan target":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Scan target"}},"ru":{"stringUnit":{"state":"translated","value":"Сканировать"}}}},
+    "Hail target":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Hail target"}},"ru":{"stringUnit":{"state":"translated","value":"Вызвать цель"}}}},
+    "Single pips":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Single pips"}},"ru":{"stringUnit":{"state":"translated","value":"Один пип"}}}},
+    "Fading pips":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Fading pips"}},"ru":{"stringUnit":{"state":"translated","value":"Гасн. пипы"}}}},
+    "Precision lines":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Precision lines"}},"ru":{"stringUnit":{"state":"translated","value":"Линии прицела"}}}},
+    "Lag pips":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Lag pips"}},"ru":{"stringUnit":{"state":"translated","value":"Отст. пипы"}}}},
+    "Staggered fire":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Staggered fire"}},"ru":{"stringUnit":{"state":"translated","value":"Огонь по очереди"}}}},
+    "Magnified UI":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Magnified UI"}},"ru":{"stringUnit":{"state":"translated","value":"Увеличенный интерфейс"}}}},
+    "Head tracking & VR":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Head tracking & VR"}},"ru":{"stringUnit":{"state":"translated","value":"Отслеживание головы и VR"}}}},
+    "Player":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Player"}},"ru":{"stringUnit":{"state":"translated","value":"Игрок"}}}},
+    "More":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"More"}},"ru":{"stringUnit":{"state":"translated","value":"Ещё"}}}},
+    "Weapon HUD":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Weapon HUD"}},"ru":{"stringUnit":{"state":"translated","value":"Прицел и оружие"}}}},
+    "Hold":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Hold"}},"ru":{"stringUnit":{"state":"translated","value":"Удерживать"}}}},
+    "Activity":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Activity"}},"ru":{"stringUnit":{"state":"translated","value":"События"}}}},
+    "Show activity on BODY":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Show activity on BODY"}},"ru":{"stringUnit":{"state":"translated","value":"Показывать события на экране персонажа"}}}},
+    "Shop":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Shop"}},"ru":{"stringUnit":{"state":"translated","value":"Магазин"}}}},
+    "Insurance":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Insurance"}},"ru":{"stringUnit":{"state":"translated","value":"Страховка"}}}},
+    "Ship delivery":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Ship delivery"}},"ru":{"stringUnit":{"state":"translated","value":"Доставка корабля"}}}},
+    "Item recovery":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Item recovery"}},"ru":{"stringUnit":{"state":"translated","value":"Восстановление предмета"}}}},
+    "Medical bed":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Medical bed"}},"ru":{"stringUnit":{"state":"translated","value":"Медкровать"}}}},
+    "Hangar request completed":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Hangar request completed"}},"ru":{"stringUnit":{"state":"translated","value":"Запрос ангара выполнен"}}}},
+    "Death":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Death"}},"ru":{"stringUnit":{"state":"translated","value":"Гибель"}}}},
+    "Kill":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Kill"}},"ru":{"stringUnit":{"state":"translated","value":"Убийство"}}}},
+    "Monitored space":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Monitored space"}},"ru":{"stringUnit":{"state":"translated","value":"Под наблюдением"}}}},
+    "Private property":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Private property"}},"ru":{"stringUnit":{"state":"translated","value":"Частная территория"}}}},
+    "Fuel requested":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Fuel requested"}},"ru":{"stringUnit":{"state":"translated","value":"Запрос топлива"}}}},
+    "Arrived":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Arrived"}},"ru":{"stringUnit":{"state":"translated","value":"Прибытие"}}}},
+    "Cancelled":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Cancelled"}},"ru":{"stringUnit":{"state":"translated","value":"Отмена"}}}},
+    "Spooling":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Spooling"}},"ru":{"stringUnit":{"state":"translated","value":"Раскрутка"}}}},
+    "Calibrating":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Calibrating"}},"ru":{"stringUnit":{"state":"translated","value":"Калибровка"}}}},
+    "Mission":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Mission"}},"ru":{"stringUnit":{"state":"translated","value":"Миссия"}}}},
+    "Active":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Active"}},"ru":{"stringUnit":{"state":"translated","value":"Активна"}}}},
+    "Tracked":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Tracked"}},"ru":{"stringUnit":{"state":"translated","value":"Отслеживается"}}}},
+    "Failed":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Failed"}},"ru":{"stringUnit":{"state":"translated","value":"Провалена"}}}},
+    "Abandoned":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Abandoned"}},"ru":{"stringUnit":{"state":"translated","value":"Прервана"}}}},
+    "Rep":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Rep"}},"ru":{"stringUnit":{"state":"translated","value":"Репутация"}}}},
+    "Overdue":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Overdue"}},"ru":{"stringUnit":{"state":"translated","value":"Просрочено"}}}},
+    "Performance":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Performance"}},"ru":{"stringUnit":{"state":"translated","value":"Производительность"}}}},
+    "Frame":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Frame"}},"ru":{"stringUnit":{"state":"translated","value":"Кадр"}}}},
+    "Main thread":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Main thread"}},"ru":{"stringUnit":{"state":"translated","value":"Основной поток"}}}},
+    "Render thread":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Render thread"}},"ru":{"stringUnit":{"state":"translated","value":"Поток отрисовки"}}}},
+    "VRAM used":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"VRAM used"}},"ru":{"stringUnit":{"state":"translated","value":"Видеопамять занята"}}}},
+    "VRAM budget":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"VRAM budget"}},"ru":{"stringUnit":{"state":"translated","value":"Лимит видеопамяти"}}}},
+    "Incoming":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Incoming"}},"ru":{"stringUnit":{"state":"translated","value":"Входящие"}}}},
+    "Outgoing":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Outgoing"}},"ru":{"stringUnit":{"state":"translated","value":"Исходящие"}}}},
+    "Server FPS":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Server FPS"}},"ru":{"stringUnit":{"state":"translated","value":"FPS сервера"}}}},
+    "Server min":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Server min"}},"ru":{"stringUnit":{"state":"translated","value":"Мин. кадр сервера"}}}},
+    "Server max":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Server max"}},"ru":{"stringUnit":{"state":"translated","value":"Макс. кадр сервера"}}}},
+    "Hitches":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Hitches"}},"ru":{"stringUnit":{"state":"translated","value":"Задержки"}}}},
+    "Universe time":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Universe time"}},"ru":{"stringUnit":{"state":"translated","value":"Время вселенной"}}}},
+    "bit/s":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"bit/s"}},"ru":{"stringUnit":{"state":"translated","value":"бит/с"}}}},
+    "MB":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"MB"}},"ru":{"stringUnit":{"state":"translated","value":"МБ"}}}},
+    "Close":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Close"}},"ru":{"stringUnit":{"state":"translated","value":"Закрыть"}}}},
+    "Remote turrets":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Remote turrets"}},"ru":{"stringUnit":{"state":"translated","value":"Дистанционные турели"}}}},
+    "Docking":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Docking"}},"ru":{"stringUnit":{"state":"translated","value":"Стыковка"}}}},
+    "Grav comp":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Grav comp"}},"ru":{"stringUnit":{"state":"translated","value":"Комп. грав."}}}},
+    "Brake+boost":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Brake+boost"}},"ru":{"stringUnit":{"state":"translated","value":"Тормоз+буст"}}}},
+    "Spd limit":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Spd limit"}},"ru":{"stringUnit":{"state":"translated","value":"Огр. скор."}}}},
+    "Prox assist":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Prox assist"}},"ru":{"stringUnit":{"state":"translated","value":"Сближение"}}}},
+    "Prox land":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Prox land"}},"ru":{"stringUnit":{"state":"translated","value":"Сбл. посадка"}}}},
+    "Core":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Core"}},"ru":{"stringUnit":{"state":"translated","value":"Ядро"}}}},
+    "Wind comp":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Wind comp"}},"ru":{"stringUnit":{"state":"translated","value":"Комп. ветра"}}}},
+    "Cmd behav":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Cmd behav"}},"ru":{"stringUnit":{"state":"translated","value":"Реакция ком."}}}},
+    "G-safe/boost":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"G-safe/boost"}},"ru":{"stringUnit":{"state":"translated","value":"G-safe/буст"}}}},
+    "HUD adv SCM":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"HUD adv SCM"}},"ru":{"stringUnit":{"state":"translated","value":"HUD+ SCM"}}}},
+    "HUD adv NAV":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"HUD adv NAV"}},"ru":{"stringUnit":{"state":"translated","value":"HUD+ NAV"}}}},
+    "HUD labels":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"HUD labels"}},"ru":{"stringUnit":{"state":"translated","value":"Метки HUD"}}}},
+    "Course pred":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Course pred"}},"ru":{"stringUnit":{"state":"translated","value":"Прогн. курса"}}}},
+    "Light amp":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Light amp"}},"ru":{"stringUnit":{"state":"translated","value":"Усил. света"}}}},
+    "Gimbals":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Gimbals"}},"ru":{"stringUnit":{"state":"translated","value":"Подвес"}}}},
+    "Prec lines":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Prec lines"}},"ru":{"stringUnit":{"state":"translated","value":"Линии точн."}}}},
+    "Staggered":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Staggered"}},"ru":{"stringUnit":{"state":"translated","value":"Поочерёдно"}}}},
+    "Magnified":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Magnified"}},"ru":{"stringUnit":{"state":"translated","value":"Увеличение"}}}},
+    "Fallbk conv":{"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Fallbk conv"}},"ru":{"stringUnit":{"state":"translated","value":"Рез. сведение"}}}},
+    "Bring Star Citizen to the front": {"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"Bring Star Citizen to the front"}},"ru":{"stringUnit":{"state":"translated","value":"Переключитесь в Star Citizen"}}}},
+    "The game wants its telemetry passphrase — on the PC: Settings → Game folder → Find or choose…": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "The game wants its telemetry passphrase — on the PC: Settings → Game folder → Find or choose…"}}, "ru": {"stringUnit": {"state": "translated", "value": "Игра запрашивает пароль телеметрии — на ПК: Настройки → Папка игры → Найти или выбрать…"}}}},
+    "Wait before tapping again": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Wait before tapping again"}}, "ru": {"stringUnit": {"state": "translated", "value": "Подождите перед следующим нажатием"}}}},
+    "The game blocked this action": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "The game blocked this action"}}, "ru": {"stringUnit": {"state": "translated", "value": "Игра заблокировала действие"}}}},
+    "Turn on Trigger Actions in the game's telemetry settings": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Turn on Trigger Actions in the game's telemetry settings"}}, "ru": {"stringUnit": {"state": "translated", "value": "Включите Trigger Actions в настройках телеметрии игры"}}}},
+    "Switch to the matching game mode": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Switch to the matching game mode"}}, "ru": {"stringUnit": {"state": "translated", "value": "Переключите режим в игре"}}}},
+    "Tap without holding": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Tap without holding"}}, "ru": {"stringUnit": {"state": "translated", "value": "Коснитесь без удержания"}}}},
+    "Action unavailable in this build": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Action unavailable in this build"}}, "ru": {"stringUnit": {"state": "translated", "value": "Действие недоступно в этой версии"}}}},
+    "Check the game connection": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Check the game connection"}}, "ru": {"stringUnit": {"state": "translated", "value": "Проверьте связь с игрой"}}}},
+    "MENU": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "MENU"}}, "ru": {"stringUnit": {"state": "translated", "value": "МЕНЮ"}}}},
+    "LOADING": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "LOADING"}}, "ru": {"stringUnit": {"state": "translated", "value": "ЗАГРУЗКА"}}}},
+    "IN GAME": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "IN GAME"}}, "ru": {"stringUnit": {"state": "translated", "value": "В ИГРЕ"}}}},
+    "Loss": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Loss"}}, "ru": {"stringUnit": {"state": "translated", "value": "Потери"}}}},
+    "ms": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "ms"}}, "ru": {"stringUnit": {"state": "translated", "value": "мс"}}}},
+    "SPOOLING": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "SPOOLING"}}, "ru": {"stringUnit": {"state": "translated", "value": "РАСКРУТКА"}}}},
+    "Mining": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Mining"}}, "ru": {"stringUnit": {"state": "translated", "value": "Добыча"}}}},
+    "Salvage": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Salvage"}}, "ru": {"stringUnit": {"state": "translated", "value": "Утилизация"}}}},
+    "Refuel": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Refuel"}}, "ru": {"stringUnit": {"state": "translated", "value": "Заправка"}}}},
+    "Guns": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Guns"}}, "ru": {"stringUnit": {"state": "translated", "value": "Орудия"}}}},
+    "Missile": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Missile"}}, "ru": {"stringUnit": {"state": "translated", "value": "Ракеты"}}}},
+    "Operator mode": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Operator mode"}}, "ru": {"stringUnit": {"state": "translated", "value": "Режим оператора"}}}},
+    "PC STOPPED SENDING" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PC STOPPED SENDING"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПК НЕ ШЛЁТ ДАННЫЕ"
+          }
+        }
+      }
+    },
+    "NOT PAIRED" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOT PAIRED"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "НЕТ СОПРЯЖЕНИЯ"
+          }
+        }
+      }
+    },
+    "CONNECTING" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONNECTING"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПОДКЛЮЧЕНИЕ"
+          }
+        }
+      }
+    },
+    "Not paired — on the PC: Settings → Connection → “Pair a new device…”, then enter the code here" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not paired — on the PC: Settings → Connection → “Pair a new device…”, then enter the code here"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет сопряжения — на ПК: Настройки → Соединение → «Сопрячь новое устройство…», затем введите код здесь"
+          }
+        }
+      }
+    },
+    "Not paired with %@ — on the PC: Settings → Connection → “Pair a new device…”, then enter the code here" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not paired with %@ — on the PC: Settings → Connection → “Pair a new device…”, then enter the code here"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет сопряжения с %@ — на ПК: Настройки → Соединение → «Сопрячь новое устройство…», затем введите код здесь"
+          }
+        }
+      }
+    },
+    "Not paired with a PC": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not paired with a PC"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет сопряжения с ПК"
+          }
+        }
+      }
+    },
     "Flight ready (systems and engines)": {
       "extractionState": "manual",
       "localizations": {
@@ -817,6 +1093,114 @@
         }
       }
     },
+    "Search: item, maker or ore": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Search: item, maker or ore"}}, "ru": {"stringUnit": {"state": "translated", "value": "Поиск: предмет, производитель или руда"}}}
+    },
+    "All": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "All"}}, "ru": {"stringUnit": {"state": "translated", "value": "Все"}}}
+    },
+    "%ld blueprints": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "%ld blueprints"}}, "ru": {"stringUnit": {"state": "translated", "value": "Чертежей: %ld"}}}
+    },
+    "Nothing matches.": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Nothing matches."}}, "ru": {"stringUnit": {"state": "translated", "value": "Ничего не найдено."}}}
+    },
+    "Reading blueprint data…": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Reading blueprint data…"}}, "ru": {"stringUnit": {"state": "translated", "value": "Читаю данные чертежей…"}}}
+    },
+    "Ingredients": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Ingredients"}}, "ru": {"stringUnit": {"state": "translated", "value": "Ингредиенты"}}}
+    },
+    "min quality %@": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "min quality %@"}}, "ru": {"stringUnit": {"state": "translated", "value": "качество от %@"}}}
+    },
+    "How to get": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "How to get"}}, "ru": {"stringUnit": {"state": "translated", "value": "Как получить"}}}
+    },
+    "No contract in the SCMDB data gives this blueprint.": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "No contract in the SCMDB data gives this blueprint."}}, "ru": {"stringUnit": {"state": "translated", "value": "В данных SCMDB нет контракта, который даёт этот чертёж."}}}
+    },
+    "rep %@": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "rep %@"}}, "ru": {"stringUnit": {"state": "translated", "value": "репутация %@"}}}
+    },
+    "%@%% chance": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "%@%% chance"}}, "ru": {"stringUnit": {"state": "translated", "value": "шанс %@%%"}}}
+    },
+    "Where to mine": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Where to mine"}}, "ru": {"stringUnit": {"state": "translated", "value": "Где добывать"}}}
+    },
+    "Where to mine · for %@": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Where to mine · for %@"}}, "ru": {"stringUnit": {"state": "translated", "value": "Где добывать · для %@"}}}
+    },
+    "for %@": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "for %@"}}, "ru": {"stringUnit": {"state": "translated", "value": "для %@"}}}
+    },
+    "HERE TOO: %@": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "HERE TOO: %@"}}, "ru": {"stringUnit": {"state": "translated", "value": "ЗДЕСЬ ЖЕ: %@"}}}
+    },
+    "%@ rock": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "%@ rock"}}, "ru": {"stringUnit": {"state": "translated", "value": "порода %@"}}}
+    },
+    "HQ %@": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "HQ %@"}}, "ru": {"stringUnit": {"state": "translated", "value": "из них HQ %@"}}}
+    },
+    "%@%% of rocks here": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "%@%% of rocks here"}}, "ru": {"stringUnit": {"state": "translated", "value": "%@%% пород здесь"}}}
+    },
+    "Rarity": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Rarity"}}, "ru": {"stringUnit": {"state": "translated", "value": "Редкость"}}}
+    },
+    "Scan signature": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Scan signature"}}, "ru": {"stringUnit": {"state": "translated", "value": "Сигнатура скана"}}}
+    },
+    "ROC": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "ROC"}}, "ru": {"stringUnit": {"state": "translated", "value": "ROC"}}}
+    },
+    "For this blueprint, here": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "For this blueprint, here"}}, "ru": {"stringUnit": {"state": "translated", "value": "Для этого чертежа здесь"}}}
+    },
+    "All ores here": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "All ores here"}}, "ru": {"stringUnit": {"state": "translated", "value": "Все руды места"}}}
+    },
+    "Refineries in %@": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Refineries in %@"}}, "ru": {"stringUnit": {"state": "translated", "value": "НПЗ системы %@"}}}
+    },
+    "Blueprints that use this ore": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Blueprints that use this ore"}}, "ru": {"stringUnit": {"state": "translated", "value": "Чертежи с этой рудой"}}}
+    },
+    "Blueprints": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Blueprints"}}, "ru": {"stringUnit": {"state": "translated", "value": "Чертежи"}}}
+    },
+    "No bundled blueprint data.": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "No bundled blueprint data."}}, "ru": {"stringUnit": {"state": "translated", "value": "Данные чертежей не включены."}}}
+    },
     "Body temp.": {
       "extractionState": "manual",
       "localizations": {
@@ -833,6 +1217,14 @@
           }
         }
       }
+    },
+    "Back": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Back"}}, "ru": {"stringUnit": {"state": "translated", "value": "Назад"}}}
+    },
+    "Data: SCMDB (scmdb.net)": {
+      "extractionState": "manual",
+      "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Data: SCMDB (scmdb.net)"}}, "ru": {"stringUnit": {"state": "translated", "value": "Данные: SCMDB (scmdb.net)"}}}
     },
     "Boost": {
       "extractionState": "manual",
@@ -1629,6 +2021,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Связанный / независимый"
+          }
+        }
+      }
+    },
+    "Quantum jump": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantum jump"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Квантовый прыжок"
           }
         }
       }
@@ -4288,19 +4697,19 @@
         }
       }
     },
-    "One tap = one key press. Nothing is repeated or automated.": {
+    "One tap = one game action. Nothing is repeated or automated.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One tap = one key press. Nothing is repeated or automated."
+            "value": "One tap = one game action. Nothing is repeated or automated."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Одно касание = одно нажатие клавиши. Ничего не повторяется и не автоматизируется."
+            "value": "Одно касание = одно действие игры. Ничего не повторяется и не автоматизируется."
           }
         }
       }
@@ -6430,36 +6839,36 @@
         }
       }
     },
-    "This device pairs once with the code your PC shows (2 minutes, 5 tries). After that the link is encrypted and pinned to that PC's own certificate: another machine cannot pretend to be your PC, and other devices in the network get nothing. A tap in Controls asks the PC for one key press of a fixed list of game actions; the PC refuses unless you switched control on there and Star Citizen is in front. No macros, no sequences.": {
+    "This device pairs once with the code your PC shows (2 minutes, 5 tries). After that the link is encrypted and pinned to that PC's own certificate: another machine cannot pretend to be your PC, and other devices in the network get nothing. A tap in Controls asks the PC for one action from a fixed list. The PC refuses unless you switched control on there and Star Citizen is in front. No macros, no sequences.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This device pairs once with the code your PC shows (2 minutes, 5 tries). After that the link is encrypted and pinned to that PC's own certificate: another machine cannot pretend to be your PC, and other devices in the network get nothing. A tap in Controls asks the PC for one key press of a fixed list of game actions; the PC refuses unless you switched control on there and Star Citizen is in front. No macros, no sequences."
+            "value": "This device pairs once with the code your PC shows (2 minutes, 5 tries). After that the link is encrypted and pinned to that PC's own certificate: another machine cannot pretend to be your PC, and other devices in the network get nothing. A tap in Controls asks the PC for one action from a fixed list. The PC refuses unless you switched control on there and Star Citizen is in front. No macros, no sequences."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Устройство один раз сопрягается по коду, который показывает ПК (2 минуты, 5 попыток). Дальше связь шифруется и привязана к сертификату именно этого ПК: другая машина не выдаст себя за ваш ПК, а другие устройства в сети ничего не получат. Касание в «Пульте» просит ПК об одном нажатии клавиши из закрытого списка игровых действий; ПК откажет, если управление там не включено или Star Citizen не на переднем плане. Никаких макросов и цепочек."
+            "value": "Устройство один раз сопрягается по коду, который показывает ПК (2 минуты, 5 попыток). Дальше связь шифруется и привязана к сертификату именно этого ПК: другая машина не выдаст себя за ваш ПК, а другие устройства в сети ничего не получат. Касание в «Пульте» просит ПК об одном действии из закрытого списка. ПК откажет, если управление там не включено или Star Citizen не на переднем плане. Никаких макросов и цепочек."
           }
         }
       }
     },
-    "A community-made fan tool. The PC client looks at the screen the way streaming tools do, and a tap presses one key the way a Stream Deck button does. It never reads or changes the game's memory. Whether to use it is your decision and your responsibility; it comes without any warranty.": {
+    "A community-made fan tool. The PC client looks at the screen the way streaming tools do, and each tap requests one game action or one bound key press. It never reads or changes the game's memory. Whether to use it is your decision and your responsibility; it comes without any warranty.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A community-made fan tool. The PC client looks at the screen the way streaming tools do, and a tap presses one key the way a Stream Deck button does. It never reads or changes the game's memory. Whether to use it is your decision and your responsibility; it comes without any warranty."
+            "value": "A community-made fan tool. The PC client looks at the screen the way streaming tools do, and each tap requests one game action or one bound key press. It never reads or changes the game's memory. Whether to use it is your decision and your responsibility; it comes without any warranty."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Фанатский инструмент сообщества. Клиент на ПК смотрит на экран так же, как программы для стриминга, а касание нажимает одну клавишу, как кнопка Stream Deck. Он никогда не читает и не меняет память игры. Пользоваться ли им — ваше решение и ваша ответственность; гарантий нет."
+            "value": "Фанатский инструмент сообщества. Клиент на ПК смотрит на экран так же, как программы для стриминга, а касание вызывает одно действие игры или одно нажатие клавиши. Он никогда не читает и не меняет память игры. Пользоваться ли им — ваше решение и ваша ответственность; гарантий нет."
           }
         }
       }
@@ -8836,6 +9245,82 @@
         }
       }
     },
+    "Address not understood: %@ — type it as 192.168.1.20 or 192.168.1.20:8765": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Address not understood: %@ — type it as 192.168.1.20 or 192.168.1.20:8765" } }, "ru": { "stringUnit": { "state": "translated", "value": "Адрес не распознан: %@ — введите 192.168.1.20 или 192.168.1.20:8765" } } }
+    },
+    "Connecting to the PC… (up to 20 s)": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Connecting to the PC… (up to 20 s)" } }, "ru": { "stringUnit": { "state": "translated", "value": "Подключение к ПК… (до 20 с)" } } }
+    },
+    "Connection established: %@": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Connection established: %@" } }, "ru": { "stringUnit": { "state": "translated", "value": "Подключение установлено: %@" } } }
+    },
+    "Could not connect to the PC. Check that SC Signature is running on the PC and that the phone and the PC are on the same Wi-Fi network": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Could not connect to the PC. Check that SC Signature is running on the PC and that the phone and the PC are on the same Wi-Fi network" } }, "ru": { "stringUnit": { "state": "translated", "value": "Не удалось подключиться к ПК. Проверьте, что SC Signature запущен на ПК и телефон с ПК находятся в одной сети Wi‑Fi" } } }
+    },
+    "For example 192.168.1.20:8765": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "For example 192.168.1.20:8765" } }, "ru": { "stringUnit": { "state": "translated", "value": "Например, 192.168.1.20:8765" } } }
+    },
+    "If the PC and the phone are on different networks, connect the phone to the PC with a cable and turn on USB tethering on the phone (better turn off mobile data while playing, so the game does not go through the phone).": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "If the PC and the phone are on different networks, connect the phone to the PC with a cable and turn on USB tethering on the phone (better turn off mobile data while playing, so the game does not go through the phone)." } }, "ru": { "stringUnit": { "state": "translated", "value": "Если ПК и телефон в разных сетях, соедините их кабелем и включите на телефоне USB-модем. Во время игры лучше выключить мобильные данные, чтобы игра не шла через телефон." } } }
+    },
+    "On the PC: Settings → Connection → “Pair a new device…”. Enter the code shown there.": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "On the PC: Settings → Connection → “Pair a new device…”. Enter the code shown there." } }, "ru": { "stringUnit": { "state": "translated", "value": "На ПК: Настройки → Подключение → «Сопрячь новое устройство…». Введите показанный там код." } } }
+    },
+    "PC address from the PC’s Pairing window": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "PC address from the PC’s Pairing window" } }, "ru": { "stringUnit": { "state": "translated", "value": "Адрес ПК из окна сопряжения на ПК" } } }
+    },
+    "PC not found on the network. Enter the address shown in the PC’s Pairing window and press Pair again": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "PC not found on the network. Enter the address shown in the PC’s Pairing window and press Pair again" } }, "ru": { "stringUnit": { "state": "translated", "value": "ПК не найден в сети. Введите адрес из окна сопряжения на ПК и снова нажмите «Сопрячь»." } } }
+    },
+    "Pair with the PC": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Pair with the PC" } }, "ru": { "stringUnit": { "state": "translated", "value": "Сопрячь с ПК" } } }
+    },
+    "Pairing": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Pairing" } }, "ru": { "stringUnit": { "state": "translated", "value": "Сопряжение" } } }
+    },
+    "The Pairing window is not open on the PC — on the PC: Settings → Connection → “Pair a new device…”": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "The Pairing window is not open on the PC — on the PC: Settings → Connection → “Pair a new device…”" } }, "ru": { "stringUnit": { "state": "translated", "value": "Окно сопряжения на ПК не открыто — на ПК: Настройки → Подключение → «Сопрячь новое устройство…»" } } }
+    },
+    "The PC already has as many devices as it allows — remove one on the PC, then pair again": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "The PC already has as many devices as it allows — remove one on the PC, then pair again" } }, "ru": { "stringUnit": { "state": "translated", "value": "На ПК уже достигнут лимит устройств — удалите одно на ПК и повторите сопряжение" } } }
+    },
+    "The PC refused the connection": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "The PC refused the connection" } }, "ru": { "stringUnit": { "state": "translated", "value": "ПК отклонил подключение" } } }
+    },
+    "The code is out of date — the PC already shows a new one. Enter it": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "The code is out of date — the PC already shows a new one. Enter it" } }, "ru": { "stringUnit": { "state": "translated", "value": "Код устарел — на ПК уже показан новый. Введите его." } } }
+    },
+    "Wrong code — check the code on the PC screen and enter it again": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Wrong code — check the code on the PC screen and enter it again" } }, "ru": { "stringUnit": { "state": "translated", "value": "Неверный код — проверьте код на экране ПК и введите его ещё раз" } } }
+    },
+    "Free and non-commercial: no payments, subscriptions, advertising or paid features.": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Free and non-commercial: no payments, subscriptions, advertising or paid features." } }, "ru": { "stringUnit": { "state": "translated", "value": "Бесплатно и некоммерчески: без платежей, подписок, рекламы и платных функций." } } }
+    },
+    "Shows what a scanner signature means, live ship and on-foot telemetry, and your one-tap controls. Each tap requests one game action, only when you allow control on the PC.": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Shows what a scanner signature means, live ship and on-foot telemetry, and your one-tap controls. Each tap requests one game action, only when you allow control on the PC." } }, "ru": { "stringUnit": { "state": "translated", "value": "Показывает значение сигнатуры сканера, телеметрию корабля и на ногах, а также ваши однократные элементы управления. Каждое касание вызывает одно действие игры и только если вы разрешили управление на ПК." } } }
+    },
+    "This app collects nothing. No account, no sign-in, no analytics, no ads, no tracking. It talks only to the SC Signature client on your own PC in your local network and never to the internet. It keeps on this device only its settings and the pairing with your PC (in the Keychain). It never asks for your RSI login. The PC client reads the scanner number and the game's local telemetry; nothing of it leaves your local network.": {
+      "extractionState": "manual",
+      "localizations": { "en": { "stringUnit": { "state": "translated", "value": "This app collects nothing. No account, no sign-in, no analytics, no ads, no tracking. It talks only to the SC Signature client on your own PC in your local network and never to the internet. It keeps on this device only its settings and the pairing with your PC (in the Keychain). It never asks for your RSI login. The PC client reads the scanner number and the game's local telemetry; nothing of it leaves your local network." } }, "ru": { "stringUnit": { "state": "translated", "value": "Приложение ничего не собирает: без аккаунта, входа, аналитики, рекламы и отслеживания. Оно общается только с клиентом SC Signature на вашем ПК в локальной сети и никогда с интернетом. На устройстве хранятся лишь настройки и сопряжение с ПК (в Keychain). Логин RSI не запрашивается. Клиент ПК читает номер сканера и локальную телеметрию игры; ничего из этого не покидает вашу локальную сеть." } } }
+    },
     "Opened": {
       "extractionState": "manual",
       "localizations": {
@@ -8870,6 +9355,109 @@
         }
       }
     },
+    "Connection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connection" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Соединение" } }
+      }
+    },
+    "Player status": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Player status" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Состояние игрока" } }
+      }
+    },
+    "Environment and body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Environment and body" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Среда и тело" } }
+      }
+    },
+    "Assign keys in the game to enable dimmed emotes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Assign keys in the game to enable dimmed emotes." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Чтобы включить приглушённые эмоции, назначьте им клавиши в игре." } }
+      }
+    },
+    "Shield sectors": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Shield sectors" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Секторы щита" } }
+      }
+    },
+    "Scale max. %@ g": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Scale max. %@ g" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Макс. шкалы %@ g" } }
+      }
+    },
+    "System power": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "SYSTEMS POWER" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "ПИТАНИЕ СИСТЕМ" } }
+      }
+    },
+    "Aft": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "AFT" } }, "ru": { "stringUnit": { "state": "translated", "value": "КОРМА" } } } },
+    "Body temp": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Body temp." } }, "ru": { "stringUnit": { "state": "translated", "value": "Темп. тела" } } } },
+    "Coupled": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Coupled" } }, "ru": { "stringUnit": { "state": "translated", "value": "Связанный" } } } },
+    "Cruise": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Cruise" } }, "ru": { "stringUnit": { "state": "translated", "value": "Круиз" } } } },
+    "DEMO DATA": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "DEMO DATA" } }, "ru": { "stringUnit": { "state": "translated", "value": "ДЕМО-ДАННЫЕ" } } } },
+    "DEPLOYING": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Deploying" } }, "ru": { "stringUnit": { "state": "translated", "value": "Выпуск" } } } },
+    "DOWN": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "DOWN" } }, "ru": { "stringUnit": { "state": "translated", "value": "ВЫПУЩЕНО" } } } },
+    "Data": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Data" } }, "ru": { "stringUnit": { "state": "translated", "value": "Данные" } } } },
+    "Fore": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "FORE" } }, "ru": { "stringUnit": { "state": "translated", "value": "НОС" } } } },
+    "LINK OK · %ld s": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "LINK OK · %ld s" } }, "ru": { "stringUnit": { "state": "translated", "value": "СВЯЗЬ OK · %ld с" } } } },
+    "Overview": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Overview" } }, "ru": { "stringUnit": { "state": "translated", "value": "Обзор" } } } },
+    "Port": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "PORT" } }, "ru": { "stringUnit": { "state": "translated", "value": "ЛЕВ" } } } },
+    "Proximity assist": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Prox assist" } }, "ru": { "stringUnit": { "state": "translated", "value": "Сближение" } } } },
+    "RETRACTING": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Retracting" } }, "ru": { "stringUnit": { "state": "translated", "value": "Уборка" } } } },
+    "Starboard": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "STBD" } }, "ru": { "stringUnit": { "state": "translated", "value": "ПРАВ" } } } },
+    "UP": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "UP" } }, "ru": { "stringUnit": { "state": "translated", "value": "УБРАНО" } } } },
+    "Unknown": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "unknown" } }, "ru": { "stringUnit": { "state": "translated", "value": "неизвестно" } } } },
+    "Wait for help or a rescue.": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Health is critical. A medic or a med-pen can revive you." } }, "ru": { "stringUnit": { "state": "translated", "value": "Здоровье на исходе. Поднять вас может медик или MedPen." } } } },
+    "You can respawn when the game allows it.": { "extractionState": "manual", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "The screen returns to normal after you respawn." } }, "ru": { "stringUnit": { "state": "translated", "value": "Экран вернётся в обычный вид после возрождения." } } } },
+    "Visual style": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Visual style" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Стиль интерфейса" } }
+      }
+    },
+    "Tactical": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Tactical" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Тактический" } }
+      }
+    },
+    "Industrial": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Industrial" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Индустриальный" } }
+      }
+    },
+    "Glass": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Glass" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Стекло" } }
+      }
+    },
+    "Manufacturer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Manufacturer" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Производитель" } }
+      }
+    },
     "Unlocked": {
       "extractionState": "manual",
       "localizations": {
@@ -8886,7 +9474,728 @@
           }
         }
       }
-    }
+    },
+    "Game channel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game channel"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Канал игры"
+          }
+        }
+      }
+    },
+    "Location & contract": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Location & contract" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Место и контракт" } }
+      }
+    },
+    "No armistice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No armistice" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Без перемирия" } }
+      }
+    },
+    "spooled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "spooled" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "готов" } }
+      }
+    },
+    "ETA / distance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "ETA / distance" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Прибытие / расстояние" } }
+      }
+    },
+    "Free and non-commercial: no payments, subscriptions, advertising or paid features.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Free and non-commercial: no payments, subscriptions, advertising or paid features." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Бесплатно и некоммерчески: без платежей, подписок, рекламы и платных функций." } }
+      }
+    },
+    "This app collects nothing. No account, no sign-in, no analytics, no ads, no tracking. It talks only to the SC Signature client on your own PC in your local network and never to the internet. It keeps on this device only its settings and the pairing with your PC (in the Keychain). It never asks for your RSI login. The PC client reads the scanner number and the game's local telemetry; nothing of it leaves your local network.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This app collects nothing. No account, no sign-in, no analytics, no ads, no tracking. It talks only to the SC Signature client on your own PC in your local network and never to the internet. It keeps on this device only its settings and the pairing with your PC (in the Keychain). It never asks for your RSI login. The PC client reads the scanner number and the game's local telemetry; nothing of it leaves your local network." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Приложение ничего не собирает: нет учётной записи, входа, аналитики, рекламы или отслеживания. Оно связывается только с клиентом SC Signature на вашем ПК в локальной сети и никогда — с интернетом. На устройстве хранятся лишь настройки и сопряжение с ПК (в Keychain). Приложение никогда не просит вход RSI. Клиент на ПК читает число сканера и локальную телеметрию игры; эти данные не покидают локальную сеть." } }
+      }
+    },
+    "Shows what a scanner signature means, live ship and on-foot telemetry, and your one-tap controls. Each tap requests one game action, only when you allow control on the PC.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Shows what a scanner signature means, live ship and on-foot telemetry, and your one-tap controls. Each tap requests one game action, only when you allow control on the PC." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Показывает значение сигнатуры сканера, телеметрию корабля и персонажа, а также кнопки однократного нажатия. Каждое касание вызывает одно действие игры и только когда управление разрешено на ПК." } }
+      }
+    },
+    "Ship status": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Ship status" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Состояние корабля" } }
+      }
+    },
+    "Hull": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Hull" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Корпус" } }
+      }
+    },
+    "Master mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Master mode" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Главный режим" } }
+      }
+    },
+    "SPOOLED": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "SPOOLED" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "ГОТОВ" } }
+      }
+    },
+    "Shield faces": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Shield faces" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Стороны щита" } }
+      }
+    },
+    "Fore": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Fore" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Нос" } }
+      }
+    },
+    "Starboard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Starboard" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Правый борт" } }
+      }
+    },
+    "Aft": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Aft" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Корма" } }
+      }
+    },
+    "Port": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Port" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Левый борт" } }
+      }
+    },
+    "Face %ld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Face %ld" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Сторона %ld" } }
+      }
+    },
+    "Quantum travel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Quantum travel" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Квантовый полёт" } }
+      }
+    },
+    "Spool": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Spool" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Подготовка" } }
+      }
+    },
+    "Calibration": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Calibration" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Калибровка" } }
+      }
+    },
+    "Destination": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Destination" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Назначение" } }
+      }
+    },
+    "ETA": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "ETA" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Прибытие" } }
+      }
+    },
+    "Distance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Distance" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Расстояние" } }
+      }
+    },
+    "ALIGNING": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "ALIGNING" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "НАВЕДЕНИЕ" } }
+      }
+    },
+    "TRAVELING": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "TRAVELING" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "В ПОЛЁТЕ" } }
+      }
+    },
+    "COOLDOWN": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "COOLDOWN" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "ОХЛАЖДЕНИЕ" } }
+      }
+    },
+    "IDLE": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "IDLE" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "ОЖИДАНИЕ" } }
+      }
+    },
+    "Location": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Location" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Место" } }
+      }
+    },
+    "Jurisdiction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Jurisdiction" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Юрисдикция" } }
+      }
+    },
+    "ARMISTICE ZONE": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "ARMISTICE ZONE" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "ЗОНА ПЕРЕМИРИЯ" } }
+      }
+    },
+    "NO ARMISTICE": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "NO ARMISTICE" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "БЕЗ ПЕРЕМИРИЯ" } }
+      }
+    },
+    "CRIME STAT %ld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "CRIME STAT %ld" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "УРОВЕНЬ ПРЕСТУПНОСТИ %ld" } }
+      }
+    },
+    "Contract": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Contract" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Контракт" } }
+      }
+    },
+    "Giver": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Giver" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Заказчик" } }
+      }
+    },
+    "Objective": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Objective" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Цель" } }
+      }
+    },
+    "Progress": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Progress" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Прогресс" } }
+      }
+    },
+    "Time left": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Time left" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Осталось" } }
+      }
+    },
+    "Choose the PC game channel. This changes a PC setting; it never sends game input.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the PC game channel. This changes a PC setting; it never sends game input."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите канал игры на ПК. Это меняет настройку ПК и никогда не отправляет ввод в игру."
+          }
+        }
+      }
+    },
+    "Materials" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Materials"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Материалы"
+          }
+        }
+      }
+    },
+    "Ore reference" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ore reference"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Справочник руд"
+          }
+        }
+      }
+    },
+    "By ore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By ore"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По руде"
+          }
+        }
+      }
+    },
+    "By place" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By place"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По месту"
+          }
+        }
+      }
+    },
+    "Search: ore, place, system" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search: ore, place, system"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск: руда, место, система"
+          }
+        }
+      }
+    },
+    "Search materials" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search materials"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск материалов"
+          }
+        }
+      }
+    },
+    "%ld places" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%ld places"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мест: %ld"
+          }
+        }
+      }
+    },
+    "%ld results" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%ld results"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Найдено: %ld"
+          }
+        }
+      }
+    },
+    "Blueprints using this material" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blueprints using this material"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чертежи с этим материалом"
+          }
+        }
+      }
+    },
+    "No blueprints use this material in SCMDB." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No blueprints use this material in SCMDB."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В SCMDB нет чертежей с этим материалом."
+          }
+        }
+      }
+    },
+    "No mining locations in SCMDB." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No mining locations in SCMDB."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В SCMDB нет мест добычи."
+          }
+        }
+      }
+    },
+    "Chance" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chance"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шанс"
+          }
+        }
+      }
+    },
+    "Ore content" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ore content"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доля руды"
+          }
+        }
+      }
+    },
+    "Chance: share of this rock type among rocks of the same mining method here. Ore content: all parts in that rock." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chance: share of this rock type among rocks of the same mining method here. Ore content: all parts in that rock."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шанс: доля этого типа породы среди камней того же способа добычи здесь. Доля руды: сумма её частей в камне."
+          }
+        }
+      }
+    },
+    "Quality planner · Q0–Q1000" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quality planner · Q0–Q1000"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планировщик качества · Q0–Q1000"
+          }
+        }
+      }
+    },
+    "Per slot, using the first recipe option; presets respect its minimum quality." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per slot, using the first recipe option; presets respect its minimum quality."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По слотам, для первого варианта рецепта; пресеты учитывают минимальное качество."
+          }
+        }
+      }
+    },
+    "Finished item · stat changes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finished item · stat changes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готовый предмет · изменение характеристик"
+          }
+        }
+      }
+    },
+    "SCMDB lists no quality modifiers for this recipe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SCMDB lists no quality modifiers for this recipe."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В SCMDB нет модификаторов качества для этого рецепта."
+          }
+        }
+      }
+    },
+    "OR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OR"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ИЛИ"
+          }
+        }
+      }
+    },
+    "Ore reference ›" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ore reference ›"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Справочник руды ›"
+          }
+        }
+      }
+    },
+    "Belt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пояс"
+          }
+        }
+      }
+    },
+    "Moon" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moon"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Луна"
+          }
+        }
+      }
+    },
+    "Planet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planet"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета"
+          }
+        }
+      }
+    },
+    "Cluster" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cluster"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопление"
+          }
+        }
+      }
+    },
+    "Cave" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cave"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пещера"
+          }
+        }
+      }
+    },
+    "Event" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Event"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Событие"
+          }
+        }
+      }
+    },
+    "Filters": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Filters"}}, "ru": {"stringUnit": {"state": "translated", "value": "Фильтры"}}}},
+    "System": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "System"}}, "ru": {"stringUnit": {"state": "translated", "value": "Система"}}}},
+    "Location type": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Location type"}}, "ru": {"stringUnit": {"state": "translated", "value": "Тип места"}}}},
+    "Minimum rock chance": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Minimum rock chance"}}, "ru": {"stringUnit": {"state": "translated", "value": "Минимальный шанс породы"}}}},
+    "Minimum ore content (lower bound)": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Minimum ore content (lower bound)"}}, "ru": {"stringUnit": {"state": "translated", "value": "Минимальная доля руды (нижняя граница)"}}}},
+    "Only systems with a refinery": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Only systems with a refinery"}}, "ru": {"stringUnit": {"state": "translated", "value": "Только где есть НПЗ в системе"}}}},
+    "Reset filters": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Reset filters"}}, "ru": {"stringUnit": {"state": "translated", "value": "Сбросить фильтры"}}}},
+    "Sort": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Sort"}}, "ru": {"stringUnit": {"state": "translated", "value": "Сортировка"}}}},
+    "Name": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Name"}}, "ru": {"stringUnit": {"state": "translated", "value": "Имя"}}}},
+    "Place count": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Place count"}}, "ru": {"stringUnit": {"state": "translated", "value": "Число мест"}}}},
+    "Quality bands": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Quality bands"}}, "ru": {"stringUnit": {"state": "translated", "value": "Полосы качества"}}}},
+    "Rare ship group": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Rare ship group"}}, "ru": {"stringUnit": {"state": "translated", "value": "Редкая корабельная группа"}}}}
   },
   "version": "1.0"
 }

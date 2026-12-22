@@ -1,0 +1,24 @@
+{
+  "type": "channels",
+  "available": [
+    {
+      "channel": "auto"
+    },
+    {
+      "channel": "LIVE",
+      "version": "5.0.205.33738"
+    },
+    {
+      "channel": "PTU",
+      "version": "5.0.202.46035"
+    },
+    {
+      "channel": "EPTU",
+      "version": "5.0.203.46036"
+    }
+  ],
+  "active": {
+    "channel": "PTU",
+    "version": "5.0.202.46035"
+  }
+}

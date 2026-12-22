@@ -60,6 +60,10 @@ data class Envelope(
     val shipClass: String? = null,
     val routeEdge: Boolean? = null,
     val activity: String? = null,
+    @SerialName("operator") val operatorMode: String? = null,
+    /** `channels`: choices discovered on the PC and the channel it actually applied. */
+    val available: List<ChannelInfo>? = null,
+    val active: ChannelInfo? = null,
 ) {
     fun telemetryFrame(): Telemetry? =
         (telemetry as? JsonObject)?.let { Wire.json.decodeFromJsonElement(Telemetry.serializer(), it) }
@@ -167,9 +171,20 @@ data class VehicleState(
     val annunciators: Map<String, String>? = null,
     val flight: Flight? = null,
     val power: Map<String, Boolean>? = null,
-    /** Optional per-face charge (0...1); absent in ordinary telemetry and hidden by the UI. */
+    /** Legacy per-face charge (0...1). LIVE 5.0 supplies shields.faces. */
     val shieldSectors: Map<String, Double>? = null,
+    val shields: Shields? = null,
+    val health: Double? = null,
+    val masterMode: MasterMode? = null,
+    val quantumTravel: QuantumTravel? = null,
 )
+
+@Serializable data class Shields(val level: Double? = null, val faces: List<Double>? = null)
+@Serializable data class MasterMode(val mode: String? = null, val spooled: Boolean? = null)
+@Serializable data class LocationName(val id: String? = null, val displayName: String? = null)
+@Serializable data class QuantumTravel(val state: String? = null, val spoolRatio: Double? = null,
+    val calibrationRatio: Double? = null, val destination: LocationName? = null, val etaSeconds: Double? = null,
+    val remainingDistanceM: Double? = null)
 
 @Serializable
 data class VehicleFrame(val state: VehicleState? = null)
@@ -215,6 +230,33 @@ data class ActorState(
     val seatName: String? = null,
     val seatDisplay: String? = null,
     val uecBalance: Long? = null,
+    val operatorMode: String? = null, val location: ActorLocation? = null,
+    val trackedContract: ActorContract? = null, val crimeStat: Int? = null, val playerName: String? = null,
+    val missions: List<ContractDetails>? = null
+)
+@Serializable data class ActorLocation(val hierarchy: List<LocationName>? = null, val jurisdiction: LocationName? = null,
+    val armisticeZone: Boolean? = null,
+    val logArmistice: Boolean? = null,
+    val monitored: Boolean? = null,
+    val privateProperty: Boolean? = null
+)
+@Serializable data class ContractObjective(val text: String? = null)
+@Serializable data class ContractDetails(val title: String? = null, val giverName: String? = null,
+    val currentObjective: ContractObjective? = null, val objectivesCompleted: Int? = null,
+    val objectivesTotal: Int? = null, val endsAtUnixMs: Long? = null,
+    val contractId: String? = null,
+    val status: String? = null,
+    val revision: Long? = null,
+    val reputation: String? = null,
+    val result: String? = null,
+    val objectiveState: String? = null,
+    val reward: String? = null,
+    val systems: List<String>? = null,
+    val missionType: String? = null,
+    val blueprints: List<MissionBlueprint>? = null
+)
+@Serializable data class ActorContract(val details: ContractDetails? = null,
+    val revision: Long? = null
 )
 
 @Serializable
@@ -251,7 +293,67 @@ data class Frames(
     val actor: ActorFrame? = null,
     val forceFeedback: ForceFeedbackFrame? = null,
     val turret: TurretFrame? = null,
+    val game: GameFrame? = null,
+    val header: FrameHeader? = null,
+    val logQuantum: LogQuantum? = null,
+    val activity: List<ActivityItem>? = null,
+    val transformKnown: Boolean? = null
 )
+
+@Serializable data class FrameHeader(
+    val gameTimeUnixMs: Long? = null
+)
+@Serializable data class ActivityItem(
+    val time: String? = null,
+    val kind: String? = null,
+    val detail: String? = null
+)
+@Serializable data class LogQuantum(
+    val target: String? = null,
+    val fuelRequested: Boolean? = null,
+    val phase: String? = null
+)
+@Serializable data class MissionBlueprint(
+    val id: String? = null,
+    val name: String? = null
+)
+@Serializable data class VideoMemory(
+    val usedMb: Long? = null,
+    val budgetMb: Long? = null
+)
+@Serializable data class ServerPerformance(
+    val fps: Double? = null,
+    val minFrameTimeMs: Double? = null,
+    val maxFrameTimeMs: Double? = null,
+    val hitchCount: Long? = null
+)
+
+@Serializable data class GameNetwork(val pingMs: Double? = null, val packetLossPercent: Double? = null,
+    val bitsPerSecondIn: Long? = null,
+    val bitsPerSecondOut: Long? = null
+)
+@Serializable data class GameDebug(val fps: Double? = null, val network: GameNetwork? = null, val shardName: String? = null,
+    val frameTimeMs: Double? = null,
+    val mainThreadMs: Double? = null,
+    val renderThreadMs: Double? = null,
+    val gpuMs: Double? = null,
+    val vram: VideoMemory? = null,
+    val server: ServerPerformance? = null,
+    val universeTimeUnixMs: Long? = null
+)
+@Serializable data class GameFrame(val state: String? = null, val menuOpen: Boolean? = null,
+    val gameMode: String? = null, val debug: GameDebug? = null,
+    val logShard: String? = null
+) {
+    val phase: String? get() = when {
+        menuOpen == true || state == "FRONT_END" -> "MENU"
+        state == "LOADING" || state == "IN_GAME" -> state
+        else -> null
+    }
+}
+
+internal val QuantumTravel.phase: String? get() =
+    if (state == "IDLE" && spoolRatio != null && spoolRatio > 0 && spoolRatio < 1) "SPOOLING" else state
 
 @Serializable
 data class GameEventItem(val type: String = "", val ago: Double? = null)
@@ -265,9 +367,21 @@ data class Telemetry(
     val frames: Frames? = null,
     val age: Map<String, Double>? = null,
     val events: List<GameEventItem>? = null,
+    val channel: ChannelInfo? = null,
 ) {
+    fun gameTime(now: Long, received: Long): Long {
+        val game = frames?.header?.gameTimeUnixMs?.takeIf { it > 0 } ?: return now
+        return game + ((age?.get("header") ?: 0.0) * 1000).toLong() + (now - received).coerceAtLeast(0)
+    }
     val vehicle: VehicleState? get() = frames?.vehicle?.state
     fun isStale(frame: String, after: Double = 3.0): Boolean = (age?.get(frame) ?: Double.POSITIVE_INFINITY) > after
+}
+@Serializable data class ChannelInfo(val channel: String? = null, val version: String? = null)
+
+fun ChannelInfo.shortLabel(): String {
+    val name = if (channel == "auto") "AUTO" else channel?.ifEmpty { null } ?: "AUTO"
+    val majorMinor = version?.split(".")?.take(2)?.joinToString(".")
+    return listOfNotNull(name, majorMinor).joinToString(" ")
 }
 
 /** One flight setting: a plain flag (ON/OFF) or {enabled, active} (ACT / ARM / OFF). Missing = "—". */
@@ -317,6 +431,7 @@ data class ControlButton(
     val bound: Boolean = false,
     val source: String = "",
     val hint: String? = null,
+    val holdable: Boolean? = null
 )
 
 @Serializable
@@ -327,7 +442,9 @@ data class ControlsCatalogue(val allowed: Boolean, val groups: List<ControlGroup
 data class CommandResult(val action: String, val ok: Boolean, val reason: String, val timeMs: Long)
 
 /** A refused command the person can do something about; the rest (too fast, busy, ...) stays silent. */
-internal enum class CommandNotice { CONTROL_OFF, GAME_NOT_IN_FRONT, NO_KEY, MOUSE_BINDING, UNSUPPORTED, WRONG_MODE }
+internal enum class CommandNotice { CONTROL_OFF, GAME_NOT_IN_FRONT, NO_KEY, MOUSE_BINDING, UNSUPPORTED, WRONG_MODE,
+    RATE_LIMITED, FILTERED, MAP_INACTIVE, HOLD_NOT_ALLOWED, UNKNOWN_ACTION, FAILED, UNAUTHENTICATED,
+    TRIGGER_ACTIONS_OFF }
 
 /**
  * Owner 25.11: a button just does its job — no "sent", no disclaimers. Only a refusal that needs the person is
@@ -336,6 +453,7 @@ internal enum class CommandNotice { CONTROL_OFF, GAME_NOT_IN_FRONT, NO_KEY, MOUS
 internal fun commandNotice(ok: Boolean, reason: String?): CommandNotice? {
     if (ok) return null
     val r = reason.orEmpty()
+    CommandNotice.entries.firstOrNull { it.name == r }?.let { return it }
     return when {
         r.startsWith("control from") -> CommandNotice.CONTROL_OFF
         r.startsWith("Star Citizen is not the active window") -> CommandNotice.GAME_NOT_IN_FRONT
@@ -357,6 +475,7 @@ object Outgoing {
     fun login(device: String, token: String, listener: String? = null): String = Wire.json.encodeToString(JsonObject.serializer(),
         JsonObject(buildMap {
             put("type", JsonPrimitive("hello")); put("device", JsonPrimitive(device)); put("token", JsonPrimitive(token))
+            put("v", JsonPrimitive(4))
             if (listener != null) put("listener", JsonPrimitive(listener))
         }))
 
@@ -364,11 +483,20 @@ object Outgoing {
         JsonObject(buildMap {
             put("type", JsonPrimitive("pair")); put("nonce", JsonPrimitive(nonce)); put("name", JsonPrimitive(name))
             put("proof", JsonPrimitive(proof))
+            put("v", JsonPrimitive(4))
             if (listener != null) put("listener", JsonPrimitive(listener))
         }))
 
-    fun command(action: String, id: Int): String = Wire.json.encodeToString(JsonObject.serializer(),
-        JsonObject(mapOf("type" to JsonPrimitive("command"), "action" to JsonPrimitive(action), "id" to JsonPrimitive(id))))
+    fun command(action: String, id: Int, holdMs: Long = 0): String = Wire.json.encodeToString(JsonObject.serializer(),
+        JsonObject(buildMap {
+            put("type", JsonPrimitive("command"))
+            put("action", JsonPrimitive(action))
+            put("id", JsonPrimitive(id))
+            if (holdMs > 0) put("hold_ms", JsonPrimitive(holdMs))
+        }))
+
+    fun setChannel(channel: String): String = Wire.json.encodeToString(JsonObject.serializer(),
+        JsonObject(mapOf("type" to JsonPrimitive("set_channel"), "channel" to JsonPrimitive(channel))))
 
 }
 
@@ -421,3 +549,5 @@ object Fmt {
         return f.format(java.util.Date((epochSeconds * 1000).toLong()))
     }
 }
+
+internal val durationActions = setOf("foip_viewownplayer", "v_scanning_trigger_scan", "v_ifcs_speed_limiter_down", "v_ifcs_speed_limiter_up")

@@ -8,8 +8,8 @@ What protects it (.github/SECURITY.md has the threat model):
   certificate, 2 minutes, 5 tries); then it logs in with its token. Without that: nothing is sent;
 * browsers are refused (any Origin header): a web page on some device cannot talk to it;
 * wrong logins lock the address out with a growing pause; a limit on connections and on messages;
-* after login a device can send one checked message: `command` (one whitelisted key press, decided
-  by control.py). Nothing else does anything; there is no file access and no other command over the network.
+* after login a device can send `command` (one whitelisted key press, decided by control.py) or the narrow
+  `set_channel` settings choice. The latter cannot press a key or access a file; no other command does anything.
 * Bonjour (_scsig._tcp) announces the service on the LAN only (mDNS never leaves the local network).
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ from urllib.parse import urlsplit
 from . import pairing
 
 SERVICE_TYPE = "_scsig._tcp.local."
-PROTOCOL_VERSION = 2
+PROTOCOL_VERSION = 4
 
 MAX_MESSAGE = 16 * 1024
 FIRST_MESSAGE_S = 10.0           # hello / pair must arrive this soon after the challenge
@@ -41,6 +41,7 @@ RATE_PER_S = 10.0                # messages per second a device may send (burst 
 RATE_BURST = 20
 MAX_DROPS = 200                  # dropped (too fast / malformed) messages before the PC hangs up
 ACTION_RE = re.compile(r"^[a-z][a-z0-9_]{1,63}$")
+CHANNEL_RE = re.compile(r"^[A-Z][A-Z0-9-]{0,31}$")
 
 CLOSE_HELLO = 4000               # no or malformed first message
 CLOSE_NOT_PAIRED = 4001          # unknown device or token
@@ -289,15 +290,48 @@ def _str(v: Any, n: int = 48) -> Optional[str]:
     return v[:n] if v else None
 
 
+def tablet_json(message, modern):
+    """v3 iOS reverse listeners cap frames at 16 KiB. Never send them the expanded catalogue."""
+    if not modern and message.get("type") == "controls":
+        from .control import ADDED_NAMES
+        groups = []
+        for group in message.get("groups", []):
+            buttons = [{k: v for k, v in b.items() if k != "holdable"} for b in group["buttons"]
+                       if b["action"] not in ADDED_NAMES]
+            if buttons:
+                groups.append({**group, "buttons": buttons})
+        message = {**message, "groups": groups}
+    if not modern and message.get("type") == "telemetry":
+        tel = message["telemetry"]
+        frames = dict(tel.get("frames", {}))
+        for key in ("activity", "log_quantum", "transform_known"):
+            frames.pop(key, None)
+        if "missions" in frames.get("actor", {}).get("state", {}):
+            actor = frames["actor"]
+            frames["actor"] = {**actor, "state": {k: v for k, v in actor["state"].items() if k != "missions"}}
+        message = {**message, "telemetry": {**tel, "frames": frames}}
+    return json.dumps(message, separators=(",", ":"), ensure_ascii=False)
+
+
 def parse_command(msg: Dict[str, Any]) -> Optional[Tuple[str, Optional[int]]]:
     """(action, id) of a well-formed command; the action list itself is checked by control.py."""
     action = msg.get("action")
-    if not isinstance(action, str) or not ACTION_RE.match(action):
+    if not isinstance(action, str) or not (ACTION_RE.fullmatch(action) or action == "toggleEquipHelmet"):
+        return None
+    if type(msg.get("hold_ms", 0)) is not int or not 0 <= msg.get("hold_ms", 0) <= 0xffffffff:
         return None
     cid = msg.get("id")
     if not (isinstance(cid, int) and not isinstance(cid, bool) and 0 <= cid < 2 ** 31):
         cid = None
     return action, cid
+
+
+def parse_set_channel(msg: Dict[str, Any]) -> Optional[str]:
+    """A paired device's settings choice: ``auto`` or one discovered uppercase channel name."""
+    channel = msg.get("channel")
+    if channel == "auto":
+        return channel
+    return channel if isinstance(channel, str) and CHANNEL_RE.fullmatch(channel) else None
 
 
 class LanServer:
@@ -337,6 +371,7 @@ class LanServer:
         self.error: Optional[str] = None
         self.bonjour_error: Optional[str] = None
         self.on_command = None     # (action, device name) -> (ok, reason); None = commands refused
+        self.on_set_channel = None # (channel) -> bool; paired settings only, never a game-input command
         self.on_hello = None       # () -> list of extra messages for a newly logged-in device
         self.on_paired: Optional[Callable[[Dict[str, Any]], None]] = None
         # (device id) after hello and the first data reached the socket: the device is really connected
@@ -374,9 +409,8 @@ class LanServer:
         loop = self._loop
         if not loop or loop.is_closed():
             return
-        data = json.dumps(message, separators=(",", ":"), ensure_ascii=False)
         try:
-            loop.call_soon_threadsafe(self._broadcast, data)
+            loop.call_soon_threadsafe(self._broadcast, message)
         except RuntimeError:  # loop closed between the check and the call (shutdown)
             pass
 
@@ -689,6 +723,7 @@ class LanServer:
         if not isinstance(msg, dict):
             await self._close(ws, CLOSE_HELLO, "hello_expected")
             return None
+        ws.tablet_v4 = type(msg.get("v")) is int and msg["v"] >= 4
         if msg.get("type") == "hello":
             self._link(ws, "handshake received type=hello")
             dev = self.devices.check(msg.get("device"), msg.get("token"))
@@ -771,10 +806,10 @@ class LanServer:
                                       "time": time.time(), "device": dev_id}, ensure_ascii=False))
             await ws.send(json.dumps({"type": "scan", **snap.get("scan_msg", {})}, ensure_ascii=False))
             if snap.get("telemetry") is not None:
-                await ws.send(json.dumps({"type": "telemetry", "telemetry": snap["telemetry"]}, ensure_ascii=False))
+                await ws.send(tablet_json({"type": "telemetry", "telemetry": snap["telemetry"]}, ws.tablet_v4))
             if self.on_hello:
                 for extra in self.on_hello():
-                    await ws.send(json.dumps(extra, ensure_ascii=False))
+                    await ws.send(tablet_json(extra, ws.tablet_v4))
         except Exception as e:
             self._link(ws, f"initial messages failed reason={type(e).__name__}")
             return
@@ -811,9 +846,17 @@ class LanServer:
                     if self.on_command is None:
                         ok, reason = False, "control from devices is not available"
                     else:
-                        ok, reason = await loop.run_in_executor(None, self.on_command, action, dev_name)
+                        ok, reason = await loop.run_in_executor(None, self.on_command, action, dev_name,
+                                                               *([msg["hold_ms"]] if "hold_ms" in msg else []))
                     await ws.send(json.dumps({"type": "command_result", "id": cid, "action": action,
                                               "ok": ok, "reason": reason}, ensure_ascii=False))
+                elif kind == "set_channel":
+                    channel = parse_set_channel(msg)
+                    if channel is None or self.on_set_channel is None:
+                        drops += 1
+                        continue
+                    # The callback publishes a fresh ``channels`` message with the applied active build.
+                    await loop.run_in_executor(None, self.on_set_channel, channel)
                 # any other type: ignored (newer clients may know more messages)
         except Exception as e:
             self._link(ws, f"message loop stopped reason={type(e).__name__}")
@@ -832,8 +875,12 @@ class LanServer:
                 self._clients.pop(ws, None)
                 asyncio.ensure_future(self._close(ws, CLOSE_REVOKED, "revoked"))
 
-    def _broadcast(self, data: str) -> None:
+    def _broadcast(self, message: Dict[str, Any]) -> None:
+        variants = {}
         for ws in list(self._clients):
+            if ws.tablet_v4 not in variants:
+                variants[ws.tablet_v4] = tablet_json(message, ws.tablet_v4)
+            data = variants[ws.tablet_v4]
             asyncio.ensure_future(self._send(ws, data))
 
     async def _send(self, ws, data: str) -> None:

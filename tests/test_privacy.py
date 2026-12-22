@@ -165,3 +165,42 @@ def test_at_run_time_nothing_leaves_the_lan(tmp_path):
                        capture_output=True, text=True, timeout=120)
     assert r.returncode == 0, r.stdout + r.stderr
     assert "OK: nothing outside" in r.stdout
+
+
+def test_telemetry_auth_never_reaches_tablet_or_log():
+    """Only local gRPC metadata may carry the credential, even on transport failure."""
+    import json
+    from sc_signature import telemetry as tm
+    from sc_signature.hub import Hub
+    from sc_signature.control import Controller
+
+    from unittest.mock import Mock, patch
+    import sc.game.telemetry.v1 as v1
+
+    marker = "synthetic-auth-marker"
+    state = tm.TelemetryState()
+    source = tm.GrpcSource(tm.DEFAULT_ADDRESS, state, passphrase=lambda: marker)
+    owner = Hub.__new__(Hub)
+    owner._tsource = source
+    profile = ROOT / "tests" / "fixtures" / "synthetic_actionmaps.xml"
+    control = Controller({"control": {"allow": True, "actionmaps": str(profile)}}, None, lambda: True)
+    control.game_actions = {"v_lights": False}
+    control.trigger_game_action = owner._trigger_game_action
+    transport, api = Mock(), Mock()
+    stub = api.GameTelemetryServiceStub.return_value
+    failure = RuntimeError("sensitive transport detail: " + marker)
+    failure.code = Mock()
+    failure.code.return_value.name = "UNAUTHENTICATED"
+    stub.TriggerGameAction.side_effect = failure
+    with patch.dict(sys.modules, {"grpc": transport}), patch.object(v1, "api_pb2_grpc", api, create=True):
+        assert owner._trigger_game_action("v_lights", 1) == (False, "HOLD_NOT_ALLOWED")
+        assert control.handle("v_lights") == (False, "UNAUTHENTICATED")
+        stub.TriggerGameAction.assert_called_once()
+        args, kwargs = stub.TriggerGameAction.call_args
+        assert args[0].action_name == "v_lights" and not args[0].HasField("hold_ms")
+        assert kwargs["metadata"] == [("authorization", "Bearer " + marker)]
+    state.set_status("unauthenticated", source.address)
+    payload = json.dumps([state.snapshot(), control.catalogue(), list(control.log)])
+    assert marker not in payload and "authorization" not in payload and "Bearer" not in payload
+    for sample in (ROOT / "shared" / "protocol").glob("*.json"):
+        assert not re.search(r"passphrase|authorization|Bearer ", sample.read_text(), re.I)

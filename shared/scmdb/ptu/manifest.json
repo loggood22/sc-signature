@@ -1,0 +1,36 @@
+{
+  "channel": "ptu",
+  "dataChannel": "live",
+  "exportedOn": "2026-12-19",
+  "files": {
+    "blueprints.json": {
+      "sha256": "f213b7cdc5e35ffc5c8f404c01bb598626cc2e44d6051a1ea29dd6b1fa04d585"
+    },
+    "contracts.json": {
+      "sha256": "22462d62ed8313473f733cde0f21c2fd819e86ec46e300b655b6cb3d2e1b2034"
+    },
+    "equipment.json": {
+      "sha256": "e9a8b6c9fb8b9d65bf6874bde1949cd7556a13388f36fb5e2e09e503839192f8"
+    },
+    "mining.json": {
+      "sha256": "4d61391f2c656036ea76d552265e22d6bb971ff2d639b06d8e73add5039cbbcf"
+    },
+    "mining_solver_vectors.json": {
+      "sha256": "e3c88015554041edfa3196f585389343521dbe96cf18cac84f789b618c387ea6"
+    },
+    "salvage.json": {
+      "sha256": "90deb5385b5100875e3ff3953f966c10a0eda6e231f05881e39dffb8116bea4d"
+    },
+    "signatures.json": {
+      "sha256": "259910fca3842b6475dbb11f450f765f4c408cfb159ef12e381da710a478b8e3"
+    }
+  },
+  "gameVersion": "5.0.0-live.13468618",
+  "mirrorCommit": "6b826f33e36c65ed7a3f1a2cc22d4e8ae176b97b",
+  "note": "the mirror has no ptu set for this game version yet: nearest set live 5.0.0-live.13468618",
+  "schema": 1,
+  "source": "SCMDB",
+  "sourceUrl": "https://github.com/KrovaxCode/SCMDB_DATA",
+  "upstreamGeneratedAt": "2026-12-19T08:44:27Z",
+  "website": "https://scmdb.net/"
+}

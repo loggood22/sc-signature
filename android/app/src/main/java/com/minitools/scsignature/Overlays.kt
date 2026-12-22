@@ -1,6 +1,7 @@
 package com.minitools.scsignature
 
 import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -246,6 +247,15 @@ fun SettingsScreen(state: AppState, onClose: () -> Unit, onAbout: () -> Unit, on
                 }
             }
         }
+        if (state.availableChannels.isNotEmpty()) {
+            QSection(stringResource(R.string.section_game_channel)) {
+                QText(stringResource(R.string.game_channel_hint), sz.s, t.dim)
+                state.availableChannels.forEach { channel ->
+                    val id = channel.channel ?: return@forEach
+                    Choice(channel.shortLabel(), null, state.activeChannel?.channel == id) { state.setChannel(id) }
+                }
+            }
+        }
         QSection(stringResource(R.string.section_tools)) {
             SettingSwitch(
                 title = stringResource(R.string.help_improve),
@@ -280,6 +290,10 @@ fun SettingsScreen(state: AppState, onClose: () -> Unit, onAbout: () -> Unit, on
             state.languages.forEach { code ->
                 Choice(Lang.displayName(base, code), null, state.language == code) { state.updateLanguage(code) }
             }
+        }
+        QSection(stringResource(R.string.live_activity)) {
+            SettingSwitch(title = stringResource(R.string.live_show_activity), subtitle = "",
+                checked = state.showActivity, onChecked = state::updateActivity)
         }
         QSection(stringResource(R.string.caution_frame)) {
             SettingSwitch(

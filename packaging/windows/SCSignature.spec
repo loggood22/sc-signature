@@ -18,6 +18,9 @@ WORK = Path(os.environ.get("SCSIG_BUILD", ROOT / "build"))
 datas = [(str(ROOT / "shared" / "signatures.csv"), "shared")]
 datas += [(str(p), "sc_signature") for p in sorted(SC.glob("*.npz")) + sorted(SC.glob("*.json"))]
 datas += [(str(ROOT / "shared" / "themes.json"), "shared")]
+# Both canonical SCMDB channels, including provenance; preserve their subdirectories.
+datas += [(str(p), str(p.parent.relative_to(ROOT)))
+          for p in sorted((ROOT / "shared" / "scmdb").rglob("*")) if p.is_file()]
 datas += [(str(p), "sc_signature/icons") for p in sorted((SC / "icons").glob("tray-*.png")) + [SC / "icons" / "scsig.ico"]]
 datas += [(str(ROOT / "ios" / "SCSignature" / "Fonts" / n), "shared/fonts")
           for n in ("Quicksand-Variable.ttf", "OFL-Quicksand.txt")]

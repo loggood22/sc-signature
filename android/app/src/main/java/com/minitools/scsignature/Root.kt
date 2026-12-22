@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -30,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -73,7 +75,7 @@ class UiRequests {
 }
 
 // the scanner is the product's main screen: first tab on phones and tablets
-val TABS = listOf("ship", "scanner", "body")
+val TABS = listOf("ship", "scanner", "body", "blueprints", "ores")
 
 @Composable
 fun App(state: AppState, ui: UiRequests, cockpit: FontFamily?, setBars: (Int) -> Unit) {
@@ -86,6 +88,9 @@ fun App(state: AppState, ui: UiRequests, cockpit: FontFamily?, setBars: (Int) ->
     val displayNow = if (state.frozenDemo && state.lastMessageMs > 0) state.lastMessageMs else now
 
     var tab by rememberSaveable { mutableStateOf("ship") }
+    var referenceSequence by rememberSaveable { mutableStateOf(0) }
+    var blueprintSeed by rememberSaveable { mutableStateOf<String?>(null) }
+    var blueprintQuery by rememberSaveable { mutableStateOf("") }
     var overlay by rememberSaveable { mutableStateOf<String?>(null) }
     val navigation = state.navigation
     val tabs = TABS.filter(navigation::permits)
@@ -102,14 +107,24 @@ fun App(state: AppState, ui: UiRequests, cockpit: FontFamily?, setBars: (Int) ->
     LaunchedEffect(ui.overlay) { ui.overlay?.let { overlay = it; ui.overlay = null } }
 
     // Consume each genuine gaming-context transition once. Manual navigation never arms a timer.
+    var shipEdge by rememberSaveable { mutableLongStateOf(0L) }
+    var shipPage by rememberSaveable { mutableStateOf(when (state.liveShot) {
+        "ifcs" -> "systems"
+        "weapon", "turret" -> "weapons"
+        "data" -> "records"
+        else -> "overview"
+    }) }
     var handledMode by rememberSaveable { mutableLongStateOf(0L) }
     LaunchedEffect(state.modeSeq) {
         val seq = state.modeSeq.toLong()
         if (seq > 0 && seq != handledMode) {
             handledMode = seq
-            val decision = routeOnModeEdge(state.modeTab, state.routePrevious, state.routeHold, state.autoRouteEnabled)
-            state.routeConsumed(decision.hold)
-            val next = decision.tab?.let { navigation.route(it, fresh = state.phase is Phase.Connected) }
+            // Mode can arrive before its telemetry. Do not veto it with the previous seat.
+            val next = routeOnModeEdge(state.modeTab, state.routePrevious, state.autoRouteEnabled)
+            if (next == "ship") {
+                shipEdge = seq
+                shipPage = shipPageFor(state.modeOperator)
+            }
             if (next != null && next in tabs) tab = next
         }
     }
@@ -123,39 +138,53 @@ fun App(state: AppState, ui: UiRequests, cockpit: FontFamily?, setBars: (Int) ->
         pager.interactionSource.interactions.collect { event ->
             if (event is DragInteraction.Stop || event is DragInteraction.Cancel) {
                 snapshotFlow { pager.isScrollInProgress }.first { !it }
-                tabs.getOrNull(pager.settledPage)?.let { if (it != tab) { tab = it; state.holdRoute() } }
+                tabs.getOrNull(pager.settledPage)?.let { if (it != tab) { tab = it } }
             }
         }
     }
 
     // interface language: the whole tree reads strings through this context (Settings → Language, no restart)
     val baseContext = LocalContext.current
+    val orePrefs = remember(baseContext) { baseContext.getSharedPreferences("ore-library", 0) }
+    var libraryChannel by rememberSaveable { mutableStateOf(orePrefs.getString("channel", "live") ?: "live") }
     val baseConfig = LocalConfiguration.current
     val localized = remember(state.language, baseConfig, baseContext) { Lang.wrap(baseContext, baseConfig, state.language) }
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(theme.hudBg)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(theme.hudBg).safeDrawingPadding()) {
         val wide = maxWidth >= 720.dp
         CompositionLocalProvider(
+            LocalMissionBlueprint provides { id -> blueprintSeed = id; tab = "blueprints" },
             LocalContext provides localized, LocalConfiguration provides localized.resources.configuration,
             LocalInstrumentLayout provides state.instrumentLayout, LocalTheme provides theme, LocalSizes provides if (wide) Sizes.tablet else Sizes.phoneSizes,
         ) {
             Column(Modifier.fillMaxSize()) {
                 Header(state, visibleTab, tabs, displayNow,
-                    onTab = { tab = it; state.holdRoute() },        // a hand-picked tab holds (routeOnModeEdge)
+                    onTab = { tab = it },
                     onSettings = { overlay = "settings" }, onAbout = { overlay = "about" })
                 LinkBanner(state, now, onPair = { overlay = "pair" })
+                GameStrip(state)
                 HorizontalPager(state = pager, modifier = Modifier.weight(1f).fillMaxWidth()) { page ->
                     Box(Modifier.fillMaxSize()) {
                         val shipOverview = tabs[page] == "ship"
-                        Column(
-                            Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                                .padding(horizontal = if (wide) 28.dp else 14.dp, vertical = if (shipOverview) 6.dp else 12.dp),
-                            verticalArrangement = Arrangement.spacedBy(if (shipOverview) 7.dp else if (wide) 22.dp else 18.dp),
-                        ) {
-                            when (tabs[page]) {
-                                "ship" -> ShipScreen(state, displayNow)
-                                "scanner" -> ScannerScreen(state, displayNow)
-                                "body" -> BodyScreen(state)
+                        // Blueprints scrolls by itself: one list per page of its chain, restored on Back.
+                        if (tabs[page] in listOf("blueprints", "ores")) BlueprintsScreen(if (tabs[page] == "ores") blueprintQuery else null,
+                            PaddingValues(horizontal = if (wide) 28.dp else 14.dp, vertical = 12.dp), referenceSequence, onSeedConsumed = { blueprintQuery = "" }, oresTab = tabs[page] == "ores",
+                            pcChannel = if (state.phase is Phase.Connected || state.phase is Phase.Demo) (state.activeChannel ?: state.telemetry?.channel)?.channel else null,
+                            seedBlueprint = if (tabs[page] == "blueprints") blueprintSeed else null, onBlueprintConsumed = { blueprintSeed = null },
+                            onOpenOre = { blueprintQuery = it; referenceSequence++; tab = "ores" },
+                            onOpenBlueprint = { blueprintSeed = it; tab = "blueprints" },
+                            userChannel = libraryChannel, onUserChannel = { libraryChannel = it; orePrefs.edit().putString("channel", it).apply() })
+                        else key(if (shipOverview) shipEdge else 0L) {
+                            Column(
+                                Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                                    .padding(horizontal = if (wide) 28.dp else 14.dp, vertical = if (shipOverview) 6.dp else 12.dp),
+                                verticalArrangement = Arrangement.spacedBy(if (shipOverview) 7.dp else if (wide) 22.dp else 18.dp),
+                            ) {
+                                when (tabs[page]) {
+                                    "ship" -> ShipScreen(state, displayNow, shipPage)
+                                    "scanner" -> ScannerScreen(state, displayNow) { ore -> blueprintQuery = ore; referenceSequence++; tab = "ores" }
+                                    "body" -> BodyScreen(state, displayNow)
+                                }
                             }
                         }
                     }
@@ -196,6 +225,8 @@ fun tabTitle(id: String): String = when (id) {
     "scanner" -> stringResource(R.string.tab_scanner)
     "ship" -> stringResource(R.string.tab_ship)
     "body" -> stringResource(R.string.tab_body)
+    "ores" -> "ORES"
+    "blueprints" -> stringResource(R.string.tab_blueprints)
     else -> id.replaceFirstChar { it.uppercaseChar() }
 }
 
@@ -205,6 +236,8 @@ private fun tabCompactTitle(id: String): String = when (id) {
     "scanner" -> stringResource(R.string.tab_compact_scanner)
     "ship" -> stringResource(R.string.tab_compact_ship)
     "body" -> stringResource(R.string.tab_compact_body)
+    "ores" -> "ORES"
+    "blueprints" -> stringResource(R.string.tab_compact_blueprints)
     else -> id.take(4).uppercase()
 }
 
@@ -339,6 +372,9 @@ private fun Header(
             Column {
                 QText("SC SIGNATURE", if (sz.phone) 14.sp else 15.sp, t.text, FontWeight.Bold, tracking = 2.2f, maxLines = 1)
                 QText(stringResource(R.string.header_community_telemetry), 9.sp, t.dim, FontWeight.SemiBold, tracking = 1.3f, maxLines = 1)
+                (state.activeChannel ?: state.telemetry?.channel)?.let { channel ->
+                    QText(channel.shortLabel(), 10.sp, t.dim, FontWeight.SemiBold, tracking = 1.1f, maxLines = 1)
+                }
             }
         }
     }
@@ -523,4 +559,79 @@ fun FirstStartNotice(onClose: () -> Unit) {
             Box(Modifier.align(Alignment.End)) { TextButtonQ(stringResource(R.string.first_start_ok), onClose) }
         }
     }
+}
+
+@Composable
+private fun GameStrip(state: AppState) {
+    val t = LocalTheme.current
+    val tel = state.telemetry
+    val error = if (tel?.status == "unauthenticated") stringResource(R.string.live_auth) else state.lastResult?.reason
+    val game = tel?.takeIf { frame ->
+        (state.phase is Phase.Demo || state.phase is Phase.Connected) &&
+            (frame.age?.get("game") ?: 0.0) <= 5.0 && frame.status !in listOf("off", "ended", "unavailable", "error")
+    }?.frames?.game
+    val debug = game?.debug
+    val phase = when (game?.phase) {
+        "MENU" -> stringResource(R.string.live_menu)
+        "LOADING" -> stringResource(R.string.live_loading)
+        "IN_GAME" -> stringResource(R.string.live_ingame)
+        else -> null
+    }
+    val parts = listOfNotNull(
+        phase,
+        debug?.fps?.takeIf { it > 0 }?.let { Fmt.num(it) + " FPS" },
+        debug?.network?.pingMs?.takeIf { it > 0 }?.let {
+            stringResource(R.string.live_ping) + " " + Fmt.num(it) + " " + stringResource(R.string.live_ms)
+        },
+        debug?.network?.packetLossPercent?.takeIf { it > 0 }?.let {
+            stringResource(R.string.live_loss) + " " + Fmt.num(it, 2) + "%"
+        },
+        debug?.shardName?.takeIf { it.isNotBlank() } ?: game?.logShard,
+    )
+    val metrics = debug?.takeIf { state.supportsV4 }?.let { performanceRows(it) }.orEmpty()
+    if (error == null && parts.isEmpty() && metrics.isEmpty()) return
+    var show by rememberSaveable { mutableStateOf(state.liveShot == "performance") }
+    val enabled = metrics.isNotEmpty() && error == null
+    if (enabled && show) {
+        androidx.compose.ui.window.Dialog(onDismissRequest = { show = false }) {
+            Column(Modifier.background(t.bg).verticalScroll(rememberScrollState()).padding(12.dp)) {
+                InstrumentSection(stringResource(R.string.live_performance)) {
+                    metrics.forEach { (label, value) -> QRow(label, value, size = 13.sp) }
+                    TextButtonQ(stringResource(R.string.live_close), { show = false })
+                }
+            }
+        }
+    }
+    Row(Modifier.fillMaxWidth().background(t.hudPanel)
+        .then(if (enabled) Modifier.clickable { show = true } else Modifier)
+        .padding(horizontal = 14.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        if (error != null) GlyphIcon(Glyph.Triangle, t.caution, 14.dp)
+        if (enabled) QText("▴", 12.sp, t.accent)
+        QText(error ?: parts.joinToString("  ·  ").ifEmpty { stringResource(R.string.live_performance) }, 12.sp, if (error != null) t.caution else t.text,
+            FontWeight.SemiBold, maxLines = 3)
+    }
+}
+
+@Composable
+private fun performanceRows(d: GameDebug): List<Pair<String, String>> {
+    val ms = stringResource(R.string.live_ms)
+    val mb = stringResource(R.string.live_mb)
+    val bps = stringResource(R.string.live_bps)
+    return listOfNotNull(
+        d.fps?.let { "FPS" to Fmt.num(it, 2) },
+        d.frameTimeMs?.let { stringResource(R.string.live_frame) to Fmt.num(it, 2) + " $ms" },
+        d.mainThreadMs?.let { stringResource(R.string.live_main) to Fmt.num(it, 2) + " $ms" },
+        d.renderThreadMs?.let { stringResource(R.string.live_render) to Fmt.num(it, 2) + " $ms" },
+        d.gpuMs?.let { "GPU" to Fmt.num(it, 2) + " $ms" },
+        d.vram?.usedMb?.let { stringResource(R.string.live_vram_used) to "$it $mb" },
+        d.vram?.budgetMb?.let { stringResource(R.string.live_budget) to "$it $mb" },
+        d.network?.bitsPerSecondIn?.let { stringResource(R.string.live_incoming) to "$it $bps" },
+        d.network?.bitsPerSecondOut?.let { stringResource(R.string.live_outgoing) to "$it $bps" },
+        d.server?.fps?.let { stringResource(R.string.live_server) to Fmt.num(it, 2) },
+        d.server?.minFrameTimeMs?.let { stringResource(R.string.live_min) to Fmt.num(it, 2) + " $ms" },
+        d.server?.maxFrameTimeMs?.let { stringResource(R.string.live_max) to Fmt.num(it, 2) + " $ms" },
+        d.server?.hitchCount?.let { stringResource(R.string.live_hitches) to it.toString() },
+        d.universeTimeUnixMs?.let { stringResource(R.string.live_universe) to java.time.Instant.ofEpochMilli(it).toString() },
+    )
 }

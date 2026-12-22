@@ -23,7 +23,9 @@ if str(_GEN) not in sys.path:
 
 from sc.game.telemetry.v1 import api_pb2, types_pb2  # noqa: E402
 
-FRAMES = ("vehicle", "weapons", "actor", "force_feedback", "turret")
+# `header` and `game` arrived in 5.0.  Keeping them in the same merged message
+# makes the wire format forwards compatible: a 4.10 response simply has neither.
+FRAMES = ("header", "game", "vehicle", "weapons", "actor", "force_feedback", "turret")
 
 # --------------------------------------------------------------------------
 # protobuf -> plain dict (snake_case names, short enum names)
@@ -68,8 +70,13 @@ def to_dict(msg) -> Dict[str, Any]:
         if has_presence and not msg.HasField(f.name):
             continue
         val = getattr(msg, f.name)
+        if msg.DESCRIPTOR.name in ("VideoMemory", "NetworkStats", "ServerPerformance", "GameDebugInfo"):
+            if not has_presence and not val:  # no wire presence for default proto3 scalars
+                continue
         if not repeated and not has_presence and isinstance(val, float) and val == 0.0:
-            continue  # proto3: 0.0 is also what an unsent number looks like -> "no data", not 0
+            # In a present 5.0 gauge zero means empty, including a fully depleted shield.
+            if msg.DESCRIPTOR.name not in ("VehicleShields", "VehicleQuantumTravel"):
+                continue
         if not repeated and not has_presence and isinstance(val, str) and val == "":
             continue
         if repeated:
@@ -258,14 +265,20 @@ def game_listen_ports() -> List[int]:
     return sorted(ports)
 
 
-def probe(address: str, timeout: float = 2.0) -> bool:
+def auth_metadata(passphrase: Optional[str]) -> Optional[List]:
+    """5.0 LIVE: gRPC metadata `authorization: Bearer <passphrase>`. None when there is no passphrase."""
+    return [("authorization", "Bearer " + passphrase)] if passphrase else None
+
+
+def probe(address: str, timeout: float = 2.0, passphrase: Optional[str] = None) -> bool:
     """True when `address` answers TelemetryStream with at least one frame."""
     import grpc
     from sc.game.telemetry.v1 import api_pb2_grpc
     channel = grpc.insecure_channel(address)
     try:
         call = api_pb2_grpc.GameTelemetryServiceStub(channel).TelemetryStream(
-            api_pb2.TelemetryStreamRequest(), timeout=timeout)
+            api_pb2.TelemetryStreamRequest(), timeout=timeout,
+            **({"metadata": auth_metadata(passphrase)} if passphrase else {}))
         for _ in call:
             call.cancel()
             return True
@@ -280,15 +293,25 @@ class GrpcSource:
     """Reads TelemetryStream from the game; reconnects every few seconds.
 
     If the configured address does not answer, the ports StarCitizen.exe
-    listens on at 127.0.0.1 are tried (found via the OS port list)."""
+    listens on at 127.0.0.1 are tried (found via the OS port list).
+
+    5.0 LIVE asks for a passphrase: `passphrase()` is called before every connection (USER.cfg is read
+    fresh, so a changed passphrase is picked up on the next retry) and sent as `authorization: Bearer`.
+    A missing or wrong one ends in the status "unauthenticated" - the one telemetry error the person can fix."""
 
     def __init__(self, address: str, state: TelemetryState, retry_s: float = 3.0,
-                 discover: bool = True, on_found: Optional[Callable[[str], None]] = None) -> None:
+                 discover: bool = True, on_found: Optional[Callable[[str], None]] = None,
+                 on_actions: Optional[Callable[[Dict[str, bool]], None]] = None,
+                 passphrase: Optional[Callable[[], Optional[str]]] = None,
+                 before_connect: Optional[Callable[[], None]] = None) -> None:
         self.address = loopback_only(address)
+        self.passphrase = passphrase or (lambda: None)
         self.state = state
         self.retry_s = retry_s
         self.discover = discover
         self.on_found = on_found
+        self.on_actions = on_actions
+        self.before_connect = before_connect
         self._stop = threading.Event()
         self._call = None
         self._thread: Optional[threading.Thread] = None
@@ -310,22 +333,42 @@ class GrpcSource:
     def _rediscover(self) -> None:
         for port in game_listen_ports():
             addr = f"127.0.0.1:{port}"
-            if addr != self.address and probe(addr):
+            if addr != self.address and probe(addr, passphrase=self._secret()):
                 self.address = addr
                 if self.on_found:
                     self.on_found(addr)
                 return
 
+    def _secret(self) -> Optional[str]:
+        try:
+            return self.passphrase()
+        except Exception:
+            return None
+
     def _run(self) -> None:
         import grpc
         from sc.game.telemetry.v1 import api_pb2_grpc
         while not self._stop.is_set():
-            self.state.set_status("connecting", self.address)
+            if self.state.status != "unauthenticated":
+                self.state.set_status("connecting", self.address)
             channel = grpc.insecure_channel(self.address)
             got = False
             try:
+                if self.before_connect:
+                    self.before_connect()
+                meta = auth_metadata(self._secret())
+                auth = {"metadata": meta} if meta else {}
                 stub = api_pb2_grpc.GameTelemetryServiceStub(channel)
-                self._call = stub.TelemetryStream(api_pb2.TelemetryStreamRequest())
+                # 5.0 exposes the game action map on the same loopback-only service.
+                # Older 4.10 servers answer UNIMPLEMENTED; that deliberately leaves
+                # the controller on its established local key-press path.
+                if self.on_actions:
+                    try:
+                        reply = stub.ListTriggerableActions(api_pb2.ListTriggerableActionsRequest(), timeout=2, **auth)
+                        self.on_actions({a.action_name: bool(a.holdable) for a in reply.actions})
+                    except Exception:
+                        self.on_actions({})
+                self._call = stub.TelemetryStream(api_pb2.TelemetryStreamRequest(), **auth)
                 if self._stop.is_set():
                     self._call.cancel()
                     break
@@ -344,12 +387,12 @@ class GrpcSource:
                     break
                 code = e.code().name if hasattr(e, "code") and e.code() else "ERROR"
                 self.state.set_status("unavailable" if code == "UNAVAILABLE" else code.lower(), self.address)
-            except Exception as e:  # pragma: no cover - defensive
-                self.state.set_status("error", f"{self.address}: {e}")
+            except Exception:  # transport details can include authentication metadata
+                self.state.set_status("error", self.address)
             finally:
                 self._call = None
                 channel.close()
-            if not got and self.discover and not self._stop.is_set():
+            if not got and self.discover and not self._stop.is_set() and self.state.status != "unauthenticated":
                 self._failures += 1
                 if self._failures in (1, 3) or self._failures % 10 == 0:
                     self._rediscover()
@@ -451,6 +494,38 @@ def demo_frames(ship: str = "MISC Prospector", manufacturer: str = "MISC") -> It
         a.state.crew_role = t.ACTOR_CREW_ROLE_PILOT
         a.state.seat_name = "Pilot seat"
         a.state.uec_balance = 1_284_550
+        # 5.0-only fields.  These are intentionally synthetic too, so the PC
+        # and both mobile demo tours exercise the exact same optional shapes.
+        a.state.operator_mode = t.ACTOR_OPERATOR_MODE_FLIGHT
+        a.state.player_name = "Demo Pilot"
+        a.state.location.hierarchy.add().display_name = "Stanton"
+        a.state.location.hierarchy.add().display_name = "Crusader"
+        a.state.location.hierarchy.add().display_name = "Yela"
+        a.state.location.jurisdiction.display_name = "Crusader Security"
+        a.state.location.armistice_zone = False
+        a.state.tracked_contract.details.title = "Demo delivery"
+        a.state.tracked_contract.details.giver_name = "Covalex"
+        a.state.tracked_contract.details.current_objective.text = "Deliver the package"
+        a.state.tracked_contract.details.objectives_completed = 1
+        a.state.tracked_contract.details.objectives_total = 3
+        a.state.crime_stat = 0
+        vs.shields.level = .82
+        vs.shields.faces.extend([.86, .78, .81, .84])
+        vs.health = .94
+        vs.master_mode.mode = t.VEHICLE_MASTER_MODE_NAVIGATION
+        vs.master_mode.spooled = True
+        vs.quantum_travel.state = t.QUANTUM_TRAVEL_STATE_ALIGNING
+        vs.quantum_travel.spool_ratio = .72
+        vs.quantum_travel.calibration_ratio = .44
+        vs.quantum_travel.destination.display_name = "ARC-L1"
+        vs.quantum_travel.eta_seconds = 42
+        vs.quantum_travel.remaining_distance_m = 12345678
+        r.header.sequence = i
+        r.header.game_time_unix_ms = int(time.time() * 1000)
+        r.game.debug.network.ping_ms = 38
+        r.game.debug.network.packet_loss_percent = .1
+        r.game.debug.server.fps = 30
+        r.game.debug.shard_name = "PTU Demo"
         a.environment.external_temperature = -12.5
         a.environment.ambient_radiation_rate = 0.02 + 0.01 * math.sin(s / 13)
         a.environment.breathable_atmosphere = False

@@ -8,7 +8,9 @@ What it reads, and nothing else:
   program (at least 1 MiB, starting with "MZ") or a Data.p4k of at least 1 MiB - in the usual places and a
   shallow search of the fixed drives (folder names only, a few levels deep). Empty placeholders (test or fake
   folders with a 0-byte StarCitizen.exe) are not a game and are never offered;
-* <channel>\\USER.cfg, to see whether the telemetry line is there.
+* <channel>\\USER.cfg, to see whether the telemetry line is there, and (5.0) the telemetry passphrase the program
+  must send to the game. The passphrase is only ever read into memory to talk to the game on this PC; it is never
+  shown, logged, saved elsewhere or sent to the tablet.
 
 What it writes, and nothing else:
 * in USER.cfg of each channel the person ticked: ONE line, `grpc.client.server.enabled = 1`, appended
@@ -16,6 +18,9 @@ What it writes, and nothing else:
   (USER.cfg.scsig-backup-<time>; uninstall deletes it again once the file is back exactly as it was). A line already there is left alone. A file that explicitly sets
   it to 0 is changed only after the person explicitly ticks that channel in the interactive setup; the new 1 is appended so uninstall can restore the original 0 byte for byte. Uninstall removes exactly the added line
   (or the file it created) and nothing else;
+* 5.0 channels also need `server.game.telemetry.enabled = 1` and a passphrase. If USER.cfg has no
+  `server.game.telemetry.passphrase`, ONE such line with a random passphrase (64 hex characters) is appended with
+  the other lines and removed again on uninstall. A passphrase the person set is used as it is, never replaced;
 * setup_state.json in the program's data folder: which files got the line, for the uninstaller.
 
 The tablet connects to this PC, so the PC needs one inbound firewall rule (netguard.py: this program, its
@@ -27,9 +32,11 @@ scan). The same rule applies there: a fake folder counts only with a real-sized 
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
+import secrets
 import sys
 import time
 from dataclasses import dataclass, field
@@ -42,6 +49,16 @@ CHANNELS = ("LIVE", "PTU", "EPTU", "TECH-PREVIEW", "HOTFIX")
 MIN_GAME_FILE_BYTES = 1024 * 1024
 KEY = "grpc.client.server.enabled"
 LINE = "grpc.client.server.enabled = 1"
+TELEMETRY_5_LINES = (
+    "grpc.client.server.enabled = 1",
+    "grpc.client.server.port = 2942",
+    "server.game.telemetry.enabled = 1",
+)
+# 5.0: "Passphrase that telemetry clients send as 'authorization: Bearer <passphrase>'. Up to 128 characters.
+# When empty while Game Telemetry is on, the game generates one and saves it in the profile." (StarCitizen.exe 5.0)
+PASS_KEY = "server.game.telemetry.passphrase"
+PASS_MAX = 128
+PASS_MASK = PASS_KEY + " = <generated>"     # what the state file records instead of the secret
 STATE_FILE = "setup_state.json"
 MAX_LOG_BYTES = 16 * 1024 * 1024
 SCAN_DEPTH = 3
@@ -69,6 +86,41 @@ class Install:
     def as_dict(self) -> Dict:
         return {"path": str(self.channel_dir), "channel": self.channel, "sources": sorted(self.sources),
                 "user_cfg": str(self.user_cfg), "telemetry": grpc_state(self.user_cfg)}
+
+    @property
+    def version(self) -> str:
+        try:
+            return str(json.loads((self.channel_dir / "build_manifest.id").read_text(encoding="utf-8"))["Data"]["Version"])
+        except (OSError, ValueError, KeyError, TypeError):
+            return "unknown"
+
+    @property
+    def is_5(self) -> bool:
+        return self.version.startswith("5.")
+
+
+def select_channel(installs: Sequence[Install], selected: str = "Auto", process_paths: Optional[Sequence[Path]] = None) -> Optional[Install]:
+    """Choose a configured channel, or in Auto the channel owning running StarCitizen.exe.
+
+    process_paths is injectable for tests; production obtains executable paths only
+    (never command lines, profiles, or launcher logs).
+    """
+    if selected and selected.lower() != "auto":
+        return next((i for i in installs if i.channel == selected.upper()), None)
+    if process_paths is None:
+        process_paths = []
+        try:
+            import psutil  # type: ignore
+            for p in psutil.process_iter(["name", "exe"]):
+                if (p.info.get("name") or "").lower() == "starcitizen.exe" and p.info.get("exe"):
+                    process_paths.append(Path(p.info["exe"]))
+        except Exception:
+            pass
+    normal = {str(Path(p).resolve()).lower() for p in process_paths}
+    for install in installs:
+        if str((install.channel_dir / "Bin64" / "StarCitizen.exe").resolve()).lower() in normal:
+            return install
+    return next((i for i in installs if i.channel == "LIVE"), installs[0] if installs else None)
 
 
 # ----------------------------------------------------------------------------- finding the game
@@ -230,8 +282,11 @@ def find_installs(roots: Optional[Sequence[Path]] = None, logs: Optional[Sequenc
 
 # ----------------------------------------------------------------------------- USER.cfg
 
-def _assignments(data: bytes) -> List[str]:
-    """Values given to KEY, in order (a later line wins in the game)."""
+def _assignments(data: bytes, key: str = KEY, raw_value: bool = False) -> List[str]:
+    """Values given to `key`, in order (a later line wins in the game).
+
+    raw_value: keep the whole value (a passphrase may legitimately contain ';' or '--'); only surrounding
+    blanks and one pair of matching quotes are removed."""
     out = []
     for raw in data.decode("utf-8", "replace").splitlines():
         line = raw.strip().lstrip("\ufeff")
@@ -240,9 +295,98 @@ def _assignments(data: bytes) -> List[str]:
         if "=" not in line:
             continue
         k, v = line.split("=", 1)
-        if k.strip().lower() == KEY:
-            out.append(v.split(";")[0].split("--")[0].strip())
+        if k.strip().lower() == key:
+            if raw_value:
+                v = v.strip()
+                if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                    v = v[1:-1]
+                out.append(v)
+            else:
+                out.append(v.split(";")[0].split("--")[0].strip())
     return out
+
+
+def passphrase_in(data: bytes) -> Optional[str]:
+    """The passphrase USER.cfg gives the game (the last assignment wins), or None when there is none."""
+    vals = _assignments(data, PASS_KEY, raw_value=True)
+    value = vals[-1] if vals else ""
+    return value or None
+
+
+PROFILE_ATTRIBUTES = Path("user") / "client" / "0" / "Profiles" / "default" / "attributes.xml"
+PROFILE_PASS_RX = re.compile(rb'<Attr\s+name="GameTelemetryPassphrase"\s+value="([^"]*)"', re.IGNORECASE)
+
+
+def profile_passphrase(channel_dir: Path) -> Optional[str]:
+    """LIVE 5.0.205 keeps the in-game setting in the profile (seen 19.12.2026): attributes.xml has
+    <Attr name="GameTelemetryEnabled" value="1"/> and <Attr name="GameTelemetryPassphrase" value="..."/>.
+    Only this one attribute is read; the file is never written."""
+    try:
+        m = PROFILE_PASS_RX.search((Path(channel_dir) / PROFILE_ATTRIBUTES).read_bytes())
+    except OSError:
+        return None
+    if not m:
+        return None
+    import html
+    value = html.unescape(m.group(1).decode("utf-8", "replace")).strip()
+    return value or None
+
+
+PROFILE_TRIGGER_RX = re.compile(rb'<Attr\s+name="GameTelemetryTriggerActions"\s+value="([^"]*)"', re.IGNORECASE)
+CFG_TRIGGER_RX = re.compile(rb'^[ \t]*server\.game\.telemetry\.trigger\.actions\.enabled[ \t]*=[ \t]*"?([^"\r\n;]*)',
+                            re.IGNORECASE | re.MULTILINE)
+
+
+def trigger_actions_enabled(channel_dir: Path) -> Optional[bool]:
+    """Whether the game lets telemetry clients trigger actions (LIVE 5.0.205, seen 19.12.2026): a separate in-game
+    setting next to telemetry, kept in the profile as GameTelemetryTriggerActions (cvar
+    server.game.telemetry.trigger.actions.enabled). While it is off the game answers every TriggerGameAction with
+    FAILED and an empty message. USER.cfg wins when it sets the cvar; an absent profile attribute = off (the default).
+    None = the profile cannot be read. Read only, never written."""
+    directory = Path(channel_dir)
+    try:
+        m = CFG_TRIGGER_RX.search((directory / "USER.cfg").read_bytes())
+        if m:
+            return m.group(1).strip() not in (b"", b"0")
+    except OSError:
+        pass
+    try:
+        m = PROFILE_TRIGGER_RX.search((directory / PROFILE_ATTRIBUTES).read_bytes())
+    except OSError:
+        return None
+    return bool(m) and m.group(1).strip() not in (b"", b"0")
+
+
+def read_passphrase(user_cfg: Path) -> Optional[str]:
+    """The telemetry passphrase of one channel, read fresh on every connection (the person or the game may change it):
+    USER.cfg's server.game.telemetry.passphrase when it sets one, else the game's own profile setting."""
+    try:
+        explicit = passphrase_in(Path(user_cfg).read_bytes())
+    except OSError:
+        explicit = None
+    return explicit or profile_passphrase(Path(user_cfg).parent)
+
+
+def passphrase_state(user_cfg: Path) -> str:
+    """'set' (USER.cfg) | 'profile' (the game's own setting) | 'absent' | 'nofile' | 'unreadable' - never the value."""
+    try:
+        data = Path(user_cfg).read_bytes()
+    except FileNotFoundError:
+        return "profile" if profile_passphrase(Path(user_cfg).parent) else "nofile"
+    except OSError:
+        return "unreadable"
+    if passphrase_in(data):
+        return "set"
+    return "profile" if profile_passphrase(Path(user_cfg).parent) else "absent"
+
+
+def new_passphrase() -> str:
+    """64 hex characters: within the game's 128-character limit, never starts or ends with '-'."""
+    return secrets.token_hex(32)
+
+
+def _sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
 
 
 def grpc_state(user_cfg: Path) -> str:
@@ -301,8 +445,13 @@ def enable(channel_dir: Path, state: SetupState, override_off: bool = False) -> 
     if not channel_of(channel_dir):
         return f"skipped {channel_dir}: no Star Citizen there (Bin64\\StarCitizen.exe / Data.p4k)"
     path = channel_dir / "USER.cfg"
+    is5 = Install(channel_dir, channel_of(channel_dir) or "").is_5
+    lines = TELEMETRY_5_LINES if is5 else (LINE,)
     st = grpc_state(path)
-    if st == "on":
+    existing = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+    # A passphrase already set in the game (profile) is the one the game uses: never add a second one next to it.
+    need_pass = is5 and passphrase_in(existing.encode("utf-8")) is None and profile_passphrase(channel_dir) is None
+    if st == "on" and all(line in existing for line in lines) and not need_pass:
         return f"{path}: the line is already there - nothing changed"
     if st == "off" and not override_off:
         return f"{path}: it sets {KEY} = 0 - left as you wrote it (change it to 1 yourself to use telemetry)"
@@ -315,20 +464,32 @@ def enable(channel_dir: Path, state: SetupState, override_off: bool = False) -> 
         st = grpc_state(path)
         if st == "unreadable":
             return f"{path}: cannot be read - nothing changed"
+    # The record never holds the passphrase: the generated line is kept as PASS_MASK plus hashes, so the
+    # uninstaller can still find and remove exactly what was added.
+    secret_line = f"{PASS_KEY} = {new_passphrase()}" if need_pass else None
+    written = list(lines) + ([secret_line] if secret_line else [])
+    recorded = list(lines) + ([PASS_MASK] if secret_line else [])
+    extra = {"pass_line_sha256": _sha(secret_line.encode("ascii"))} if secret_line else {}
     try:
         if st == "nofile":
-            _write_atomic(path, LINE.encode("ascii") + b"\r\n")
-            state.files[str(path)] = {"created": True, "line": LINE, "time": round(time.time())}
+            payload = ("\r\n".join(written) + "\r\n").encode("ascii")
+            _write_atomic(path, payload)
+            state.files[str(path)] = {"created": True, "line": LINE, "lines": recorded, "content_sha256": _sha(payload),
+                                      "time": round(time.time()), **extra}
             state.save()
             return f"{path}: created with the one telemetry line"
         data = path.read_bytes()
         eol = _eol(data)
-        suffix = (b"" if data.endswith(b"\n") or not data else eol) + LINE.encode("ascii") + eol
+        suffix = (b"" if data.endswith(b"\n") or not data else eol) + b"".join(line.encode("ascii") + eol for line in written)
         backup = path.with_name(f"USER.cfg.scsig-backup-{time.strftime('%Y%m%d-%H%M%S')}")
         backup.write_bytes(data)
         _write_atomic(path, data + suffix)
-        state.files[str(path)] = {"created": False, "line": LINE, "suffix": suffix.decode("ascii"),
-                                  "backup": str(backup), "time": round(time.time())}
+        record = {"created": False, "line": LINE, "lines": recorded, "backup": str(backup), "time": round(time.time()), **extra}
+        if secret_line:
+            record.update({"suffix_sha256": _sha(suffix), "suffix_len": len(suffix)})
+        else:
+            record["suffix"] = suffix.decode("ascii")
+        state.files[str(path)] = record
         state.save()
         return f"{path}: added the telemetry line at the end (old file kept as {backup.name})"
     except OSError as e:
@@ -351,20 +512,35 @@ def disable(user_cfg: Path, state: SetupState) -> str:
     except OSError as e:
         return f"{path}: cannot be read ({e}) - left as it is"
     suffix = rec.get("suffix", "").encode("ascii")
+    suffix_len = int(rec.get("suffix_len") or 0)
+    pass_sha = rec.get("pass_line_sha256")
     try:
-        if rec.get("created") and data.strip() == line:
+        wanted = b"\n".join(x.encode("ascii") for x in rec.get("lines", [rec.get("line", LINE)])).strip()
+        if rec.get("created") and ((rec.get("content_sha256") and _sha(data) == rec["content_sha256"])
+                                   or (not pass_sha and data.replace(b"\r\n", b"\n").strip() == wanted)):
             path.unlink()
             result = f"{path}: removed the file SC Signature had created"
         elif suffix and data.endswith(suffix):
             _write_atomic(path, data[: -len(suffix)])
             result = f"{path}: removed the telemetry line"
+        elif suffix_len and len(data) >= suffix_len and _sha(data[-suffix_len:]) == rec.get("suffix_sha256"):
+            _write_atomic(path, data[:-suffix_len])
+            result = f"{path}: removed the telemetry line"
         else:
             parts = data.splitlines(keepends=True)
             idx = [i for i, p in enumerate(parts) if p.rstrip(b"\r\n").strip() == line]
+            if pass_sha:   # the generated passphrase line goes too, found by its hash, never by its key alone
+                pidx = [i for i, p in enumerate(parts) if _sha(p.rstrip(b"\r\n").strip()) == pass_sha]
+                if pidx:
+                    del parts[pidx[-1]]
+                    idx = [i for i, p in enumerate(parts) if p.rstrip(b"\r\n").strip() == line]
+                    if not idx:
+                        idx = [-1]
             if not idx:
                 result = f"{path}: the line is not there any more - nothing changed"
             else:
-                del parts[idx[-1]]
+                if idx[-1] >= 0:
+                    del parts[idx[-1]]
                 rest = b"".join(parts)
                 if rec.get("created") and not rest.strip():
                     path.unlink()

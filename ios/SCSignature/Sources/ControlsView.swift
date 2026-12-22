@@ -12,7 +12,12 @@ struct ControlsView: View {
         VStack(alignment: .leading, spacing: t.spacing) {
             header
             if let cat = link.controls {
-                let groups = cat.groups.filter { relevant($0.name) }
+                let groups = cat.groups.filter { relevant($0.name) }.map { group in
+                    ControlGroup(name: group.name, buttons: group.buttons.filter {
+                        $0.action != "v_ifcs_core_toggle" && !$0.action.hasPrefix("v_transform_") &&
+                        !$0.action.hasPrefix("v_enter_remote_turret_") && $0.holdable != true
+                    })
+                }
                 if groups.isEmpty {
                     Text(L("Ship controls appear when you sit in a ship or a vehicle."))
                         .font(t.font(22)).foregroundStyle(t.dim)
@@ -54,18 +59,9 @@ struct ControlsView: View {
             Label(L("Control is OFF on the PC — tray icon → “Allow control from iPad”"), systemImage: "lock.fill")
                 .font(t.font(18, .semibold)).foregroundStyle(t.caution)
         } else {
-            Label(L("One tap = one key press. Nothing is repeated or automated."), systemImage: "hand.tap")
+            Label(L("One tap = one game action. Nothing is repeated or automated."), systemImage: "hand.tap")
                 .font(t.font(16)).foregroundStyle(t.dim)
         }
-        if let r = link.lastResult, !r.ok || r.action != "v_toggle_landing_system" {
-            Label(r.ok ? L("Sent: %@", label(r.action)) : L("Refused: %@ — %@", label(r.action), r.reason),
-                  systemImage: r.ok ? "checkmark.circle.fill" : "xmark.octagon.fill")
-                .font(t.font(18, .semibold)).foregroundStyle(r.ok ? t.text : t.caution)
-        }
-    }
-
-    private func label(_ action: String) -> String {
-        link.controls?.groups.flatMap(\.buttons).first { $0.action == action }.map { L($0.label) } ?? action
     }
 
     @ViewBuilder func button(_ b: ControlButton, allowed: Bool) -> some View {

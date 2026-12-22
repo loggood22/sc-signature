@@ -10,7 +10,23 @@ from . import pairing
 from .lanserver import LanServer, announce_signature, bind_allowed
 from .reverse import ReverseConnector
 from .scanner import ScanHistory
+from .gamelog import Contracts, GameLog
 from .telemetry import DemoSource, GrpcSource, TelemetryState
+
+# 5.0 `ActorOperatorMode` is authoritative when present.  The values below are
+# deliberately a table, rather than inferred from HUD pixels: SCANNING merely
+# says when the scanner should inspect the screen (scan values are not telemetry).
+#
+# | operator mode | tablet tab |
+# | SCANNING | scanner |
+# | FLIGHT, COMBAT, QUANTUM_NAVIGATION, TURRET, MISSILE, MINING, SALVAGE, REFUEL | ship |
+# | INACTIVE without a vehicle | body |
+# | UNSPECIFIED/absent and every other mode | 4.10 context fallback |
+OPERATOR_TAB = {
+    "SCANNING": "scanner", "FLIGHT": "ship", "COMBAT": "ship",
+    "MINING": "ship", "SALVAGE": "ship", "REFUEL": "ship",
+    "QUANTUM_NAVIGATION": "ship", "TURRET": "ship", "MISSILE": "ship",
+}
 
 
 class Hub:
@@ -23,6 +39,7 @@ class Hub:
         self.scan: Optional[Dict[str, Any]] = None
         self.history = ScanHistory(10)
         self.telemetry = TelemetryState()
+        self.active_channel: Dict[str, str] = {"channel": "", "version": ""}
         self._tsource = None
         self.server: Optional[LanServer] = None
         # The fallback transport: the PC connects to a device that could not reach the PC's listener
@@ -34,7 +51,11 @@ class Hub:
         from .sendinput import game_in_foreground, make_sender
         self.controller = Controller(cfg, make_sender(), game_in_foreground,
                                      on_log=lambda e: self._notify("command"))
+        self.controller.trigger_game_action = self._trigger_game_action
         self.controller.guard = self._control_guard
+        self.controller.operator = self._operator
+        self.game_log = GameLog(None)
+        self._turret_controls = False
         self._lan_lock = threading.RLock()
         self._announce_signature = announce_signature()
         self._last_network_check = 0.0
@@ -51,7 +72,11 @@ class Hub:
 
     @staticmethod
     def tab_for(activity: Optional[str], operator: Optional[str], context: Optional[str]) -> str:
-        """Route only between the three public screens."""
+        """Route between public screens; the documented 5.0 table wins over 4.10 inference."""
+        if operator in OPERATOR_TAB:
+            return OPERATOR_TAB[operator]
+        if operator == "INACTIVE" and context not in ("ship", "vehicle", "turret", "seated"):
+            return "body"
         if context in ("on_foot", "eva", "dead", "downed"):
             return "body"
         if activity == "scanning":
@@ -59,27 +84,48 @@ class Hub:
         return "ship"
 
     def _mode_event(self) -> None:
-        ctx = self.telemetry.snapshot().get("context") if self.telemetry_on else None
-        activity = operator = None
+        snap = self.telemetry.snapshot() if self.telemetry_on else {}
+        ctx = snap.get("context")
+        operator = (((snap.get("frames") or {}).get("actor") or {}).get("state") or {}).get("operator_mode")
+        if operator == "UNSPECIFIED":
+            operator = None
+        activity = "scanning" if operator == "SCANNING" else None
+        turret = operator == "TURRET" and self._operator() == "TURRET"
+        if self._turret_controls != turret:
+            self._turret_controls = turret
+            self.publish_controls()
         with self._route_lock:
             tab = self.tab_for(activity, operator, ctx)
-            key = (tab, activity, ctx, self._vehicle_class)
+            key = (tab, activity, operator, ctx, self._vehicle_class)
             if key != self._last_mode_key:
                 self._announce(tab, activity, operator, ctx)
 
+    def _operator(self):
+        snap = self.telemetry.snapshot()
+        if snap["status"] == "live" and snap["age"].get("actor", 99) < 2:
+            return snap["frames"].get("actor", {}).get("state", {}).get("operator_mode")
+
+    @staticmethod
+    def _ship_class(frames):
+        import re
+        name = frames.get("vehicle", {}).get("state", {}).get("class_name", "")
+        return re.sub(r"_\d{6,}$", "", name)
+
     def _control_guard(self, action: str) -> Optional[str]:
-        """Public controls need no screen-specific mode guard."""
-        return None
+        # Never silently turn a rejected LIVE session into keyboard control.
+        return "UNAUTHENTICATED" if self.telemetry.status == "unauthenticated" else None
 
     def _announce(self, tab: str, activity: Optional[str], operator: Optional[str], ctx: Optional[str]) -> None:
-        previous = (self._last_mode_key or (None,))[0]
-        self._last_mode_key = (tab, activity, ctx, self._vehicle_class)
+        previous = self._last_mode_key
+        # A change of role on the same dashboard is a real edge. Seat metadata is not.
+        edge = previous is None or (tab, operator) != (previous[0], previous[2])
+        self._last_mode_key = (tab, activity, operator, ctx, self._vehicle_class)
         from . import journal
         journal.write(f"tab {tab} activity={activity} operator={operator} context={ctx} "
                       f"ship={self._vehicle_class} seat={self._seat}")
         self.mode_msg = {"type": "mode", "tab": tab, "activity": activity, "context": ctx,
                          "operator": operator, "ship_class": self._vehicle_class,
-                         "route_edge": tab != previous, "time": time.time()}
+                         "route_edge": edge, "time": time.time()}
         self._publish(self.mode_msg)
 
     def _check_vehicle(self) -> None:
@@ -145,6 +191,21 @@ class Hub:
         # the old session and must never overwrite the new source's live state.
         state = TelemetryState()
         self.telemetry = state
+        install = None
+        installs = []
+        if not demo:
+            try:
+                installs = self._channel_installs()
+                install = self._refresh_active_channel(installs)
+                if install:
+                    # Read key bindings from the active channel only.  This wins
+                    # over generic LIVE discovery but does not write the file.
+                    self.cfg["control"]["actionmaps"] = str(install.channel_dir / "user" / "client" / "0" / "Profiles" / "default" / "actionmaps.xml")
+                    self.controller.reload(force=True)
+            except Exception:
+                self.active_channel = {"channel": "", "version": ""}
+        self.game_log = GameLog(install.channel_dir if install else None,
+                                Contracts.load(install.channel) if install else None)
         if demo:
             self._tsource = DemoSource(state, hz=10)
         else:
@@ -153,14 +214,164 @@ class Hub:
                     return
                 self.cfg["telemetry"]["address"] = addr
                 self.cfg.save()
-            self._tsource = GrpcSource(self.cfg["telemetry"]["address"], state, on_found=remember)
+
+            def before_connect() -> None:
+                nonlocal install
+                # Auto may have selected LIVE before a different executable started.
+                # Re-evaluate on a new game connection, never on each telemetry frame.
+                if self.telemetry is not state or not self.telemetry_on:
+                    return
+                if self.cfg.get("game", {}).get("channel", "Auto").lower() == "auto":
+                    try:
+                        from .gamesetup import select_channel
+                        current = select_channel(installs, "Auto")
+                    except OSError:
+                        current = None
+                    if current and self.game_log.path != current.channel_dir / "Game.log":
+                        log = GameLog(current.channel_dir, Contracts.load(current.channel))
+                        if self.telemetry is not state or not self.telemetry_on:
+                            return
+                        install = current
+                        self.game_log = log
+                        self.active_channel = {"channel": current.channel, "version": current.version}
+                        self.cfg["control"]["actionmaps"] = str(current.channel_dir / "user" / "client" / "0" /
+                                                              "Profiles" / "default" / "actionmaps.xml")
+                        self.controller.reload(force=True)
+
+            def actions_for_session(actions: Dict[str, bool]) -> None:
+                if self.telemetry is state and self.telemetry_on:
+                    self._set_game_actions(actions)
+
+            self._tsource = GrpcSource(self.cfg["telemetry"]["address"], state, on_found=remember,
+                                       on_actions=actions_for_session, before_connect=before_connect,
+                                       passphrase=lambda: self._passphrase_reader(install)())
         self._tsource.start()
+
+    @staticmethod
+    def _passphrase_reader(install):
+        """5.0: the channel's USER.cfg passphrase, read fresh on every (re)connect. In memory only:
+        never logged, never published to devices, never written anywhere by this program."""
+        if install is None:
+            return lambda: None
+        from .gamesetup import read_passphrase
+        user_cfg = install.user_cfg
+        return lambda: read_passphrase(user_cfg)
+
+    def _set_game_actions(self, actions: Dict[str, bool]) -> None:
+        from . import cmdlog
+        cmdlog.write("game_actions", count=len(actions), holdable=sum(1 for v in actions.values() if v))
+        self.controller.game_actions = dict(actions)
+        self.publish_controls()
+
+    def _channel_installs(self):
+        """Installed channels, without exposing their personal filesystem paths to devices."""
+        from .gamesetup import find_installs
+        return find_installs()
+
+    def _refresh_active_channel(self, installs=None):
+        from .gamesetup import select_channel
+        install = select_channel(self._channel_installs() if installs is None else installs, self.cfg.get("game", {}).get("channel", "Auto"))
+        self.active_channel = ({"channel": install.channel, "version": install.version} if install else
+                               {"channel": "", "version": ""})
+        return install
+
+    def channels_message(self) -> Dict[str, Any]:
+        """The safe public channel menu: names and build versions, never install locations."""
+        try:
+            installs = self._channel_installs()
+            available = [{"channel": "auto"}] + [
+                {"channel": install.channel, "version": install.version}
+                for install in sorted(installs, key=lambda item: item.channel)
+            ]
+            # A PC may enable the link before telemetry starts, so calculate the active build here too.
+            from .gamesetup import select_channel
+            install = select_channel(installs, self.cfg.get("game", {}).get("channel", "Auto"))
+            active = ({"channel": install.channel, "version": install.version} if install else
+                      {"channel": "", "version": ""})
+            self.active_channel = active
+        except Exception:
+            available, active = [{"channel": "auto"}], dict(self.active_channel)
+        return {"type": "channels", "available": available, "active": active}
+
+    def set_channel(self, channel: str) -> bool:
+        """Apply a paired tablet's settings choice; this is never a game-control action."""
+        try:
+            installs = self._channel_installs()
+            wanted = "Auto" if channel == "auto" else channel
+            if wanted != "Auto" and wanted not in {install.channel for install in installs}:
+                return False
+            self.cfg["game"]["channel"] = wanted
+            self.cfg.save()
+            self._refresh_active_channel()
+            if self.telemetry_on:
+                self.start_telemetry()
+            self._publish(self.channels_message())
+            self._notify("channel")
+            return True
+        except Exception:
+            return False
+
+    def _trigger_game_action(self, action: str, hold_ms: int) -> tuple[bool, str]:
+        """One loopback RPC, optional duration only for an advertised hold."""
+        from .control import TRANSFORMS, remember_transform, valid_hold
+        actions = getattr(getattr(self, "controller", None), "game_actions", {})
+        if not valid_hold(action, hold_ms, actions):
+            return False, "HOLD_NOT_ALLOWED"
+        try:
+            import grpc
+            from sc.game.telemetry.v1 import api_pb2, api_pb2_grpc
+            from .telemetry import auth_metadata
+            from . import cmdlog
+            source = self._tsource if isinstance(self._tsource, GrpcSource) else None
+            if source is None:
+                cmdlog.write("trigger", action=action, status="FAILED",
+                             detail=f"no gRPC source ({type(self._tsource).__name__})")
+                return False, "FAILED"
+            channel = grpc.insecure_channel(source.address)
+            try:
+                ship = self._ship_class(self.telemetry.snapshot()["frames"]) if action in TRANSFORMS else ""
+                request = api_pb2.TriggerGameActionRequest(action_name=action)
+                if hold_ms:
+                    request.hold_ms = hold_ms
+                reply = api_pb2_grpc.GameTelemetryServiceStub(channel).TriggerGameAction(
+                    request, timeout=2,
+                    metadata=auth_metadata(source._secret()))
+                field = reply.DESCRIPTOR.fields_by_name["status"]
+                status = field.enum_type.values_by_number[reply.status].name.removeprefix("TRIGGER_GAME_ACTION_STATUS_")
+                if status == "FAILED" and not reply.message:
+                    # the one cause the person can fix: Trigger Actions off in the game's telemetry settings
+                    from .gamesetup import trigger_actions_enabled
+                    log_path = getattr(self.game_log, "path", None)
+                    if log_path is not None and trigger_actions_enabled(Path(log_path).parent) is False:
+                        status = "TRIGGER_ACTIONS_OFF"
+                cmdlog.write("trigger", action=action, hold_ms=hold_ms, status=status,
+                             game_message=reply.message[:300], passphrase_sent=bool(source._secret()))
+                if ship:
+                    remember_transform(self.cfg, action, status, ship)
+                return status == "OK", status
+            finally:
+                channel.close()
+        except Exception as e:
+            # a wrong or missing 5.0 passphrase is the one failure the person can fix: say so, not "FAILED"
+            code = getattr(e, "code", None)
+            try:
+                from . import cmdlog
+                cmdlog.write("trigger", action=action, status="EXCEPTION", error=type(e).__name__,
+                             grpc_code=getattr(code(), "name", "") if callable(code) else "")
+            except Exception:
+                pass
+            if callable(code) and getattr(code(), "name", "") == "UNAUTHENTICATED":
+                return False, "UNAUTHENTICATED"
+            return False, "FAILED"
 
     def stop_telemetry(self) -> None:
         if self._tsource:
-            self._tsource.stop()
-            self._tsource = None
+            source, self._tsource = self._tsource, None
+            source.stop()
             self.telemetry.set_status("off")
+            self.game_log = GameLog(None)
+            if isinstance(source, GrpcSource):
+                self._set_game_actions({})
 
     def _pump(self) -> None:
         last_version = -1
@@ -187,6 +398,8 @@ class Hub:
                 if count != clients:
                     clients = count
                     self._notify("clients")
+            if self.telemetry_on:
+                self.game_log.poll()
             self._check_vehicle()
             if self.telemetry_on or self.mode_msg is not None:
                 self._mode_event()      # expire screen evidence even without a telemetry source
@@ -197,7 +410,8 @@ class Hub:
             # changed data at up to `hz`, and a keep-alive once a second so ages stay honest
             if links and (v != last_version or now - last_sent > 1.0):
                 if self.telemetry_on or v != last_version:
-                    self._publish({"type": "telemetry", "telemetry": state.snapshot()})
+                    payload = self._tablet_frame(state)
+                    self._publish({"type": "telemetry", "telemetry": payload})
                     last_sent = now
                 last_version = v
             self._pump_stop.wait(1.0 / hz)
@@ -234,6 +448,7 @@ class Hub:
                         data_dir() / "tls", bonjour=bool(lan.get("bonjour", True)), name=lan.get("name"),
                         logging_enabled=self.diagnostic_logging_enabled)
         srv.on_command = self.controller.handle
+        srv.on_set_channel = self.set_channel
         srv.on_paired = lambda dev: self._notify("paired")
         srv.on_connected = self._device_connected
         srv.on_hello = self._hello_messages
@@ -248,7 +463,7 @@ class Hub:
         return error
 
     def _hello_messages(self) -> List[Dict[str, Any]]:
-        return [self.controller.catalogue()] + ([{**self.mode_msg, "route_edge": False}] if self.mode_msg else [])
+        return [self.channels_message(), self.controller.catalogue()] + ([{**self.mode_msg, "route_edge": False}] if self.mode_msg else [])
 
     def _device_connected(self, dev_id: str) -> None:
         """A device logged in and its first data went out (either transport)."""
@@ -265,6 +480,7 @@ class Hub:
             reverse = ReverseConnector(self.devices, data_dir() / "tls", self.lan_snapshot, window=self.pairing,
                                        bonjour=bool(lan.get("bonjour", True)), name=lan.get("name"))
             reverse.on_command = self.controller.handle
+            reverse.on_set_channel = self.set_channel
             reverse.on_hello = self._hello_messages
             reverse.on_paired = lambda dev: self._notify("paired")
             reverse.on_connected = self._device_connected
@@ -339,9 +555,19 @@ class Hub:
             self.reverse.drop_device(dev_id)
         self._notify("paired")
 
+    def _tablet_frame(self, state):
+        payload = state.snapshot()
+        payload["channel"] = dict(self.active_channel)
+        frames = payload["frames"]
+        self.game_log.enrich(frames)
+        if self._ship_class(frames) in self.cfg["control"].get("transform_classes", []):
+            frames["transform_known"] = True
+        return payload
+
     def lan_snapshot(self) -> Dict[str, Any]:
         return {"scan_msg": self._scan_msg(),
-                "telemetry": self.telemetry.snapshot() if self.telemetry_on else None}
+                "telemetry": (self._tablet_frame(self.telemetry)
+                              if self.telemetry_on else None)}
 
     # --------------------------------------------------------- controls
     def set_control_allowed(self, allow: bool) -> None:

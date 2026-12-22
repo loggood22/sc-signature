@@ -1,0 +1,41 @@
+SERVICES 5.0:
+  GameTelemetryService.TelemetryStream(TelemetryStreamRequest) -> stream TelemetryStreamResponse
+  GameTelemetryService.TriggerGameAction(TriggerGameActionRequest) -> TriggerGameActionResponse
+  GameTelemetryService.ListTriggerableActions(ListTriggerableActionsRequest) -> ListTriggerableActionsResponse
+SERVICES 4.10:
+  GameTelemetryService.TelemetryStream
+
+NEW MESSAGES:
+  + ActorContract {revision:uint32, details:message:ContractDetails}
+  + ActorLocation {hierarchy:message:LocationName[], jurisdiction:message:LocationName, armistice_zone:bool}
+  + ContractDetails {contract_id:string, title:string, giver_name:string, current_objective:message:ContractObjective, objectives_completed:uint32, objectives_total:uint32, ends_at_unix_ms:int64}
+  + ContractObjective {text:string}
+  + FrameHeader {sequence:uint64, game_time_unix_ms:int64}
+  + GameDebugInfo {fps:float, frame_time_ms:float, main_thread_ms:float, render_thread_ms:float, gpu_ms:float, vram:message:VideoMemory, network:message:NetworkStats, server:message:ServerPerformance, universe_time_unix_ms:int64, shard_id:string, shard_name:string}
+  + GameFrame {state:enum:GameState, menu_open:bool, game_mode:string, debug:message:GameDebugInfo}
+  + ListTriggerableActionsRequest {}
+  + ListTriggerableActionsResponse {actions:message:TriggerableAction[]}
+  + LocationName {id:string, display_name:string}
+  + NetworkStats {ping_ms:float, packet_loss_percent:float, bits_per_second_in:uint32, bits_per_second_out:uint32}
+  + ServerPerformance {fps:float, min_frame_time_ms:float, max_frame_time_ms:float, hitch_count:uint32}
+  + TriggerGameActionRequest {action_name:string, hold_ms:uint32}
+  + TriggerGameActionResponse {status:enum:TriggerGameActionStatus, message:string}
+  + TriggerableAction {action_name:string, category:string, holdable:bool}
+  + VehicleMasterModeState {mode:enum:VehicleMasterMode, spooled:bool}
+  + VehicleQuantumTravel {state:enum:QuantumTravelState, spool_ratio:float, calibration_ratio:float, destination:message:LocationName, eta_seconds:float, remaining_distance_m:double}
+  + VehicleShields {level:float, faces:float[]}
+  + VideoMemory {used_mb:uint32, budget_mb:uint32}
+
+REMOVED MESSAGES: []
+
+CHANGED MESSAGES (new fields):
+  ~ ActorState + ['operator_mode:enum:ActorOperatorMode', 'location:message:ActorLocation', 'tracked_contract:message:ActorContract', 'crime_stat:uint32', 'player_name:string'] - []
+  ~ TelemetryStreamResponse + ['header:message:FrameHeader', 'game:message:GameFrame'] - []
+  ~ VehicleState + ['shields:message:VehicleShields', 'health:float', 'master_mode:message:VehicleMasterModeState', 'quantum_travel:message:VehicleQuantumTravel'] - []
+
+ENUMS new/changed:
+  + ActorOperatorMode ['ACTOR_OPERATOR_MODE_UNSPECIFIED', 'ACTOR_OPERATOR_MODE_INACTIVE', 'ACTOR_OPERATOR_MODE_FLIGHT', 'ACTOR_OPERATOR_MODE_COMBAT', 'ACTOR_OPERATOR_MODE_TURRET', 'ACTOR_OPERATOR_MODE_MISSILE', 'ACTOR_OPERATOR_MODE_SCANNING', 'ACTOR_OPERATOR_MODE_MINING', 'ACTOR_OPERATOR_MODE_QUANTUM_NAVIGATION', 'ACTOR_OPERATOR_MODE_REFUEL', 'ACTOR_OPERATOR_MODE_SALVAGE']
+  + GameState ['GAME_STATE_UNSPECIFIED', 'GAME_STATE_FRONT_END', 'GAME_STATE_LOADING', 'GAME_STATE_IN_GAME']
+  + QuantumTravelState ['QUANTUM_TRAVEL_STATE_UNSPECIFIED', 'QUANTUM_TRAVEL_STATE_OFF', 'QUANTUM_TRAVEL_STATE_IDLE', 'QUANTUM_TRAVEL_STATE_ALIGNING', 'QUANTUM_TRAVEL_STATE_TRAVELING', 'QUANTUM_TRAVEL_STATE_COOLDOWN']
+  + TriggerGameActionStatus ['TRIGGER_GAME_ACTION_STATUS_UNSPECIFIED', 'TRIGGER_GAME_ACTION_STATUS_OK', 'TRIGGER_GAME_ACTION_STATUS_UNKNOWN_ACTION', 'TRIGGER_GAME_ACTION_STATUS_MAP_INACTIVE', 'TRIGGER_GAME_ACTION_STATUS_RATE_LIMITED', 'TRIGGER_GAME_ACTION_STATUS_FAILED', 'TRIGGER_GAME_ACTION_STATUS_HOLD_NOT_ALLOWED', 'TRIGGER_GAME_ACTION_STATUS_FILTERED']
+  + VehicleMasterMode ['VEHICLE_MASTER_MODE_UNSPECIFIED', 'VEHICLE_MASTER_MODE_NAVIGATION', 'VEHICLE_MASTER_MODE_SCM', 'VEHICLE_MASTER_MODE_STEALTH']

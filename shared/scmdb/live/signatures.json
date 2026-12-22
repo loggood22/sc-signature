@@ -1,0 +1,211 @@
+{
+  "channel": "live",
+  "elements": [
+    {
+      "elementId": "d61d6c33-e428-4014-9326-0b06034de16a",
+      "groundScanSignature": 4000,
+      "name": "Agricium",
+      "scanSignature": 3885
+    },
+    {
+      "elementId": "3776294d-5689-41f2-b03d-e8fcd17ede6a",
+      "groundScanSignature": 4000,
+      "name": "Aluminum",
+      "scanSignature": 4285
+    },
+    {
+      "elementId": "2ee59447-83e0-4f26-899e-df66780008e3",
+      "fpsScanSignature": 3000,
+      "name": "Aphorite"
+    },
+    {
+      "elementId": "9bd0e34c-2b34-42a3-b41d-381088ff6fed",
+      "name": "Aslarite",
+      "scanSignature": 3840
+    },
+    {
+      "elementId": "76e7e6e9-6508-47a1-a381-e34ec1c997ce",
+      "groundScanSignature": 4000,
+      "name": "Beradom"
+    },
+    {
+      "elementId": "cad02f99-292c-4ee4-93cc-a73868f11ddb",
+      "groundScanSignature": 4000,
+      "name": "Beryl",
+      "scanSignature": 3540
+    },
+    {
+      "elementId": "f48b147f-713e-481f-adf2-ff9869ac61bd",
+      "groundScanSignature": 4000,
+      "name": "Bexalite",
+      "scanSignature": 3600
+    },
+    {
+      "elementId": "07f6158a-6494-4b7c-9dd0-bbaab7362137",
+      "groundScanSignature": 4000,
+      "name": "Borase",
+      "scanSignature": 3570
+    },
+    {
+      "elementId": "169ed316-3944-432f-88fa-0a39c5e6d2de",
+      "fpsScanSignature": 3000,
+      "groundScanSignature": 4000,
+      "name": "Carinite"
+    },
+    {
+      "elementId": "ee12edc1-a2c3-4202-909d-9b729a050a3f",
+      "groundScanSignature": 4000,
+      "name": "Copper",
+      "scanSignature": 4240
+    },
+    {
+      "elementId": "b471b96c-efbb-4342-90de-cfa087604d8e",
+      "groundScanSignature": 4000,
+      "name": "Corundum",
+      "scanSignature": 4225
+    },
+    {
+      "elementId": "c2a1ab26-6b2a-4258-8bae-b32cf08818bc",
+      "fpsScanSignature": 3000,
+      "name": "Dolivine"
+    },
+    {
+      "elementId": "7e0eaf11-77e6-48c9-a184-f88648e7c148",
+      "groundScanSignature": 4000,
+      "name": "Feynmaline"
+    },
+    {
+      "elementId": "7e465c37-1d58-4533-a6e4-13abf1073554",
+      "groundScanSignature": 4000,
+      "name": "Glacosite"
+    },
+    {
+      "elementId": "f2f5bf2e-87f9-4f3d-bb59-b4e11eceeaad",
+      "groundScanSignature": 4000,
+      "name": "Gold",
+      "scanSignature": 3585
+    },
+    {
+      "elementId": "3af2af8d-5850-4900-ac7a-f9b38a959a07",
+      "fpsScanSignature": 3000,
+      "name": "Hadanite"
+    },
+    {
+      "elementId": "220c2e18-9324-4528-b399-2f908488b204",
+      "name": "Hephaestanite",
+      "scanSignature": 4180
+    },
+    {
+      "elementId": "05708bae-1cb1-4e63-bb95-ec7f4a3ef430",
+      "groundScanSignature": 4000,
+      "name": "Iron",
+      "scanSignature": 4270
+    },
+    {
+      "elementId": "f5b8c10a-521b-40f6-8761-1863e71fb8d4",
+      "fpsScanSignature": 3000,
+      "name": "Jaclium"
+    },
+    {
+      "elementId": "7e324c5c-1b28-400a-ab66-290188ef282c",
+      "fpsScanSignature": 3000,
+      "name": "Janalite"
+    },
+    {
+      "elementId": "8375a8d8-1627-4d35-ae91-6f39b373c3ad",
+      "groundScanSignature": 4000,
+      "name": "Laranite",
+      "scanSignature": 3825
+    },
+    {
+      "elementId": "1ec31863-26a8-446e-9805-448bb50253ed",
+      "name": "Lindinium",
+      "scanSignature": 3400
+    },
+    {
+      "elementId": "8723956e-e947-4b84-9dcb-b2c6137895ab",
+      "name": "Ouratite",
+      "scanSignature": 3370
+    },
+    {
+      "elementId": "51745536-ff2b-4840-a6f8-b1ed498a77ff",
+      "groundScanSignature": 4000,
+      "name": "Pressurized Ice",
+      "scanSignature": 4300
+    },
+    {
+      "elementId": "fc62043c-3f29-4fff-b754-2301762723f7",
+      "groundScanSignature": 4000,
+      "name": "Quantainium",
+      "scanSignature": 3170
+    },
+    {
+      "elementId": "1d35c0bc-9142-42ff-8a83-0ec68d69a128",
+      "groundScanSignature": 4000,
+      "name": "Quartz",
+      "scanSignature": 4210
+    },
+    {
+      "elementId": "905e9623-5e74-4a92-9cb1-72203ed8baad",
+      "name": "Riccite",
+      "scanSignature": 3385
+    },
+    {
+      "elementId": "af5ae7e0-467e-44c1-abd1-b5ce8ed63bcf",
+      "fpsScanSignature": 3000,
+      "name": "Sadaryx"
+    },
+    {
+      "elementId": "8bb75cd2-f59d-40a5-9077-55089c1626c4",
+      "fpsScanSignature": 3000,
+      "name": "Saldynium"
+    },
+    {
+      "elementId": "6426f04e-2f7d-4c8e-a615-64aa582eaa31",
+      "name": "Savrilium",
+      "scanSignature": 3200
+    },
+    {
+      "elementId": "219e8523-b953-4517-812a-0fb2eb023209",
+      "groundScanSignature": 4000,
+      "name": "Silicon",
+      "scanSignature": 4255
+    },
+    {
+      "elementId": "9498a080-84c0-41f4-b88f-71942c60c43f",
+      "name": "Stileron",
+      "scanSignature": 3185
+    },
+    {
+      "elementId": "8893c670-f9f7-48df-a05b-e85764994256",
+      "groundScanSignature": 4000,
+      "name": "Taranite",
+      "scanSignature": 3555
+    },
+    {
+      "elementId": "16b426e2-7ce1-4fb4-8b34-4d8617dd6a97",
+      "groundScanSignature": 4000,
+      "name": "Tin",
+      "scanSignature": 4195
+    },
+    {
+      "elementId": "7b9055e5-6d62-44dd-a725-a31d838301eb",
+      "groundScanSignature": 4000,
+      "name": "Titanium",
+      "scanSignature": 3855
+    },
+    {
+      "elementId": "d0b10af3-e0f3-4bc3-b2d9-737dbb7846cf",
+      "name": "Torite",
+      "scanSignature": 3900
+    },
+    {
+      "elementId": "8f6a7e06-934d-4339-a0a2-75420b81369a",
+      "groundScanSignature": 4000,
+      "name": "Tungsten",
+      "scanSignature": 3870
+    }
+  ],
+  "gameVersion": "5.0.0-live.13468618",
+  "schema": 1
+}

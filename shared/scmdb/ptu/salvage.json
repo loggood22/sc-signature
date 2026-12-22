@@ -1,0 +1,4560 @@
+{
+  "channel": "ptu",
+  "dataChannel": "live",
+  "gameVersion": "5.0.0-live.13468618",
+  "locations": [
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "flatIndex": 6,
+              "presetName": "Salvage 890",
+              "relativeProbability": 2.0
+            },
+            {
+              "flatIndex": 7,
+              "presetName": "Salvage C2",
+              "relativeProbability": 5.0
+            },
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 8,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 900.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.04
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 16,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 17,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 25,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 26,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 34,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 35,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Glaciem Ring",
+      "locationType": "belt",
+      "presetFile": "hpp_nyx_glaciemring",
+      "presetGuid": "e9aa8f98-4c87-468f-ae03-10a96d9497e5",
+      "system": "Nyx"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "flatIndex": 6,
+              "presetName": "Salvage 890",
+              "relativeProbability": 2.0
+            },
+            {
+              "flatIndex": 7,
+              "presetName": "Salvage C2",
+              "relativeProbability": 5.0
+            },
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 8,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 900.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.04
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 16,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 17,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 25,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 26,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 34,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 35,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Keeger Belt",
+      "locationType": "belt",
+      "presetFile": "hpp_nyx_keegerbelt",
+      "presetGuid": "230aecd3-2e5b-4d58-a884-bbba59a40cf7",
+      "system": "Nyx"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "flatIndex": 7,
+              "presetName": "Salvage 890",
+              "relativeProbability": 2.0
+            },
+            {
+              "flatIndex": 8,
+              "presetName": "Salvage C2",
+              "relativeProbability": 5.0
+            },
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 9,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 900.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.04
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 16,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 17,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 18,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 25,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 26,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 27,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 34,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 35,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 36,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Akiro Cluster",
+      "locationType": "belt",
+      "presetFile": "hpp_pyro_akirocluster",
+      "presetGuid": "a90785e4-5d6c-46f1-9d52-b92d6b65988a",
+      "system": "Pyro"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "26f40438-7add-46ea-924a-2f3fd4acab7d",
+              "flatIndex": 4,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 675.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.08
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 5,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 6,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 14,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 15,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 23,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 24,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Pyro Belt (Cool 1)",
+      "locationType": "belt",
+      "presetFile": "hpp_pyro_cool01",
+      "presetGuid": "25de7854-32f8-47d1-8359-0859ef7bec32",
+      "system": "Pyro"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "26f40438-7add-46ea-924a-2f3fd4acab7d",
+              "flatIndex": 4,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 675.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.08
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 5,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 6,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 14,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 15,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 23,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 24,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Pyro Belt (Cool 2)",
+      "locationType": "belt",
+      "presetFile": "hpp_pyro_cool02",
+      "presetGuid": "f515ea3a-e855-4236-8401-88e5200ce590",
+      "system": "Pyro"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "26f40438-7add-46ea-924a-2f3fd4acab7d",
+              "flatIndex": 4,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 675.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.08
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 5,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 6,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 14,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 15,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 23,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 24,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Pyro Belt (Warm 1)",
+      "locationType": "belt",
+      "presetFile": "hpp_pyro_warm01",
+      "presetGuid": "163a6795-9108-4f92-a6f7-855d66347cc0",
+      "system": "Pyro"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "26f40438-7add-46ea-924a-2f3fd4acab7d",
+              "flatIndex": 4,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 675.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.08
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 5,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 6,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 14,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 15,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 23,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 24,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Pyro Belt (Warm 2)",
+      "locationType": "belt",
+      "presetFile": "hpp_pyro_warm02",
+      "presetGuid": "ec88d32e-1a90-4cfe-91a2-59bd0f0e7aff",
+      "system": "Pyro"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "26f40438-7add-46ea-924a-2f3fd4acab7d",
+              "flatIndex": 7,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 675.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.08
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 16,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 25,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 34,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Pyro Deep Space Asteroids",
+      "locationType": "belt",
+      "presetFile": "hpp_pyro_deepspaceasteroids",
+      "presetGuid": "a8040a13-74aa-49b6-a0bd-8988555ee3f0",
+      "system": "Pyro"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "flatIndex": 9,
+              "presetName": "Salvage 890",
+              "relativeProbability": 2.0
+            },
+            {
+              "flatIndex": 10,
+              "presetName": "Salvage C2",
+              "relativeProbability": 5.0
+            },
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 11,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 900.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.04
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 16,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 17,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 18,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 19,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 20,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 25,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 26,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 27,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 28,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 29,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 34,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 35,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 36,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 37,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 38,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Aaron Halo",
+      "locationType": "belt",
+      "presetFile": "hpp_aaronhalo",
+      "presetGuid": "daea90d5-e1e9-4cd3-94db-346b2dc05b13",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 0,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 600.0
+            },
+            {
+              "flatIndex": 1,
+              "presetName": "Salvage C2",
+              "relativeProbability": 3.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.25
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 16,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 3.0
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 25,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 1.7
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 34,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.1
+        }
+      ],
+      "locationName": "Asteroid Cluster (Low Yield)",
+      "locationType": "cluster",
+      "presetFile": "asteroidcluster_low_yield",
+      "presetGuid": "d69da463-ee6d-48fb-89c1-d13aa9954181",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 0,
+              "presetName": "d6ed474d...",
+              "relativeProbability": 700.0
+            },
+            {
+              "flatIndex": 1,
+              "presetName": "Salvage 890",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.05
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 16,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 3.0
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 25,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 1.7
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 34,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.1
+        }
+      ],
+      "locationName": "Asteroid Cluster (Medium Yield)",
+      "locationType": "cluster",
+      "presetFile": "asteroidcluster_medium_yield",
+      "presetGuid": "b9cd52f4-fcf9-4c09-95b0-fe584718ad5c",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "flatIndex": 5,
+              "presetName": "Salvage AvengerTitan",
+              "relativeProbability": 0.3
+            },
+            {
+              "flatIndex": 6,
+              "presetName": "Salvage Ares Inferno",
+              "relativeProbability": 20.0
+            },
+            {
+              "flatIndex": 7,
+              "presetName": "Salvage Redeemer",
+              "relativeProbability": 1.0
+            },
+            {
+              "flatIndex": 8,
+              "presetName": "Salvage C2",
+              "relativeProbability": 0.5
+            },
+            {
+              "flatIndex": 9,
+              "presetName": "Salvage 890",
+              "relativeProbability": 0.2
+            },
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 10,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 0.9
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.03
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 16,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 17,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 18,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 19,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 25,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 26,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 27,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 28,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 34,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 35,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 36,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 37,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Lagrange (Occupied)",
+      "locationType": "lagrange",
+      "presetFile": "hpp_lagrange_occupied",
+      "presetGuid": "48ef0bf3-9d42-48ba-8798-198852090ef2",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 5,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.1
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 6,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 15,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 24,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Lagrange A",
+      "locationType": "lagrange",
+      "presetFile": "hpp_lagrange_a",
+      "presetGuid": "3cbd2c0c-de80-4f8e-81e5-54520e2c6acd",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "flatIndex": 5,
+              "presetName": "Salvage Redeemer",
+              "relativeProbability": 2.0
+            },
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 6,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 800.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.1
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Lagrange B",
+      "locationType": "lagrange",
+      "presetFile": "hpp_lagrange_b",
+      "presetGuid": "4debe820-2780-48d2-a4c2-a85b1f1a8118",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "flatIndex": 4,
+              "presetName": "Salvage Ares Inferno",
+              "relativeProbability": 5.0
+            },
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 5,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 700.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.1
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 6,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 15,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 24,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Lagrange C",
+      "locationType": "lagrange",
+      "presetFile": "hpp_lagrange_c",
+      "presetGuid": "71dad029-1d32-406a-bd76-a66028c06e63",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "flatIndex": 5,
+              "presetName": "Salvage AvengerTitan",
+              "relativeProbability": 7.0
+            },
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 6,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 600.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.2
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Lagrange D",
+      "locationType": "lagrange",
+      "presetFile": "hpp_lagrange_d",
+      "presetGuid": "8b8f001f-120c-4c4e-ad2e-06508a12d7d9",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 5,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 600.0
+            },
+            {
+              "flatIndex": 6,
+              "presetName": "Salvage C2",
+              "relativeProbability": 3.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.25
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Lagrange E",
+      "locationType": "lagrange",
+      "presetFile": "hpp_lagrange_e",
+      "presetGuid": "a19adce6-af5b-4f62-b9f6-83360eee7f1e",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 5,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 700.0
+            },
+            {
+              "flatIndex": 6,
+              "presetName": "Salvage 890",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.05
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Lagrange F",
+      "locationType": "lagrange",
+      "presetFile": "hpp_lagrange_f",
+      "presetGuid": "9e0815b7-9b85-4dbc-ae1a-2b948eba38f1",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 5,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.1
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 6,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 15,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 24,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Lagrange G",
+      "locationType": "lagrange",
+      "presetFile": "hpp_lagrange_g",
+      "presetGuid": "f64ae7c9-932c-46c7-9b72-de48139030aa",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "flatIndex": 0,
+              "presetName": "Salvage 890",
+              "relativeProbability": 2.0
+            },
+            {
+              "flatIndex": 1,
+              "presetName": "Salvage C2",
+              "relativeProbability": 5.0
+            },
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 2,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 900.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.04
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 3,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 4,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 5,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 6,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 12,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 13,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 14,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 15,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 21,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 22,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 23,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 24,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Ship Graveyard",
+      "locationType": "special",
+      "presetFile": "hpp_shipgraveyard_001",
+      "presetGuid": "adbddd5e-c6fb-49bd-bd93-750cb54efd08",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "flatIndex": 0,
+              "presetName": "Salvage 890",
+              "relativeProbability": 2.0
+            },
+            {
+              "flatIndex": 1,
+              "presetName": "Salvage C2",
+              "relativeProbability": 5.0
+            },
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 2,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 900.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.04
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 3,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 4,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 5,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 6,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 7,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 12,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 13,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 14,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 15,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 16,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 21,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 22,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 23,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 24,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 25,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Space Derelict",
+      "locationType": "special",
+      "presetFile": "hpp_spacederelict_general",
+      "presetGuid": "088cd938-b161-4dd3-a5be-616d7b16b28e",
+      "system": "Stanton"
+    },
+    {
+      "groups": [
+        {
+          "deposits": [
+            {
+              "flatIndex": 5,
+              "presetName": "Salvage AvengerTitan",
+              "relativeProbability": 1.0
+            },
+            {
+              "flatIndex": 6,
+              "presetName": "Salvage Ares Inferno",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "ea8562fe-4d9f-4366-a5c2-114d18a2f7c3",
+              "flatIndex": 7,
+              "presetName": "Salvage ScrapPiece ReclaimerMultiGeo",
+              "relativeProbability": 900.0
+            }
+          ],
+          "groupName": "Salvage_FreshDerelicts",
+          "groupProbability": 0.2
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 8,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 9,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2fabb75c-c641-483e-a353-96dc83093132",
+              "flatIndex": 10,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 11,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 12,
+              "presetName": "ShipDebris S Vanguard Floor a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "f0dc276e-dd23-4b03-a3e8-faee717ea276",
+              "flatIndex": 13,
+              "presetName": "ShipDebris S Avenger Wingtip",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 14,
+              "presetName": "ShipDebris S Vanguard Tail",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 15,
+              "presetName": "ShipDebris S Vanguard Thruster a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2f064233-7070-4992-b62e-1c4f5dccd7eb",
+              "flatIndex": 16,
+              "presetName": "ShipDebris S Vanguard Floor b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Poor",
+          "groupProbability": 0.01
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 17,
+              "presetName": "ShipDebris M Vangaurd Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "47b073fa-4c40-4eeb-a19f-eda0ac00ba89",
+              "flatIndex": 18,
+              "presetName": "ShipDebris M Avenger Nose",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 19,
+              "presetName": "ShipDebris M Avenger Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 20,
+              "presetName": "ShipDebris M Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 21,
+              "presetName": "ShipDebris M Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "394e415c-d177-4b5e-97ef-8eba9eb54bbc",
+              "flatIndex": 22,
+              "presetName": "ShipDebris M Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 23,
+              "presetName": "ShipDebris M Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 24,
+              "presetName": "ShipDebris M Vanguard Wing a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "d822672a-2b30-4ad3-84c5-949047b978f0",
+              "flatIndex": 25,
+              "presetName": "ShipDebris M Vanguard Wall b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Normal",
+          "groupProbability": 0.0057
+        },
+        {
+          "deposits": [
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 26,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 27,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2c2fd5fb-7e69-487c-a89b-aa7f0f81dc72",
+              "flatIndex": 28,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 29,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 30,
+              "presetName": "ShipDebris XL Jav Panel c",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "2239d6ba-ac77-4db4-9ac3-c16ce78f7779",
+              "flatIndex": 31,
+              "presetName": "ShipDebris XL Jav Exhaust b",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 32,
+              "presetName": "ShipDebris XL Jav Exhaust a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 33,
+              "presetName": "ShipDebris XL Jav Panel a",
+              "relativeProbability": 1.0
+            },
+            {
+              "clusteringPresetGuid": "4ea7cc50-5077-41ea-875b-4df58330a0b9",
+              "flatIndex": 34,
+              "presetName": "ShipDebris XL Jav Panel b",
+              "relativeProbability": 1.0
+            }
+          ],
+          "groupName": "Salvage_BrokenShips_Elite",
+          "groupProbability": 0.00033
+        }
+      ],
+      "locationName": "Yela Asteroid Belt",
+      "locationType": "belt",
+      "presetFile": "hpp_stanton2c_belt",
+      "presetGuid": "67d7df21-dd57-436f-97ae-2b7f72271950",
+      "system": "Stanton"
+    }
+  ],
+  "schema": 1
+}

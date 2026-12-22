@@ -1,0 +1,23 @@
+{
+  "version": "5.0.0-ptu.sample",
+  "blueprintPools": {
+    "pool-a": {"blueprints": [{"blueprintRecord": "blueprint-a", "name": "Sample Mining Tool"}]}
+  },
+  "contracts": [{
+    "title": "Sample Contract", "contractorName": "Sample Giver", "systems": ["Sample"],
+    "prerequisites": {"location": [{"name": "Sample Belt"}]},
+    "minStanding": {"name": "Applicant", "minReputation": 0},
+    "blueprintRewards": [{"blueprintPool": "pool-a", "chance": 0.5}]
+  }, {
+    "title": "Sample Contract", "contractorName": "Sample Giver", "systems": ["Other"],
+    "minStanding": {"name": "Applicant", "minReputation": 0},
+    "blueprintRewards": [{"blueprintPool": "pool-a", "chance": 0.5}]
+  }, {
+    "title": "Hard Sample", "contractorName": "Sample Giver", "systems": ["Sample"],
+    "minStanding": {"name": "Veteran", "minReputation": 15000},
+    "blueprintRewards": [{"blueprintPool": "pool-a", "chance": 1}]
+  }, {
+    "title": "Another Sample", "contractorName": "Another Giver", "systems": ["Sample"],
+    "blueprintRewards": [{"blueprintPool": "pool-a", "chance": 1}]
+  }]
+}

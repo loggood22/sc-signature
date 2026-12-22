@@ -3,17 +3,20 @@ import SwiftUI
 /// "Scanner": what the last signature is, and the recent ones.
 struct ScannerView: View {
     @Environment(\.theme) private var t
+    let link: Link
     let scan: ScanPayload?
     let history: [ScanPayload]
     let telemetry: Telemetry?
+    let onMiningReference: (String) -> Void
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         let layout = sizeClass == .compact ? AnyLayout(VStackLayout(alignment: .leading, spacing: t.spacing))
                                            : AnyLayout(HStackLayout(alignment: .top, spacing: t.spacing * 1.5))
         layout {
-            VStack(alignment: .leading, spacing: t.spacing) {
+            Panel(title: L("Scanner")) {
                 current
+                ActionGrid(link: link, ids: ["v_dec_scan_focus_level", "v_inc_scan_focus_level", "v_scanning_trigger_scan"])
                 Spacer(minLength: 0)
                 if let v = telemetry?.vehicle { shipStrip(v) }
             }
@@ -28,7 +31,7 @@ struct ScannerView: View {
                         Text(h.headline).font(t.font(i == 0 ? 20 : 17, i == 0 ? .semibold : .regular))
                             .foregroundStyle(h.status == "unknown" ? t.dim : t.text).lineLimit(1)
                         Spacer(minLength: 8)
-                        Text("\(h.value)").font(t.font(14)).monospacedDigit().foregroundStyle(t.dim)
+                        Text(QFmt.thousands(Double(h.value))).font(t.font(14)).monospacedDigit().foregroundStyle(t.dim)
                         Text(Fmt.clock(h.date, seconds: true))
                             .font(t.font(13)).monospacedDigit().foregroundStyle(t.dim)
                     }
@@ -42,19 +45,18 @@ struct ScannerView: View {
 
     @ViewBuilder private var current: some View {
         if let s = scan {
-            VStack(alignment: .leading, spacing: 10) {
-                Text(t.label(s.status == "unknown" ? L("No match") : (s.candidates.first?.categoryLabel ?? "")))
-                    .font(t.font(15, .semibold)).tracking(t.tracking).foregroundStyle(t.dim)
+            VStack(alignment: .center, spacing: 10) {
+                HStack(spacing: 5) {
+                    Image(systemName: "mappin").font(.system(size: 14, weight: .semibold))
+                    Text(t.label(L("Signature"))).font(t.font(12, .semibold)).tracking(2.6)
+                }.foregroundStyle(t.dim)
+                Text(Fmt.num(Double(s.value))).font(t.font(sizeClass == .compact ? 64 : 96, .bold, heading: true)).monospacedDigit()
                 if let top = s.candidates.first {
-                    HStack(alignment: .firstTextBaseline, spacing: 18) {
-                        Text((s.status == "near" ? "≈ " : "") + top.name)
-                            .font(t.font(88, heading: true)).foregroundStyle(t.text)
-                            .lineLimit(1).minimumScaleFactor(0.4)
-                        Text("×\(top.count)")
-                            .font(t.font(88, heading: true)).monospacedDigit().foregroundStyle(t.accent)
-                    }
-                    .contentTransition(.opacity)
-                    Text(top.detail ?? "").font(t.font(22)).monospacedDigit().foregroundStyle(t.dim)
+                    Text(((s.status == "near" ? "≈ " : "") + "\(top.name) ×\(top.count)").uppercased())
+                        .font(t.font(sizeClass == .compact ? 30 : 52, .bold, heading: true)).tracking(1.5).multilineTextAlignment(.center)
+                    Text(top.detail ?? "").font(t.font(16)).monospacedDigit().foregroundStyle(t.dim).multilineTextAlignment(.center)
+                    Button(L("Ore reference ›")) { onMiningReference(top.name) }
+                        .font(t.font(14, .bold)).foregroundStyle(t.accent).buttonStyle(.plain)
                     if let chips = s.chips, chips.count > 1 {
                         Text(chips.map { "\($0.label ?? $0.icon.uppercased()) \($0.value.map { QFmt.thousands(Double($0)) } ?? "?")" }
                             .joined(separator: "  ·  "))
@@ -88,10 +90,10 @@ struct ScannerView: View {
                     }
                 } else {
                     Text(L("unknown signature")).font(t.font(64, heading: true)).foregroundStyle(t.text)
-                    Text("\(s.value)").font(t.font(64, heading: true)).monospacedDigit().foregroundStyle(t.accent)
+                    Text(QFmt.thousands(Double(s.value))).font(t.font(64, heading: true)).monospacedDigit().foregroundStyle(t.accent)
                     Text(L("Not in the table for the current mode on the PC.")).font(t.font(18)).foregroundStyle(t.dim)
                 }
-            }
+            }.frame(maxWidth: .infinity)
         } else {
             VStack(alignment: .leading, spacing: 10) {
                 Text(L("Waiting for scan — ping a rock")).font(t.font(56, heading: true)).foregroundStyle(t.text)

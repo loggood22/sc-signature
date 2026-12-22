@@ -33,7 +33,7 @@ async def pair(port: int, code: str, name: str = "Test iPad", tamper_fp: bool = 
     ws = await open_ws(port)
     ch = json.loads(await ws.recv())
     assert ch["type"] == "challenge"
-    assert ch["v"] == 2 and isinstance(ch["pairing"], bool)
+    assert ch["v"] == 4 and isinstance(ch["pairing"], bool)
     fp = peer_fp(ws)
     if tamper_fp:                         # a device that sees another certificate (a machine in the middle)
         fp = "0" * 64

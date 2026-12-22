@@ -38,7 +38,7 @@ from typing import Any, Callable, Dict, Optional, Tuple
 from . import pairing, tlsid
 from .lanserver import (CLOSE_BAD_CODE, CLOSE_CODE_EXPIRED, CLOSE_FULL, CLOSE_HELLO, CLOSE_NOT_PAIRED,
                         CLOSE_PAIRING_CLOSED, MAX_CLIENTS, MAX_DROPS, MAX_MESSAGE, PROTOCOL_VERSION, Lockout,
-                        RateLimit, local_networks, parse_command, peer_allowed)
+                        RateLimit, local_networks, parse_command, parse_set_channel, peer_allowed, tablet_json)
 
 SERVICE_TYPE = "_scsig-device._tcp.local."
 PAIR_PATH = "/pc"
@@ -202,6 +202,7 @@ class ReverseConnector:
         self.name = pairing.clean_name(name or socket.gethostname().split(".")[0])
         self.on_hello: Optional[Callable[[], list]] = None
         self.on_command = None
+        self.on_set_channel = None
         self.on_event: Optional[Callable[[str], None]] = None
         self.on_paired: Optional[Callable[[Dict[str, Any]], None]] = None
         self.on_connected: Optional[Callable[[str], None]] = None
@@ -299,8 +300,7 @@ class ReverseConnector:
     def publish(self, message: Dict[str, Any]) -> None:
         if not self._loop or self._loop.is_closed():
             return
-        data = json.dumps(message, separators=(",", ":"), ensure_ascii=False)
-        self._loop.call_soon_threadsafe(self._broadcast, data)
+        self._loop.call_soon_threadsafe(self._broadcast, message)
 
     def drop_device(self, dev_id: str) -> None:
         if self._loop and not self._loop.is_closed():
@@ -482,6 +482,7 @@ class ReverseConnector:
         if not isinstance(msg, dict):
             await self._close(ws, CLOSE_HELLO, "hello_expected")
             return None
+        ws.tablet_v4 = type(msg.get("v")) is int and msg["v"] >= 4
         if msg.get("type") == "hello":
             dev = self.devices.check_reverse(msg.get("device"), msg.get("token"), device_fp)
             if dev is None:
@@ -545,7 +546,7 @@ class ReverseConnector:
             if self.on_hello:
                 messages.extend(self.on_hello())
             for msg in messages:
-                await ws.send(json.dumps(msg, ensure_ascii=False))
+                await ws.send(tablet_json(msg, ws.tablet_v4))
             self._clients[ws] = dev_id
             if self.on_connected:
                 try:
@@ -572,14 +573,23 @@ class ReverseConnector:
                     action, cid = parsed
                     ok, reason = (False, "control from devices is not available") if self.on_command is None else \
                         await asyncio.get_running_loop().run_in_executor(None, self.on_command, action,
-                                                                        dev.get("name", "device"))
+                            dev.get("name", "device"), *([msg["hold_ms"]] if "hold_ms" in msg else []))
                     await ws.send(json.dumps({"type": "command_result", "id": cid, "action": action,
                                               "ok": ok, "reason": reason}, ensure_ascii=False))
+                elif msg.get("type") == "set_channel":
+                    channel = parse_set_channel(msg)
+                    if channel is not None and self.on_set_channel is not None:
+                        # The hub broadcasts ``channels`` after applying the paired device's setting.
+                        await asyncio.get_running_loop().run_in_executor(None, self.on_set_channel, channel)
         finally:
             self._clients.pop(ws, None)
 
-    def _broadcast(self, data: str) -> None:
+    def _broadcast(self, message: Dict[str, Any]) -> None:
+        variants = {}
         for ws in list(self._clients):
+            if ws.tablet_v4 not in variants:
+                variants[ws.tablet_v4] = tablet_json(message, ws.tablet_v4)
+            data = variants[ws.tablet_v4]
             asyncio.create_task(self._send(ws, data))
 
     async def _send(self, ws, data: str) -> None:

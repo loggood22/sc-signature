@@ -1,0 +1,28 @@
+{
+  "version": "5.0.0-ptu.sample",
+  "blueprints": [
+    {
+      "guid": "blueprint-a",
+      "productName": "Sample Mining Tool",
+      "gear": "tools",
+      "type": "tool",
+      "manufacturer": "Sample Works",
+      "tiers": [{"craftTimeSeconds": 60, "slots": [
+        {"name": "Frame", "options": [{"type": "resource", "resourceName": "Astatium", "quantity": 2.0, "minQuality": 500}]},
+        {"name": "Core", "options": [{"type": "resource", "resourceName": "Boron", "quantity": 0.25, "minQuality": 0}]},
+        {"name": "Lens", "options": [{"type": "item", "itemName": "Cobaltite", "quantity": 4, "minQuality": 0}]},
+        {"name": "Grip", "options": [{"type": "item", "itemName": "Pouchweed", "quantity": 1}]}
+      ]}]
+    },
+    {
+      "guid": "blueprint-b",
+      "productName": "Sample Cannon",
+      "gear": "vehiclegear",
+      "type": "weapons",
+      "subtype": "size2",
+      "tiers": [{"slots": [
+        {"name": "Barrel", "options": [{"type": "resource", "resourceName": "Astatium", "quantity": 0.64}]}
+      ]}]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
-"""iPad controls: one tap on the iPad = one press of the bound key in the game.
+"""iPad controls: one tap on the iPad = one game action or one bound key press.
 
 Rules (the owner's, and checked by tests):
 * only actions from WHITELIST; nothing else can be sent;
-* one command = one key press (down, ~65 ms, up), never a sequence, repeat,
+* one command = one action RPC or one key press (down, ~65 ms, up), never a sequence, repeat,
   timer, loop, or anything decided from game state, telemetry or the screen;
 * refused unless "Allow control from the tablet" is switched on on the PC (tray menu, or Settings -> Controls)
   (off by default), the sender is a paired device (lanserver.py), and
@@ -38,9 +38,123 @@ class Action:
     hint: str = ""     # telemetry hint key shown on the iPad (display only)
 
 
-# Only short-press actions ("press"/"tap"/"smart_toggle" in the game). Hold or long-press
-# actions (quantum travel on B, auto-land on long N) are deliberately not offered:
-# a long press is not "one tap = one key press".
+# LIVE additions have no keyboard fallback. Only the four duration controls
+# may pass a measured hold, and only when advertised by the running game.
+LIVE_ADDITIONS = (
+    Action("mobiglas", "Player", "mobiGlas", ""),
+    Action("toggleEquipHelmet", "Player", "Helmet", ""),
+    Action("toggle_flashlight", "Player", "Flashlight", ""),
+    Action("v_starmap", "Player", "Star map", ""),
+    Action("visor_wipe", "Player", "Wipe visor", ""),
+    Action("pc_pit_inventory", "Player", "Inventory", ""),
+    Action("emote_angry", "Emotes", "Angry", ""),
+    Action("emote_atease", "Emotes", "At ease", ""),
+    Action("emote_attention", "Emotes", "Attention", ""),
+    Action("emote_blah", "Emotes", "Blah blah", ""),
+    Action("emote_bored", "Emotes", "Bored", ""),
+    Action("emote_bow", "Emotes", "Bow", ""),
+    Action("emote_burp", "Emotes", "Burp", ""),
+    Action("emote_chicken", "Emotes", "Chicken", ""),
+    Action("emote_cry", "Emotes", "Cry", ""),
+    Action("emote_failure", "Emotes", "Failure", ""),
+    Action("emote_flex", "Emotes", "Flex", ""),
+    Action("emote_flirt", "Emotes", "Flirt", ""),
+    Action("emote_gasp", "Emotes", "Gasp", ""),
+    Action("emote_gloat", "Emotes", "Gloat", ""),
+    Action("emote_greet", "Emotes", "Greet", ""),
+    Action("emote_launch", "Emotes", "Launch", ""),
+    Action("emote_rude", "Emotes", "Rude", ""),
+    Action("emote_sleep", "Emotes", "Sleep", ""),
+    Action("emote_smell", "Emotes", "Smell", ""),
+    Action("emote_taunt", "Emotes", "Taunt", ""),
+    Action("emote_threaten", "Emotes", "Threaten", ""),
+    Action("emote_whistle", "Emotes", "Whistle", ""),
+    Action("foip_cyclechannel", "Head tracking & VR", "FOIP channel", ""),
+    Action("foip_viewownplayer", "Head tracking & VR", "View self", ""),
+    Action("headtrack_enabled", "Head tracking & VR", "Head tracking", ""),
+    Action("headtrack_recenter_device", "Head tracking & VR", "Centre tracking", ""),
+    Action("hmd_recenter", "Head tracking & VR", "Centre VR", ""),
+    Action("hmd_theater_mode_toggle", "Head tracking & VR", "Theatre mode", ""),
+    Action("hmd_toggle", "Head tracking & VR", "VR headset", ""),
+    Action("v_enter_remote_turret_1", "Seat", "Remote turret 1", ""),
+    Action("v_enter_remote_turret_2", "Seat", "Remote turret 2", ""),
+    Action("v_enter_remote_turret_3", "Seat", "Remote turret 3", ""),
+    Action("v_light_amplification_toggle", "Lights", "Night vision", ""),
+    Action("v_lock_all_ports", "Systems", "Lock ports", ""),
+    Action("v_unlock_all_ports", "Systems", "Unlock ports", ""),
+    Action("v_toggle_docking_request", "Docking", "Docking request", ""),
+    Action("v_mining_use_consumable1", "Mining", "Consumable 1", ""),
+    Action("v_mining_use_consumable2", "Mining", "Consumable 2", ""),
+    Action("v_mining_use_consumable3", "Mining", "Consumable 3", ""),
+    Action("v_mining_use_permanent_modifier", "Mining", "Permanent module", ""),
+    Action("v_toggle_mining_laser_type", "Mining", "Laser type", ""),
+    Action("v_atc_loading_area_request", "Docking", "Loading area", ""),
+    Action("v_atc_request", "Docking", "Call ATC", ""),
+    Action("v_flight_advanced_hud_toggle", "Flight", "Advanced HUD", ""),
+    Action("v_ifcs_command_toggle", "Flight", "Command behaviour", ""),
+    Action("v_ifcs_core_toggle", "Flight", "IFCS core", ""),
+    Action("v_ifcs_gravity_compensation_toggle", "Flight", "Gravity compensation", ""),
+    Action("v_ifcs_proximity_assist_toggle", "Flight", "Proximity assist", ""),
+    Action("v_ifcs_reset_gmeter_max", "Flight", "Reset peak G", ""),
+    Action("v_ifcs_speed_limiter_down", "Flight", "Limiter −", ""),
+    Action("v_ifcs_speed_limiter_up", "Flight", "Limiter +", ""),
+    Action("v_ifcs_stability_toggle", "Flight", "Stability", ""),
+    Action("v_ifcs_throttle_set_normal", "Flight", "Normal throttle", ""),
+    Action("v_ifcs_throttle_set_sticky", "Flight", "Sticky throttle", ""),
+    Action("v_ifcs_toggle_gforce_safety", "Flight", "G-safe", ""),
+    Action("v_ifcs_wind_compensation_toggle", "Flight", "Wind compensation", ""),
+    Action("v_transform_deploy", "Flight", "Deploy", ""),
+    Action("v_transform_retract", "Flight", "Retract", ""),
+    Action("tractor_beam_vehicle_decrease_distance", "Salvage", "Tractor closer", ""),
+    Action("tractor_beam_vehicle_increase_distance", "Salvage", "Tractor farther", ""),
+    Action("v_salvage_cycle_modifiers_focused", "Salvage", "Focused module", ""),
+    Action("v_salvage_cycle_modifiers_left", "Salvage", "Left module", ""),
+    Action("v_salvage_cycle_modifiers_right", "Salvage", "Right module", ""),
+    Action("v_salvage_cycle_modifiers_structural", "Salvage", "Structural module", ""),
+    Action("v_salvage_decrease_beam_spacing", "Salvage", "Spacing −", ""),
+    Action("v_salvage_focus_all_heads", "Salvage", "All heads", ""),
+    Action("v_salvage_focus_disintegrate", "Salvage", "Disintegrate", ""),
+    Action("v_salvage_focus_fracture", "Salvage", "Fracture", ""),
+    Action("v_salvage_focus_left", "Salvage", "Focus left", ""),
+    Action("v_salvage_focus_right", "Salvage", "Focus right", ""),
+    Action("v_salvage_increase_beam_spacing", "Salvage", "Spacing +", ""),
+    Action("v_salvage_reset_gimbal", "Salvage", "Reset gimbal", ""),
+    Action("v_salvage_toggle_beam_spacing_axis", "Salvage", "Spacing axis", ""),
+    Action("v_salvage_toggle_gimbal_mode", "Salvage", "Gimbal mode", ""),
+    Action("v_dec_scan_focus_level", "Scanner", "Focus −", ""),
+    Action("v_inc_scan_focus_level", "Scanner", "Focus +", ""),
+    Action("v_scanning_trigger_scan", "Scanner", "Scan target", ""),
+    Action("v_target_hail", "Combat", "Hail target", ""),
+    Action("v_weapon_pip_combination_type_toggle", "Combat", "Single pips", ""),
+    Action("v_weapon_pip_fade_toggle", "Combat", "Fading pips", ""),
+    Action("v_weapon_pip_prec_line_toggle", "Combat", "Precision lines", ""),
+    Action("v_weapon_pip_toggle_lead_lag", "Combat", "Lag pips", ""),
+    Action("v_weapon_staggered_fire_toggle", "Combat", "Staggered fire", ""),
+    Action("v_weapon_ui_scale_toggle", "Combat", "Magnified UI", ""),
+)
+ADDED_NAMES = frozenset(a.name for a in LIVE_ADDITIONS)
+DURATION_ACTIONS = frozenset({"v_ifcs_speed_limiter_down", "v_ifcs_speed_limiter_up",
+                              "foip_viewownplayer", "v_scanning_trigger_scan"})
+TURRETS = frozenset(a.name for a in LIVE_ADDITIONS if a.group == "Seat")
+
+
+def valid_hold(action, duration, actions):
+    return type(duration) is int and (duration == 0 or (
+        0 < duration <= 0xffffffff and action in DURATION_ACTIONS and actions.get(action) is True))
+
+
+TRANSFORMS = frozenset({"v_transform_deploy", "v_transform_retract"})
+
+
+def remember_transform(cfg, action: str, status: str, ship: str) -> None:
+    if action not in TRANSFORMS or status != "OK" or not ship:
+        return
+    known = cfg["control"].setdefault("transform_classes", [])
+    if ship not in known:
+        known.append(ship)
+        cfg.save()
+
+
 WHITELIST: Tuple[Action, ...] = (
     Action("v_toggle_landing_system", "Flight", "Landing gear", "n", "gear"),
     Action("v_vtol_toggle", "Flight", "VTOL", "k", "vtol"),
@@ -48,7 +162,18 @@ WHITELIST: Tuple[Action, ...] = (
     Action("v_ifcs_toggle_esp", "Flight", "ESP", "", "esp"),
     Action("v_ifcs_speed_limiter_toggle", "Flight", "Speed limiter", "", "limiter"),
     Action("v_ifcs_vector_decoupling_toggle", "Flight", "Coupled / decoupled", "c", "coupled"),
-    Action("v_toggle_quantum_mode", "Flight", "Quantum mode", ""),
+    Action("v_set_quantum_mode", "Flight", "Quantum mode", ""),
+    Action("v_set_flight_mode", "Flight", "Flight", ""),
+    Action("v_set_guns_mode", "Flight", "Guns", ""),
+    Action("v_set_mining_mode", "Flight", "Mining", ""),
+    Action("v_set_salvage_mode", "Flight", "Salvage", ""),
+    Action("v_set_refuel_mode", "Flight", "Refuel", ""),
+    Action("v_master_mode_set_nav", "Flight", "NAV", ""),
+    Action("v_master_mode_set_scm", "Flight", "SCM", ""),
+    # Owner 19.12: "Действие не такое ответственное... Просто прыжок)). Добавляй". LIVE 5.0 offers it as a plain
+    # (non-holdable) game action; through the game it is one tap. The key path stays closed: on the keyboard
+    # quantum travel is a long press of B, and a long press is not "one tap = one key press" (GAME_ONLY below).
+    Action("v_toggle_qdrive_engagement", "Flight", "Quantum jump", "", "quantum"),
     Action("v_flightready", "Flight", "Flight ready", "ralt+r"),
     Action("v_power_toggle", "Systems", "Power", "u", "power"),
     Action("v_power_toggle_shields", "Systems", "Shields", "o", "shields"),
@@ -74,10 +199,9 @@ WHITELIST: Tuple[Action, ...] = (
     Action("v_weapon_gimbals_state_toggle", "Combat", "Gimbal lock", "g", "gimbal"),
     Action("v_weapon_preset_next", "Combat", "Next weapon group", "mwheel_down"),
     Action("v_weapon_preset_prev", "Combat", "Previous weapon group", "mwheel_up"),
-    Action("v_toggle_scan_mode", "Scanner", "Scan mode", "v"),
+    Action("v_set_scan_mode", "Scanner", "Scan mode", "v"),
     Action("v_invoke_ping", "Scanner", "Ping", "tab"),
-    # Direct game actions, not slash commands or chat typing. CIG leaves these unbound by default; once the player
-    # assigns a keyboard key in Advanced Controls, actionmaps.xml makes the corresponding device button live.
+    # LIVE exposes emotes directly. Older builds need a binding in actionmaps.xml.
     Action("emote_wave", "Emotes", "Wave", ""),
     Action("emote_salute", "Emotes", "Salute", ""),
     Action("emote_agree", "Emotes", "Agree", ""),
@@ -90,11 +214,19 @@ WHITELIST: Tuple[Action, ...] = (
     Action("emote_dance", "Emotes", "Dance", ""),
     Action("emote_sit", "Emotes", "Sit", ""),
     Action("emote_wait", "Emotes", "Wait", ""),
-)
+) + LIVE_ADDITIONS
 BY_NAME: Dict[str, Action] = {a.name: a for a in WHITELIST}
 # App buttons that press the key of a game action (the binding is read from that action).
-ALIAS: Dict[str, str] = {}
-GROUPS = ("Flight", "Power", "Systems", "Combat", "Scanner", "Emotes")
+LEGACY_BINDING = {"v_set_scan_mode": "v_toggle_scan_mode", "v_set_quantum_mode": "v_toggle_quantum_mode"}
+# These taps have no equivalent RPC in LIVE. Even a different server advertising
+# a similarly named action cannot promote one of these to a direct command.
+KEY_ONLY = frozenset(a.name for a in WHITELIST if a.name.startswith(
+    ("v_engineering_assignment_", "v_weapon_countermeasure_", "v_weapon_preset_")))
+LIVE_TAPS = BY_NAME.keys() - KEY_ONLY
+# Only through the game's own action (5.0 TriggerGameAction), never as a key press.
+GAME_ONLY = ADDED_NAMES | {"v_toggle_qdrive_engagement"}
+GROUPS = ("Flight", "Power", "Systems", "Combat", "Scanner", "Emotes", "Player", "Head tracking & VR",
+          "Seat", "Lights", "Docking", "Mining", "Salvage")
 
 MODIFIERS = ("lalt", "ralt", "lctrl", "rctrl", "lshift", "rshift")
 
@@ -172,9 +304,7 @@ def bindings(path: Optional[Path]) -> Dict[str, Binding]:
     rebinds = read_rebinds(path)
     res = {}
     for a in WHITELIST:
-        if a.name in ALIAS:
-            continue
-        devices = rebinds.get(a.name, {})
+        devices = rebinds.get(a.name, rebinds.get(LEGACY_BINDING.get(a.name, ""), {}))
         default = parse_input(a.default)
         if "kb" in devices:
             res[a.name] = Binding(devices["kb"], "yours")
@@ -184,8 +314,6 @@ def bindings(path: Optional[Path]) -> Dict[str, Binding]:
             res[a.name] = Binding((), "mouse", devices["mo"])
         else:
             res[a.name] = Binding(default, "default")
-    for name, game in ALIAS.items():
-        res[name] = res[game]
     return res
 
 
@@ -240,7 +368,12 @@ class Controller:
         self.path: Optional[Path] = None
         self._mtime: Optional[float] = None
         self.table: Dict[str, Binding] = {}
+        # Populated only after 5.0 ListTriggerableActions succeeds.  An empty
+        # map means unknown/unavailable and preserves the 4.10 key path.
+        self.game_actions: Dict[str, bool] = {}
+        self.trigger_game_action: Optional[Callable[[str, int], Tuple[bool, str]]] = None
         # extra check per action from the screen state (set by the hub): None = fine, else the refusal
+        self.operator = lambda: None
         self.guard: Callable[[str], Optional[str]] = lambda action: None
         self.reload()
 
@@ -263,14 +396,23 @@ class Controller:
 
     def catalogue(self) -> Dict:
         groups = []
+        in_turret = self.operator() == "TURRET"
         for g in GROUPS:
             buttons = []
+            if g == "Seat" and not in_turret:
+                groups.append({"name": g, "buttons": []})
+                continue
             for a in WHITELIST:
                 if a.group != g:
                     continue
                 b = self.table[a.name]
-                buttons.append({"action": a.name, "label": a.label, "binding": b.text, "bound": b.bound,
-                                "source": b.source, "hint": a.hint})
+                direct = a.name in LIVE_TAPS and a.name in self.game_actions
+                if a.name in GAME_ONLY and not direct:
+                    continue
+                buttons.append({"action": a.name, "label": a.label,
+                                "binding": "Game action" if direct else b.text, "bound": b.bound or direct,
+                                "source": "game" if direct else b.source, "hint": a.hint,
+                                "holdable": a.name in DURATION_ACTIONS and self.game_actions.get(a.name) is True})
             groups.append({"name": g, "buttons": buttons})
         # only "which channel's file", never the full path (it may contain the Windows user name)
         return {"type": "controls", "allowed": self.allowed, "groups": groups,
@@ -282,22 +424,43 @@ class Controller:
                  "reason": reason, "source": source}
         self.log.appendleft(entry)
         self.on_log(entry)
+        try:
+            from . import cmdlog
+            extra = {}
+            if reason == "Star Citizen is not the active window":
+                from .sendinput import foreground_owner
+                extra["foreground"] = foreground_owner()
+            cmdlog.write("command", action=action, ok=ok, reason=reason, device=source,
+                         direct=action in LIVE_TAPS and action in self.game_actions,
+                         game_actions=len(self.game_actions), allowed=self.allowed, **extra)
+        except Exception:
+            pass
         return ok, reason
 
-    def handle(self, action: str, source: Optional[str] = None) -> Tuple[bool, str]:
-        """Exactly one key press, or a refusal. Never queues, never repeats. `source`: the device's name (log only)."""
+    def handle(self, action: str, source: Optional[str] = None, hold_ms: int = 0) -> Tuple[bool, str]:
+        """Exactly one game action or key press, or a refusal. Never queues, never repeats. `source`: the device's name (log only)."""
         src = source or ""
         if not self.allowed:
             return self._record(action, False, "control from iPad is off on the PC", src)
         if action not in BY_NAME:
             return self._record(action, False, "not an allowed action", src)
+        if not valid_hold(action, hold_ms, self.game_actions):
+            return self._record(action, False, "HOLD_NOT_ALLOWED", src)
+        if action in TURRETS and self.operator() != "TURRET":
+            return self._record(action, False, "MAP_INACTIVE", src)
         b = self.table.get(action)
-        if b is not None and b.source == "mouse":
-            return self._record(action, False, "bound to the mouse in your profile: not pressed", src)
-        if b is None or not b.bound:
-            return self._record(action, False, "no key bound", src)
-        if not self.sender.supports(b.keys):
-            return self._record(action, False, f"binding not supported ({b.text})", src)
+        direct = action in LIVE_TAPS and action in self.game_actions
+        if direct and self.trigger_game_action is None:
+            return self._record(action, False, "FAILED", src)
+        if action in GAME_ONLY and not direct:
+            return self._record(action, False, "only through the game's action (Star Citizen 5.0 telemetry)", src)
+        if not direct:
+            if b is not None and b.source == "mouse":
+                return self._record(action, False, "bound to the mouse in your profile: not pressed", src)
+            if b is None or not b.bound:
+                return self._record(action, False, "no key bound", src)
+            if not self.sender.supports(b.keys):
+                return self._record(action, False, f"binding not supported ({b.text})", src)
         why = self.guard(action)
         if why:
             return self._record(action, False, why, src)
@@ -310,6 +473,9 @@ class Controller:
             if not self.foreground():
                 return self._record(action, False, "Star Citizen is not the active window", src)
             self._last = now
+            if direct:
+                ok, status = self.trigger_game_action(action, hold_ms)
+                return self._record(action, ok, status, src)
             self.sender.press(b.keys)
             return self._record(action, True, f"pressed {b.text}", src)
         finally:

@@ -9,15 +9,17 @@ import androidx.activity.compose.setContent
 /**
  * Single activity. The screen stays on while the app is open (FLAG_KEEP_SCREEN_ON).
  *
- * Debug/screenshot extras, DEBUG builds only (adb shell am start -S -n com.minitools.scsignature/.MainActivity …);
+ * Debug/screenshot extras, DEBUG builds only (adb shell am start -S -n com.minitools.scsignature.demo/com.minitools.scsignature.MainActivity …);
  * a release build ignores them, so no other app can point this one at another address:
  *   --ez demo true|false     Demo data on/off (same as Settings → Demo data)
  *   --ez demoTour true       4-ship promotional loop, about 6 seconds per ship
- *   --ez demoShot true --es tab ship|scanner|body   frozen promotional frame
+ *   --ez demoShot true --es tab ship|scanner|body|blueprints   frozen promotional frame
+ *   --es liveShot ship|contract|foot|game|menu|auth|mining|salvage|turret|ifcs|weapon|mission|data|activity|performance|head|scanner   with demoShot and tab ship or body
+ *   --es bpOpen "10-Series Greatsword" [--es bpOre Iron] [--es bpLocation first]   blueprint chain page
  *   --el demoSeed 91513144493902   optional deterministic tour seed
  *   --es theme auto|<id>     theme override (Settings → Theme)
  *   --es style flight|tactical|industrial|glass|manufacturer   interface style (Settings → Interface style)
- *   --es tab ship|scanner|body   open a tab (counts as a manual choice: AUTO pauses)
+ *   --es tab ship|scanner|body|blueprints   open a tab (counts as a manual choice: AUTO pauses)
  *   --es demoManufacturer DRAK --es demoShip "Cutlass Black"   ship of the demo telemetry
  *   --es caution prox|misl  hold either threat design for a screenshot
  *   --ez cautionEnabled true --ez cautionBlinking false   force warning settings for a still screenshot
@@ -62,6 +64,7 @@ class MainActivity : ComponentActivity() {
         val x = i?.extras ?: return
         val demoTour = x.getBoolean("demoTour", false)
         val demoShot = x.getBoolean("demoShot", false)
+        state.liveShot = if (demoShot) x.getString("liveShot") else null
         if (demoTour || demoShot) {
             state.configureDemo(
                 if (demoShot) DemoPlayback.SHOT else DemoPlayback.TOUR,
@@ -87,5 +90,11 @@ class MainActivity : ComponentActivity() {
         if (x.containsKey("helpImprove")) state.updateHelpImprove(x.getBoolean("helpImprove"))
         if (!demoTour && !demoShot) x.getString("tab")?.let { ui.tab = it }
         x.getString("overlay")?.let { ui.overlay = it }
+        // blueprint chain screenshots: --es bpOpen "<name>" [--es bpOre <ore>] [--es bpLocation first|<id>]
+        x.getString("libMode")?.takeIf { it in listOf("reference", "materials") }?.let {
+            LibraryShotRequest.current = LibraryShot(it, x.getString("refOre"), x.getString("refPlace"),
+                x.getString("material"), x.getBoolean("refByPlace", false), x.getString("refMethod") ?: BpIndex.ALL)
+        }
+        x.getString("bpOpen")?.let { BlueprintShotRequest.current = BlueprintShot(it, x.getString("bpOre"), x.getString("bpLocation")) }
     }
 }

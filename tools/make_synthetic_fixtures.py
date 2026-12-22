@@ -51,7 +51,27 @@ def main(*, check: bool = False) -> None:
   </actionmap>
 </ActionProfiles>
 """, check=check)
-    write("shared/protocol/telemetry.json", {"type": "telemetry", "telemetry": telemetry}, check=check)
+    telemetry_protocol = {**telemetry, "channel": {"channel": "LIVE", "version": "5.0.205.33738"}}
+    telemetry_protocol["frames"] = {**telemetry["frames"],
+        "header": {"game_time_unix_ms": 1795000000000},
+        "game": {"state": "IN_GAME", "menu_open": False, "game_mode": "SC_Default",
+                 "debug": {"fps": 59.8, "frame_time_ms": 16.7, "network": {"ping_ms": 42.0, "packet_loss_percent": 0.1},
+                           "shard_name": "Stanton Simulator"}},
+        "actor": {"state": {"operator_mode": "FLIGHT", "missions": [
+            {"contract_id": "demo", "title": "Delivery", "status": "tracked", "revision": 2,
+             "objectives_completed": 1, "objectives_total": 3, "ends_at_unix_ms": 1795002520000}]}}}
+    write("shared/protocol/telemetry.json", {"type": "telemetry", "telemetry": telemetry_protocol}, check=check)
+    write("shared/protocol/channels.json", {
+        "type": "channels",
+        "available": [
+            {"channel": "auto"},
+            {"channel": "LIVE", "version": "5.0.205.33738"},
+            {"channel": "PTU", "version": "5.0.202.46035"},
+            {"channel": "EPTU", "version": "5.0.203.46036"},
+        ],
+        "active": {"channel": "PTU", "version": "5.0.202.46035"},
+    }, check=check)
+    write("shared/protocol/set_channel.json", {"type": "set_channel", "channel": "PTU"}, check=check)
     write("shared/protocol/scan.json", {
         "type": "scan", "scan": {"value": 19200, "status": "exact", "headline": "multiple exact fits",
         "candidates": [
@@ -64,9 +84,16 @@ def main(*, check: bool = False) -> None:
     class SyntheticConfig(dict):
         pass
 
-    cfg = SyntheticConfig(control={"allow": False, "actionmaps": ""})
+    # The synthetic profile written above, never the player's own: the search would otherwise find a real
+    # LIVE install on the build PC (19.12: a real LIVE install made this sample "outdated" there).
+    cfg = SyntheticConfig(control={"allow": False,
+                                   "actionmaps": str(ROOT / "tests" / "fixtures" / "synthetic_actionmaps.xml")})
     sender = type("Sender", (), {"supports": lambda self, keys: True, "press": lambda self, keys: None})()
-    controls = Controller(cfg, sender, lambda: True).catalogue()
+    controller = Controller(cfg, sender, lambda: True)
+    live = ROOT / "tests" / "fixtures" / "live-5.0.205-actions.json"
+    controller.game_actions = {a["action_name"]: a["holdable"] for a in json.loads(live.read_text(encoding="utf-8"))}
+    controller.operator = lambda: "TURRET"  # include the seat controls for the turret demo
+    controls = controller.catalogue()
     controls["actionmaps"] = None
     write("shared/protocol/controls.json", controls, check=check)
     write("shared/protocol/command.json", {"type": "command", "action": "v_lights", "id": 7}, check=check)
@@ -76,7 +103,7 @@ def main(*, check: bool = False) -> None:
     }, check=check)
     write("shared/protocol/mode.json", {
         "type": "mode", "tab": "ship", "activity": None, "context": "ship",
-        "operator": None, "ship_class": "DRAK_Cutlass_Black_100000001",
+        "operator": "FLIGHT", "ship_class": "DRAK_Cutlass_Black_100000001",
         "route_edge": True, "time": 0.0,
     }, check=check)
 

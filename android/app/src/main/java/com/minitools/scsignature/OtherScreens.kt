@@ -26,6 +26,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.animation.Crossfade
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -47,10 +52,11 @@ import androidx.compose.ui.unit.sp
  * SCANNER: the signature, every exact integer fit, and recent readings.
  */
 @Composable
-fun ScannerScreen(state: AppState, now: Long) {
+fun ScannerScreen(state: AppState, now: Long, onMiningReference: (String) -> Unit) {
     val live: @Composable () -> Unit = {
         InstrumentSection(stringResource(R.string.tab_scanner)) {
-            ScanCard(state.scan, now)
+            ScanCard(state.scan, now, onMiningReference)
+            ActionGrid(state, ids = listOf("v_dec_scan_focus_level", "v_inc_scan_focus_level", "v_scanning_trigger_scan"))
         }
     }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -72,7 +78,7 @@ private fun mainName(s: ScanPayload): String {
 }
 
 @Composable
-fun ScanCard(s: ScanPayload?, now: Long) {
+fun ScanCard(s: ScanPayload?, now: Long, onMiningReference: (String) -> Unit = {}) {
     val t = LocalTheme.current
     val sz = LocalSizes.current
     val phone = sz.phone
@@ -95,6 +101,8 @@ fun ScanCard(s: ScanPayload?, now: Long) {
         QText(mainName(s).uppercase(), if (phone) 30.sp else 52.sp, if (s.status == "unknown") t.dim else t.text, FontWeight.Bold,
             tracking = 2f, maxLines = 2, align = TextAlign.Center)
         top?.detail?.takeIf { it.isNotEmpty() }?.let { QText(it, sz.m, t.dim, maxLines = 2, align = TextAlign.Center) }
+        if (top != null) QText(stringResource(R.string.bp_scan_link), sz.s, t.accent, FontWeight.Bold,
+            modifier = Modifier.clickable { onMiningReference(top.name) }.padding(vertical = 6.dp))
         s.candidates.drop(1).filter { it.name != top?.name }.take(3).forEach {
             QText(stringResource(R.string.or_candidate, "${it.name} ×${it.count} · ${scanCategoryLabel(it.category, it.categoryLabel)}"), sz.m, t.dim, maxLines = 2, align = TextAlign.Center)
         }
@@ -151,7 +159,7 @@ fun Warning(text: String) {
 
 /** On foot / EVA / downed / dead: the body, large. */
 @Composable
-fun BodyScreen(state: AppState) {
+fun BodyScreen(state: AppState, now: Long) {
     val t = LocalTheme.current
     val sz = LocalSizes.current
     val tel = state.telemetry
@@ -169,6 +177,8 @@ fun BodyScreen(state: AppState) {
             }
         }
     }
+    if (state.liveShot == "activity") ActivityPanel(state)
+    if (state.liveShot == "mission") MissionPanels(state, now)
     val role = when (ctx) {
         "eva" -> R.string.body_eva; "on_foot" -> R.string.body_on_foot; "dead" -> R.string.body_dead
         "downed" -> R.string.body_downed
@@ -179,20 +189,21 @@ fun BodyScreen(state: AppState) {
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopEnd) {
         if (landscape && maxWidth >= 680.dp) {
             Row(Modifier.widthIn(max = 1100.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(22.dp)) {
-                Column(Modifier.weight(1.65f)) { BodyStatusPanels(state, role) }
+                Column(Modifier.weight(1.65f)) { BodyStatusPanels(state, role, now) }
                 Column(Modifier.weight(1f)) { BodyEmotes(state) }
             }
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                BodyStatusPanels(state, role)
-                BodyEmotes(state)
+                if (state.liveShot == "head") BodyEmotes(state)
+                BodyStatusPanels(state, role, now)
+                if (state.liveShot != "head") BodyEmotes(state)
             }
         }
     }
 }
 
 @Composable
-private fun BodyStatusPanels(state: AppState, role: Int?) {
+private fun BodyStatusPanels(state: AppState, role: Int?, now: Long) {
     val t = LocalTheme.current
     val a = state.telemetry?.frames?.actor
     val v = a?.vitals
@@ -228,6 +239,8 @@ private fun BodyStatusPanels(state: AppState, role: Int?) {
             }
         }
     }
+    if (state.liveShot != "mission") MissionPanels(state, now)
+    if (state.liveShot != "activity") ActivityPanel(state)
     Spacer(Modifier.height(16.dp))
     val breathable = env?.breathableAtmosphere
     InstrumentSection(stringResource(R.string.environment_and_body)) {
@@ -258,6 +271,125 @@ private fun BodyStatusPanels(state: AppState, role: Int?) {
         if ((v?.intoxicationLevel ?: 0) > 0) Warning(stringResource(R.string.intoxication) + " · " + v?.intoxicationLevel)
         if (breathable == false) Warning(stringResource(R.string.helmet_on))
     }
+}
+
+private fun activityLabel(kind: String?) = when (kind) {
+    "shop" -> R.string.live_shop
+    "insurance" -> R.string.live_insurance
+    "delivery" -> R.string.live_delivery
+    "recovery" -> R.string.live_recovery
+    "medical" -> R.string.live_medical
+    "hangar" -> R.string.live_hangar
+    "death" -> R.string.live_death
+    "kill" -> R.string.live_kill
+    else -> null
+}
+
+@Composable
+private fun ActivityPanel(state: AppState) {
+    val items = state.telemetry?.frames?.activity.orEmpty()
+    if (!state.showActivity || items.isEmpty()) return
+    InstrumentSection(stringResource(R.string.live_activity)) {
+        items.take(20).forEach { event ->
+            activityLabel(event.kind)?.let {
+                QText(listOfNotNull(event.time, stringResource(it), event.detail?.takeIf(String::isNotBlank))
+                    .joinToString(" · "), 13.sp)
+            }
+        }
+    }
+}
+
+internal val LocalMissionBlueprint = androidx.compose.runtime.compositionLocalOf<(String) -> Unit> { {} }
+
+@Composable
+internal fun MissionPanels(state: AppState, now: Long) {
+    val t = LocalTheme.current
+    val telemetry = state.telemetry ?: return
+    val state5 = telemetry.frames?.actor?.state
+    val tracked = state5?.trackedContract
+    val missions = state5?.missions ?: listOfNotNull(tracked?.details?.copy(status = "tracked", revision = tracked.revision))
+    val clock = telemetry.gameTime(now, state.receivedTelemetryMs)
+    missions.forEach { contract ->
+        if (contract.title.isNullOrBlank() && contract.currentObjective?.text.isNullOrBlank() && contract.giverName.isNullOrBlank()) return@forEach
+        androidx.compose.runtime.key(contract.contractId) { MissionRow(contract, clock) }
+    }
+    val location = state5?.location
+    val names = location?.hierarchy.orEmpty().mapNotNull { it.displayName?.takeIf(String::isNotBlank) }
+    val jurisdiction = location?.jurisdiction?.displayName?.takeIf(String::isNotBlank)
+    // armistice_zone is a plain bool: LIVE 5.0.205 sent false in New Babbage (19.12), so "false" is not proof of
+    // "no armistice". Only a true value is shown.
+    if (location?.logArmistice == true || location?.monitored != null || location?.privateProperty != null || names.isNotEmpty() || jurisdiction != null || location?.armisticeZone == true || (state5?.crimeStat ?: 0) > 0) {
+        Spacer(Modifier.height(16.dp))
+        InstrumentSection(stringResource(R.string.location)) {
+            if (names.isNotEmpty()) QText(names.takeLast(3).joinToString(" · "), 14.sp, t.text, maxLines = 2)
+            jurisdiction?.let { QRow(stringResource(R.string.jurisdiction), it, size = 12.sp) }
+            location?.monitored?.let { QRow(stringResource(R.string.live_monitored), yesNo(it)) }
+            location?.privateProperty?.let { QRow(stringResource(R.string.live_property), yesNo(it)) }
+            location?.armisticeZone?.takeIf { it || location.logArmistice == true }?.let { armistice ->
+                Row(Modifier.background(t.hudPanelRaised).padding(horizontal = 7.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    GlyphIcon(Glyph.Octagon, if (armistice) t.accent else t.dim, 14.dp)
+                    QText(stringResource(if (armistice) R.string.armistice_zone else R.string.no_armistice), 12.sp, t.text, FontWeight.SemiBold)
+                }
+            }
+            state5?.crimeStat?.takeIf { it > 0 }?.let { crime ->
+                Row(Modifier.background(t.caution.copy(alpha = .16f)).padding(horizontal = 7.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    GlyphIcon(Glyph.Octagon, t.caution, 14.dp)
+                    QText(stringResource(R.string.crime_stat, crime), 12.sp, t.caution, FontWeight.SemiBold)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MissionRow(d: ContractDetails, now: Long) {
+    val t = LocalTheme.current
+    val open = LocalMissionBlueprint.current
+    val status = when (d.status) {
+        "active" -> R.string.live_active
+        "done" -> R.string.live_done
+        "failed" -> R.string.mission_failed
+        "abandoned" -> R.string.live_abandoned
+        else -> R.string.live_tracked
+    }
+    Spacer(Modifier.height(12.dp))
+    InstrumentSection(stringResource(R.string.live_mission), stringResource(status)) {
+        d.title?.let { QText(it, 15.sp, t.text, FontWeight.SemiBold) }
+        d.giverName?.takeIf(String::isNotBlank)?.let { QRow(stringResource(R.string.giver), it, size = 13.sp) }
+        d.currentObjective?.text?.takeIf(String::isNotBlank)?.let { text ->
+            Crossfade(Triple(text, d.revision, d.objectiveState), animationSpec = tween(220), label = "objective") {
+                QText(it.first, 17.sp, t.text, FontWeight.SemiBold)
+            }
+        }
+        d.objectivesTotal?.takeIf { it > 0 }?.let { total ->
+            val done = d.objectivesCompleted ?: 0
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Box(Modifier.weight(1f).height(5.dp).background(t.line)) {
+                    Box(Modifier.fillMaxWidth((done.toFloat() / total).coerceIn(0f, 1f)).height(5.dp).background(t.accent))
+                }
+                QText("$done/$total", 13.sp)
+            }
+        }
+        d.endsAtUnixMs?.takeIf { it > 0 }?.let { end ->
+            if (end <= now) Warning(stringResource(R.string.live_overdue))
+            else QRow(stringResource(R.string.time_left), timeLeft(end, now), size = 14.sp)
+        }
+        d.result?.let { QText(it, 13.sp) }
+        d.reputation?.let { QRow(stringResource(R.string.live_rep), it, size = 13.sp) }
+        val facts = listOfNotNull(d.reward?.let { "$it aUEC" }, d.missionType, d.systems?.joinToString(" · "))
+        if (facts.any(String::isNotBlank)) QText(facts.filter(String::isNotBlank).joinToString(" · "), 14.sp)
+        d.blueprints.orEmpty().forEach { bp ->
+            bp.id?.let { id -> TextButtonQ(bp.name ?: id, { open(id) }) }
+        }
+    }
+}
+
+internal fun timeLeft(endUnixMs: Long, now: Long): String {
+    val seconds = (endUnixMs - now).coerceAtLeast(0) / 1000
+    return if (seconds >= 3600) "%d:%02d:%02d".format(seconds / 3600, seconds / 60 % 60, seconds % 60)
+    else "%d:%02d".format(seconds / 60, seconds % 60)
 }
 
 @Composable
@@ -336,6 +468,14 @@ private fun PulseReadout(pulse: BodyMetricSpec) {
 private fun BodyEmotes(state: AppState) {
     val t = LocalTheme.current
     val catalog = state.controls
+    if (catalog?.groups?.any { it.name == "Player" && it.buttons.isNotEmpty() } == true) {
+        InstrumentSection(stringResource(R.string.live_player)) { ActionGrid(state, group = "Player") }
+    }
+    if (catalog?.groups?.any { it.name == "Head tracking & VR" && it.buttons.isNotEmpty() } == true) {
+        var expanded by rememberSaveable { mutableStateOf(state.liveShot == "head") }
+        FoldButton(stringResource(R.string.live_head), expanded) { expanded = !expanded }
+        if (expanded) ActionGrid(state, group = "Head tracking & VR")
+    }
     val buttons = catalog?.groups?.firstOrNull { it.name == "Emotes" }?.buttons.orEmpty()
     InstrumentSection(stringResource(R.string.control_group_emotes)) {
         if (buttons.isEmpty()) QText(stringResource(if (catalog == null) R.string.waiting_key_list else R.string.body_no_emotes), 13.sp, t.dim)
@@ -349,13 +489,13 @@ private fun BodyEmotes(state: AppState) {
                     Box(Modifier.width(2.dp).height(16.dp).background(if (enabled) t.accent else t.line))
                     Column {
                         QText(controlButtonLabel(b), 14.sp, if (enabled) t.text else t.dim)
-                        if (b.bound) QText(b.binding, 11.sp, t.dim)
+                        if (b.bound && b.source != "game") QText(b.binding, 11.sp, t.dim)
                     }
                 }
             }
         }
         if (buttons.any { !it.bound }) QText(stringResource(R.string.body_unbound_hint), 12.sp, t.dim)
-        ControlStatus(state, buttons.map { it.action })
+        ControlStatus(state)
     }
 }
 
@@ -534,7 +674,7 @@ fun ControlsScreen(state: AppState) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         QText(stringResource(R.string.controls_intro), sz.m, t.dim)
     }
-    ControlStatus(state, null)
+    ControlStatus(state)
     if (cat == null) {
         QText(stringResource(R.string.waiting_key_list), sz.l, t.dim)
         return
@@ -556,7 +696,8 @@ fun ControlsScreen(state: AppState) {
             if (g.name == "Emotes" && g.buttons.none { it.bound }) {
                 QText(stringResource(R.string.control_emotes_bind_hint), sz.s, t.dim)
             }
-            SimpleGrid(g.buttons, cols, hSpacing = 10.dp, vSpacing = 10.dp) { b ->
+            SimpleGrid(g.buttons.filterNot { it.action == "v_ifcs_core_toggle" || it.action.startsWith("v_transform_") ||
+                it.action.startsWith("v_enter_remote_turret_") || it.holdable == true }, cols, hSpacing = 10.dp, vSpacing = 10.dp) { b ->
                 QControl(state, b, cat.allowed, controlHint(state, b.hint))
             }
         }

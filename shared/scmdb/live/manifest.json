@@ -1,0 +1,34 @@
+{
+  "channel": "live",
+  "exportedOn": "2026-12-19",
+  "files": {
+    "blueprints.json": {
+      "sha256": "bdea4e002bf0bdb84c6480b9d3f3de1e348af7912fddaa6cf4ec73ac80d608e7"
+    },
+    "contracts.json": {
+      "sha256": "5cb218ca3dececfdc0f3de6769bb9bb66bc201a08f34af9fa2272d73ec60b8f2"
+    },
+    "equipment.json": {
+      "sha256": "7bce4eebcfca864d969db3646dd0dfc9e8c89f777af33b3a92071098d6866e67"
+    },
+    "mining.json": {
+      "sha256": "bb0a89a5bccb566ba082de1c5e71130a8c75b4d883caf1224bc144cdf63db069"
+    },
+    "mining_solver_vectors.json": {
+      "sha256": "e3c88015554041edfa3196f585389343521dbe96cf18cac84f789b618c387ea6"
+    },
+    "salvage.json": {
+      "sha256": "b698be205f3c469ca9b58dfbe386a7184c76025ee589a6f9bac5cb549548cb04"
+    },
+    "signatures.json": {
+      "sha256": "470cdd4916b19d597a40e92c17a50ac976b779e94b1ea3da4e0630f004a829f6"
+    }
+  },
+  "gameVersion": "5.0.0-live.13468618",
+  "mirrorCommit": "6b826f33e36c65ed7a3f1a2cc22d4e8ae176b97b",
+  "schema": 1,
+  "source": "SCMDB",
+  "sourceUrl": "https://github.com/KrovaxCode/SCMDB_DATA",
+  "upstreamGeneratedAt": "2026-12-19T08:44:27Z",
+  "website": "https://scmdb.net/"
+}

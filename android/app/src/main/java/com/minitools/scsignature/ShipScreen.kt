@@ -6,6 +6,11 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.ui.input.pointer.PointerType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -54,10 +59,12 @@ import kotlin.math.floor
 
 /** "Ship" (and its vehicle / turret variants): every field of the telemetry stream, V3 quiet layout. */
 @Composable
-fun ShipScreen(state: AppState, now: Long) {
+fun ShipScreen(state: AppState, now: Long, initialPage: String) {
     val t = LocalTheme.current
     val sz = LocalSizes.current
     val tel = state.telemetry
+    if (tel?.status == "unauthenticated") return
+    if (tel?.frames?.game?.phase in listOf("LOADING", "MENU") && tel?.vehicle == null) return
     if (tel == null || (tel.frames?.vehicle == null && tel.frames?.actor == null)) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             QText(stringResource(R.string.no_telemetry), sz.l, t.text, FontWeight.Bold)
@@ -71,32 +78,62 @@ fun ShipScreen(state: AppState, now: Long) {
     }
     val v = tel.vehicle
     val stale = v != null && tel.isStale("vehicle")
-    var view by rememberSaveable { mutableStateOf("overview") }
+    var view by rememberSaveable { mutableStateOf(initialPage) }
     AlertLine(v?.annunciators)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         ShipViewTabs(view) { view = it }
         if (stale) Warning(stringResource(R.string.vehicle_data_old, Fmt.num(tel.age?.get("vehicle"))))
     }
+    val operator = tel.frames?.actor?.state?.operatorMode
+    val role = when (operator) {
+        "MINING" -> R.string.live_mining
+        "SALVAGE" -> R.string.live_salvage
+        "REFUEL" -> R.string.live_refuel
+        "TURRET" -> R.string.live_turret
+        "MISSILE" -> R.string.live_missile
+        "COMBAT" -> R.string.live_combat
+        "QUANTUM_NAVIGATION" -> R.string.live_quantum
+        else -> null
+    }
+    if (role != null) QRow(stringResource(R.string.live_operator), stringResource(role).uppercase(), size = 13.sp)
+    if (view == "overview" && operator in listOf("MINING", "SALVAGE")) {
+        ActionGrid(state, group = if (operator == "MINING") "Mining" else "Salvage")
+        LastScanSummary(state, now)
+    }
+    if (view == "overview" && operator == "REFUEL") InstrumentSection { FuelReserves(v?.flight?.instruments) }
     when (view) {
         "overview" -> AnimatedContent(
             targetState = v,
             transitionSpec = { fadeIn(tween(450)) togetherWith fadeOut(tween(450)) },
             contentKey = { it?.displayName ?: it?.name },
             label = "demo ship transition",
-        ) { vehicle -> ShipOverview(state, vehicle) }
+        ) { vehicle -> ShipOverview(state, vehicle, operator == "REFUEL") }
         "systems" -> ShipColumns({
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { PowerBus(v); Configuration(v, tel) }
-        }) {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { LampStairs(v?.annunciators); Ifcs(v) }
-        }
-        "weapons" -> ShipColumns({ WeaponsBlock(tel.frames?.weapons) }) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PowerBus(v)
+                Configuration(v, tel)
+                ActionGrid(state, ids = listOf("v_lock_all_ports", "v_unlock_all_ports"))
+            }
+        }) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { Ifcs(state, v); LampStairs(v?.annunciators) }
+        }
+        "weapons" -> ShipColumns({
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (operator == "TURRET" && state.controls?.groups?.any { it.name == "Seat" && it.buttons.isNotEmpty() } == true) {
+                    InstrumentSection(stringResource(R.string.live_seat)) { ActionGrid(state, group = "Seat") }
+                }
+                ActionGrid(state, ids = listOf("v_target_hail"))
+                WeaponsBlock(tel.frames?.weapons)
+            }
+        }) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                WeaponSettings(state, tel.frames?.weapons)
                 Countermeasures(tel.frames?.weapons)
-                WeaponSettings(tel.frames?.weapons)
                 LastScan(state, now)
             }
         }
         "records" -> {
+            MissionPanels(state, now)
             PilotStrip(tel.frames?.actor)
             ShipColumns({ Feedback(tel) }) { Events(tel.events) }
         }
@@ -116,7 +153,7 @@ private fun ShipColumns(first: @Composable () -> Unit, second: @Composable () ->
 }
 
 @Composable
-private fun ShipOverview(state: AppState, v: VehicleState?) {
+private fun ShipOverview(state: AppState, v: VehicleState?, refueling: Boolean) {
     val weapons = state.telemetry?.frames?.weapons
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -125,7 +162,7 @@ private fun ShipOverview(state: AppState, v: VehicleState?) {
             if (maxWidth >= 960.dp) {
                 Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                     Column(Modifier.weight(.30f)) { PipConsole(state, v) }
-                    Column(Modifier.weight(.44f)) { FlightReadout(v) }
+                    Column(Modifier.weight(.44f)) { FlightReadout(state, v, refueling) }
                     Column(Modifier.weight(.26f), verticalArrangement = Arrangement.spacedBy(gap)) {
                         CounterReadout(weapons)
                         VehicleReadout(state, v)
@@ -133,7 +170,7 @@ private fun ShipOverview(state: AppState, v: VehicleState?) {
                 }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(gap)) {
-                    FlightReadout(v)
+                    FlightReadout(state, v, refueling)
                     if (sideBySide) {
                         Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                             Column(Modifier.weight(1f)) { PipConsole(state, v) }
@@ -148,6 +185,33 @@ private fun ShipOverview(state: AppState, v: VehicleState?) {
             }
         }
         FlightCommandStrip(state, v)
+        if (state.controls?.groups?.any { it.name == "Docking" && it.buttons.isNotEmpty() } == true) {
+            InstrumentSection(stringResource(R.string.live_docking)) { ActionGrid(state, group = "Docking") }
+        }
+        val transforms = listOf("v_transform_deploy", "v_transform_retract")
+        if (state.controls?.groups?.any { g -> g.buttons.any { it.action in transforms } } == true) {
+            var more by rememberSaveable(v?.className) { mutableStateOf(false) }
+            val known = state.telemetry?.frames?.transformKnown == true
+            if (!known) FoldButton(stringResource(R.string.live_more), more) { more = !more }
+            if (known || more) ActionGrid(state, ids = transforms)
+        }
+        ModeCommands(state)
+    }
+}
+
+@Composable
+private fun ModeCommands(state: AppState) {
+    val cat = state.controls ?: return
+    val buttons = cat.groups.flatMap { it.buttons }.associateBy { it.action }
+    val modes = listOf("v_set_flight_mode", "v_set_guns_mode", "v_set_scan_mode", "v_set_mining_mode",
+        "v_set_salvage_mode", "v_set_refuel_mode", "v_set_quantum_mode", "v_master_mode_set_nav", "v_master_mode_set_scm")
+        .mapNotNull { buttons[it] }.filter { it.source == "game" }
+    if (modes.isEmpty()) return
+    InstrumentSection(stringResource(R.string.live_operator)) {
+        SimpleGrid(modes, if (LocalSizes.current.phone) 3 else 5, 6.dp, 6.dp) { b ->
+            val label = controlButtonLabel(b)
+            PipKey(state, b, cat.allowed, label, label, Modifier.fillMaxWidth())
+        }
     }
 }
 
@@ -178,13 +242,18 @@ private fun FlightCommandStrip(state: AppState, v: VehicleState?) {
                 QText(gear, 11.sp, if (gearDown) t.accent else t.text, FontWeight.SemiBold)
             }
         }
-        ConfigurationIndicator(true, "VTOL", deployment(v?.flight?.state?.vtol),
-            v?.flight?.state?.vtol == "DEPLOYED", Modifier.weight(1f))
+        // owner 01.12: VTOL is a button too (v_vtol_toggle), in any state — not only an indicator
+        val vtolAction = cockpitAction(controls, "v_vtol_toggle", state::send)
+        val vtolStatus = deployment(v?.flight?.state?.vtol)
+        ConfigurationIndicator(true, "VTOL", vtolStatus,
+            v?.flight?.state?.vtol == "DEPLOYED", Modifier.weight(1f)
+                .semantics { contentDescription = "VTOL · $vtolStatus" }
+                .clickable(enabled = vtolAction != null, role = androidx.compose.ui.semantics.Role.Button) { vtolAction?.invoke() })
     }
 }
 
 @Composable
-private fun FlightReadout(v: VehicleState?) {
+private fun FlightReadout(state: AppState, v: VehicleState?, refueling: Boolean) {
     val t = LocalTheme.current
     val ins = v?.flight?.instruments
     InstrumentSection {
@@ -198,6 +267,7 @@ private fun FlightReadout(v: VehicleState?) {
                     QText(stringResource(R.string.flight_speed_unit), 13.sp, t.dim, modifier = Modifier.padding(bottom = 7.dp))
                 }
                 HeadingTape(ins?.heading, compact = true)
+                MasterModeBadge(v?.masterMode)
             }
             val ink = if (boost?.critical == true) t.alert else t.accent
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -212,6 +282,39 @@ private fun FlightReadout(v: VehicleState?) {
                 QText(Fmt.fuel(boost?.reserves), 12.sp, ink)
             }
         }
+        ActionGrid(state, ids = listOf("v_ifcs_speed_limiter_down", "v_ifcs_speed_limiter_up"))
+        ShieldSectors(v)
+        v?.shields?.level?.let { ReserveLine(stringResource(R.string.control_shields), Fmt.fuel(it), it) }
+        v?.health?.let { ReserveLine(stringResource(R.string.ship_hull), Fmt.fuel(it), it) }
+        v?.quantumTravel?.takeIf { quantumStateIsVisible(it.phase) }?.let { q ->
+            QRow(stringResource(R.string.quantum_travel), quantumStateLabel(q.phase), size = 12.sp)
+            ReserveLine(stringResource(R.string.quantum_spool), Fmt.fuel(q.spoolRatio), q.spoolRatio)
+            ReserveLine(stringResource(R.string.quantum_calibration), Fmt.fuel(q.calibrationRatio), q.calibrationRatio)
+            q.destination?.displayName?.let { QRow(stringResource(R.string.quantum_destination), it, size = 12.sp) }
+            q.etaSeconds?.let { QRow(stringResource(R.string.quantum_eta), quantumETA(it), size = 12.sp) }
+            q.remainingDistanceM?.let { QRow(stringResource(R.string.quantum_distance), quantumDistance(it), size = 12.sp) }
+            // Owner 19.12: the jump itself, one tap = one game action; shown only when the game offers it.
+            state.controls?.let { cat ->
+                cat.groups.flatMap { it.buttons }.firstOrNull { it.action == "v_toggle_qdrive_engagement" && it.source == "game" }?.let { b ->
+                    val label = stringResource(R.string.control_quantum_jump)
+                    PipKey(state, b, cat.allowed, label, label, Modifier.fillMaxWidth())
+                }
+            }
+        }
+        state.telemetry?.frames?.logQuantum?.let { log ->
+            if (v?.quantumTravel?.destination?.displayName.isNullOrEmpty()) {
+                log.target?.let { QRow(stringResource(R.string.quantum_destination), it) }
+                if (log.fuelRequested == true) QRow(stringResource(R.string.live_fuel), "✓")
+            }
+            val phase = when (log.phase) {
+                "arrived" -> R.string.live_arrived
+                "cancelled" -> R.string.live_cancelled
+                "spooling" -> R.string.live_spooling
+                "calibrating" -> R.string.live_calibrating
+                else -> null
+            }
+            if (phase != null) QRow(stringResource(R.string.quantum_travel), stringResource(phase))
+        }
         val g = ins?.gMeter
         val gSafe = Setting.word(Setting.lookup(v?.flight?.settings, "ifcsGSafe"))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
@@ -225,38 +328,95 @@ private fun FlightReadout(v: VehicleState?) {
                 QText("G-safe · " + stateWord(gSafe.first), 12.sp, if (gSafe.second) t.dim else t.accent)
             }
         }
-        val q = ins?.quantumFuel?.takeIf { it != 0.0 }
-        ReserveLine(stringResource(R.string.h_fuel), Fmt.fuel(ins?.hydrogenFuel), Fmt.fuelFraction(ins?.hydrogenFuel))
-        ReserveLine(stringResource(R.string.q_fuel), Fmt.fuel(q), Fmt.fuelFraction(q))
-        v?.shieldSectors?.takeIf { it.isNotEmpty() }?.let { ShieldSectors(it) }
+        ActionGrid(state, ids = listOf("v_ifcs_reset_gmeter_max"))
+        if (!refueling) FuelReserves(ins)
     }
 }
 
-/** Four faces are shown only when telemetry provides them (currently the synthetic capture tour). */
 @Composable
-private fun ShieldSectors(sectors: Map<String, Double>) {
+private fun FuelReserves(ins: Instruments?) {
+    val q = ins?.quantumFuel
+    ReserveLine(stringResource(R.string.h_fuel), Fmt.fuel(ins?.hydrogenFuel), Fmt.fuelFraction(ins?.hydrogenFuel))
+    ReserveLine(stringResource(R.string.q_fuel), Fmt.fuel(q), Fmt.fuelFraction(q))
+}
+
+@Composable
+private fun MasterModeBadge(master: MasterMode?) {
     val t = LocalTheme.current
-    val labels = listOf(
-        "fore" to R.string.shield_fore,
-        "starboard" to R.string.shield_starboard,
-        "aft" to R.string.shield_aft,
-        "port" to R.string.shield_port,
-    )
+    if (master?.mode == null || master.mode == "UNSPECIFIED") return
+    val glyph = when (master.mode?.uppercase()) {
+        "NAV", "NAVIGATION" -> Glyph.Pin
+        "SCM" -> Glyph.Triangle
+        else -> Glyph.Lock
+    }
+    Row(
+        Modifier.background(t.hudPanelRaised).border(1.dp, t.line).padding(horizontal = 6.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        GlyphIcon(glyph, t.text, 13.dp)
+        QText(
+            masterModeLabel(master.mode) + if (master.spooled == true) " · ${stringResource(R.string.ship_spooled)}" else "",
+            12.sp, t.text, FontWeight.SemiBold, tracking = 1f, maxLines = 1,
+        )
+    }
+}
+
+private fun quantumStateIsVisible(state: String?): Boolean = state?.uppercase() in setOf("ALIGNING", "SPOOLING", "TRAVELING", "COOLDOWN", "IDLE")
+
+private fun quantumETA(seconds: Double?): String {
+    if (seconds == null || !seconds.isFinite() || seconds < 0) return "—"
+    val whole = seconds.toInt()
+    return if (whole >= 3_600) "%d:%02d:%02d".format(whole / 3_600, (whole % 3_600) / 60, whole % 60)
+    else "%d:%02d".format(whole / 60, whole % 60)
+}
+
+private fun quantumDistance(meters: Double?): String {
+    if (meters == null || !meters.isFinite() || meters < 0) return "—"
+    return when {
+        meters >= 1_000_000_000 -> Fmt.num(meters / 1_000_000_000, 1) + " Gm"
+        meters >= 1_000_000 -> Fmt.num(meters / 1_000_000, 1) + " Mm"
+        else -> Fmt.num(meters / 1_000, 1) + " km"
+    }
+}
+
+private fun masterModeLabel(mode: String?): String = when (mode?.uppercase()) {
+    "NAV", "NAVIGATION" -> "NAV"
+    "SCM" -> "SCM"
+    "STEALTH" -> "STEALTH"
+    else -> Fmt.words(mode).uppercase()
+}
+
+@Composable
+private fun quantumStateLabel(state: String?): String = when (state?.uppercase()) {
+    "SPOOLING" -> stringResource(R.string.live_spooling)
+    "ALIGNING" -> stringResource(R.string.quantum_state_aligning)
+    "TRAVELING" -> stringResource(R.string.quantum_state_traveling)
+    "COOLDOWN" -> stringResource(R.string.quantum_state_cooldown)
+    "IDLE" -> stringResource(R.string.quantum_state_idle)
+    else -> Fmt.words(state).uppercase()
+}
+
+/** Only the four-face layout has cockpit labels. Preserve other arrays in wire order. */
+@Composable
+private fun ShieldSectors(vehicle: VehicleState?) {
+    val t = LocalTheme.current
+    val keys = listOf("fore", "starboard", "aft", "port")
+    val labels = listOf(R.string.shield_fore, R.string.shield_starboard, R.string.shield_aft, R.string.shield_port)
+    val faces = vehicle?.shields?.faces.orEmpty()
+    val rows: List<Pair<Int?, Double>> = if (faces.isNotEmpty()) {
+        faces.mapIndexed { i, value -> labels.getOrNull(i)?.takeIf { faces.size == 4 } to value }
+    } else keys.mapIndexedNotNull { i, key -> vehicle?.shieldSectors?.get(key)?.let { labels[i] to it } }
+    if (rows.isEmpty()) return
     QText(stringResource(R.string.shield_sectors).uppercase(), 11.sp, t.dim, FontWeight.SemiBold, tracking = 1.4f)
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        labels.forEach { (key, label) ->
-            val value = sectors[key]
-            val colour = when {
-                value == null -> t.dim
-                value < .55 -> t.caution
-                else -> t.accent
-            }
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                QText(stringResource(label), 10.sp, t.dim, maxLines = 1)
-                QSegBar(value, segments = 6, height = 5.dp, color = colour)
-                QText(value?.let { "${(it * 100).toInt()}%" } ?: "—", 11.sp, colour, FontWeight.SemiBold)
-            }
+    SimpleGrid(rows.withIndex().toList(), minOf(rows.size, 4), 8.dp, 6.dp) { (index, pair) ->
+        val (label, value) = pair
+        val colour = if (value < .55) t.caution else t.accent
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            QText(label?.let { stringResource(it) } ?: (index + 1).toString(), 10.sp, t.dim, maxLines = 1)
+            QSegBar(value, segments = 6, height = 5.dp, color = colour)
+            QText(Fmt.fuel(value), 11.sp, colour, FontWeight.SemiBold)
         }
     }
 }
@@ -326,7 +486,29 @@ private fun PipConsole(state: AppState, v: VehicleState?) {
         else if (allowed && shownActions.any { buttons[it]?.bound != true }) {
             QText(stringResource(R.string.flight_unbound_hint), 12.sp, t.dim)
         }
-        ControlStatus(state, shownActions)
+        ControlStatus(state)
+    }
+}
+
+@Composable
+internal fun FoldButton(title: String, expanded: Boolean, change: () -> Unit) {
+    QText((if (expanded) "▾ " else "▸ ") + title, 15.sp, LocalTheme.current.accent,
+        modifier = Modifier.fillMaxWidth().clickable(onClick = change).padding(14.dp))
+}
+
+@Composable
+internal fun ActionGrid(state: AppState, group: String? = null, ids: List<String> = emptyList()) {
+    val cat = state.controls ?: return
+    val choices = cat.groups.filter { group == null || it.name == group }.flatMap { it.buttons }
+        .filter { it.source == "game" && (group != null || it.action in ids) }
+    if (choices.isEmpty()) return
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val columns = (maxWidth / 122.dp).toInt().coerceIn(1, minOf(5, choices.size))
+        SimpleGrid(choices, columns, 6.dp, 6.dp) { b ->
+            val label = controlButtonLabel(b)
+            PipKey(state, b, cat.allowed, label, label, Modifier.fillMaxWidth(),
+                if (b.holdable == true) stringResource(R.string.cmd_hold) else null)
+        }
     }
 }
 
@@ -335,10 +517,27 @@ private fun PipKey(state: AppState, button: ControlButton?, allowed: Boolean, la
                    description: String, modifier: Modifier, status: String? = null) {
     val t = LocalTheme.current
     val enabled = allowed && button?.bound == true
+    val gesture = if (enabled && button.holdable == true && button.action in durationActions) {
+        Modifier.pointerInput(button.action) {
+            awaitEachGesture {
+                val down = awaitFirstDown()
+                if (down.type != PointerType.Touch) return@awaitEachGesture
+                down.consume()
+                val up = waitForUpOrCancellation() ?: return@awaitEachGesture
+                if (down.id == up.id) {
+                    up.consume()
+                    val duration = up.uptimeMillis - down.uptimeMillis
+                    state.send(button.action, if (duration < 250) 0 else duration)
+                }
+            }
+        }
+    } else Modifier.clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button) {
+        button?.let { state.send(it.action) }
+    }
     Box(modifier.heightIn(min = 48.dp).background(t.hudPanelRaised)
         .drawBehind { drawControlOutline(t, enabled, radius = 0.dp) }
         .semantics { contentDescription = description }
-        .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button) { button?.let { state.send(it.action) } }
+        .then(gesture)
         .padding(horizontal = 4.dp, vertical = 2.dp), contentAlignment = Alignment.Center) {
         val ink = if (enabled) t.text else t.dim
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -412,6 +611,12 @@ private fun LandingGearIcon(state: String?) {
 private fun VehicleReadout(state: AppState, v: VehicleState?) {
     InstrumentSection(stringResource(R.string.configuration)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val night = state.controls?.groups?.flatMap { it.buttons }?.firstOrNull { it.action == "v_light_amplification_toggle" }
+            if (night != null) {
+                val word = stateWord(Setting.word(Setting.lookup(v?.flight?.settings, "flightLightAmplification")).first)
+                val title = controlButtonLabel(night)
+                PipKey(state, night, state.controls?.allowed == true, title, "$title · $word", Modifier.weight(1f), word)
+            }
             val lights = stringResource(R.string.lights)
             val status = v?.lightsEnabled?.let { onOff(it) } ?: "—"
             val lightsAction = cockpitAction(state.controls, "v_lights", state::send)
@@ -592,23 +797,63 @@ private fun PowerBus(v: VehicleState?) {
 
 private val ifcsItems = listOf(
     "ifcsCoupled" to R.string.ifcs_coupled, "ifcsEsp" to R.string.ifcs_esp, "ifcsGravityCompensation" to R.string.ifcs_grav_comp,
-    "ifcsGSafe" to R.string.ifcs_gsafe, "ifcsCruiseMode" to R.string.ifcs_cruise, "ifcsSpacebreakEnablesBoost" to R.string.ifcs_brake_boost,
+    "ifcsGSafe" to R.string.ifcs_gsafe, "ifcsSpacebreakEnablesBoost" to R.string.ifcs_brake_boost,
     "ifcsSpeedLimiter" to R.string.ifcs_speed_limit, "ifcsProximityAssist" to R.string.ifcs_prox_assist,
     "ifcsProximityAssistLanding" to R.string.ifcs_prox_land, "ifcsStability" to R.string.ifcs_stability, "ifcsCore" to R.string.ifcs_core,
     "ifcsWindCompensation" to R.string.ifcs_wind_comp, "ifcsCommandBehaviour" to R.string.ifcs_cmd_behaviour,
     "ifcsGSafeDisabledByBoost" to R.string.ifcs_gsafe_boost, "advancedHudEnabledScm" to R.string.ifcs_hud_adv_scm,
     "advancedHudEnabledNav" to R.string.ifcs_hud_adv_nav, "advancedHudLabels" to R.string.ifcs_hud_labels,
-    "coursePrediction" to R.string.ifcs_course_pred, "flightLightAmplification" to R.string.ifcs_light_amp,
+    "coursePrediction" to R.string.ifcs_course_pred,
 )
 
 @Composable
-private fun Ifcs(v: VehicleState?) {
+private fun SettingControl(state: AppState, key: String, title: String, word: String, off: Boolean) {
+    val mode = state.telemetry?.vehicle?.masterMode?.mode
+    val action = when (key) {
+        "advancedHudEnabledNav" -> if (mode == "NAVIGATION") "v_flight_advanced_hud_toggle" else null
+        "advancedHudEnabledScm" -> if (mode == "SCM") "v_flight_advanced_hud_toggle" else null
+        "ifcsCoupled" -> "v_ifcs_vector_decoupling_toggle"
+        "ifcsEsp" -> "v_ifcs_toggle_esp"
+        "ifcsSpeedLimiter" -> "v_ifcs_speed_limiter_toggle"
+        "gimbalsLocked" -> "v_weapon_gimbals_state_toggle"
+        "ifcsGravityCompensation" -> "v_ifcs_gravity_compensation_toggle"
+        "ifcsGSafe" -> "v_ifcs_toggle_gforce_safety"
+        "ifcsProximityAssist" -> "v_ifcs_proximity_assist_toggle"
+        "ifcsStability" -> "v_ifcs_stability_toggle"
+        "ifcsCore" -> "v_ifcs_core_toggle"
+        "ifcsWindCompensation" -> "v_ifcs_wind_compensation_toggle"
+        "ifcsCommandBehaviour" -> "v_ifcs_command_toggle"
+        "precisionLines" -> "v_weapon_pip_prec_line_toggle"
+        "staggeredFire" -> "v_weapon_staggered_fire_toggle"
+        "useLagPips" -> "v_weapon_pip_toggle_lead_lag"
+        "useSinglePips" -> "v_weapon_pip_combination_type_toggle"
+        "useFadingPips" -> "v_weapon_pip_fade_toggle"
+        "magnifiedUi" -> "v_weapon_ui_scale_toggle"
+        else -> null
+    }
+    val cat = state.controls
+    val button = cat?.takeIf { state.supportsV4 }?.groups?.flatMap { it.buttons }?.firstOrNull { it.action == action }
+    if (button == null) {
+        QRow(title, word, off = off, size = 14.sp)
+    } else if (key == "ifcsCore") {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            HoldToConfirmPowerButton(cat.allowed && button.bound, "$title · $word", !off) { state.send(button.action) }
+            Column { QText(title, 13.sp); QText(word, 12.sp) }
+        }
+    } else {
+        PipKey(state, button, cat.allowed, title, "$title · $word", Modifier.fillMaxWidth(), word)
+    }
+}
+
+@Composable
+private fun Ifcs(state: AppState, v: VehicleState?) {
     val s = v?.flight?.settings
     QSection("IFCS · HUD") {
         SimpleGrid(ifcsItems, 2, hSpacing = 22.dp, vSpacing = 7.dp) { (k, label) ->
             val (word, off) = Setting.word(Setting.lookup(s, k))
-            QRow(stringResource(label), stateWord(word), off = off, size = if (LocalSizes.current.phone) LocalSizes.current.m else 15.sp)
+            SettingControl(state, k, stringResource(label), stateWord(word), off)
         }
+        ActionGrid(state, ids = listOf("v_ifcs_throttle_set_normal", "v_ifcs_throttle_set_sticky"))
     }
 }
 
@@ -770,14 +1015,14 @@ fun Countermeasures(w: WeaponsFrame?) {
 }
 
 @Composable
-private fun WeaponSettings(w: WeaponsFrame?) {
+private fun WeaponSettings(state: AppState, w: WeaponsFrame?) {
     val s = w?.settings
     val items = listOf(
         "gimbalsLocked" to R.string.ws_gimbals, "precisionLines" to R.string.ws_prec_lines, "staggeredFire" to R.string.ws_staggered,
         "useLagPips" to R.string.ws_lag_pips, "useSinglePips" to R.string.ws_single_pips, "useFadingPips" to R.string.ws_fading_pips,
         "magnifiedUi" to R.string.ws_magnified, "fallbackConvergenceDistance" to R.string.ws_fallback_conv,
     )
-    QSection(stringResource(R.string.weapon_settings)) {
+    QSection(stringResource(R.string.live_hud)) {
         SimpleGrid(items, 2, hSpacing = 22.dp, vSpacing = 7.dp) { (k, label) ->
             val b = lookup(s, k)
             val word = when {
@@ -785,7 +1030,7 @@ private fun WeaponSettings(w: WeaponsFrame?) {
                 k == "gimbalsLocked" -> stringResource(if (b) R.string.gimbals_locked else R.string.gimbals_free)
                 else -> onOff(b)
             }
-            QRow(stringResource(label), word, off = b != true, size = if (LocalSizes.current.phone) LocalSizes.current.m else 15.sp)
+            SettingControl(state, k, stringResource(label), word, b != true)
         }
     }
 }

@@ -135,9 +135,17 @@ struct VehicleState: Codable, Hashable {
     var annunciators: [String: String]?
     var flight: Flight?
     var power: [String: Bool]?
-    /// Optional per-face charge (0...1); absent in ordinary telemetry and hidden by the UI.
+    /// Legacy per-face charge (0...1). LIVE 5.0 supplies shields.faces.
     var shieldSectors: [String: Double]?
+    var shields: Shields? = nil
+    var health: Double? = nil
+    var masterMode: MasterMode? = nil
+    var quantumTravel: QuantumTravel? = nil
 }
+struct Shields: Codable, Hashable { var level: Double?; var faces: [Double]? }
+struct MasterMode: Codable, Hashable { var mode: String?; var spooled: Bool? }
+struct LocationName: Codable, Hashable { var id: String?; var displayName: String? }
+struct QuantumTravel: Codable, Hashable { var state: String?; var spoolRatio: Double?; var calibrationRatio: Double?; var destination: LocationName?; var etaSeconds: Double?; var remainingDistanceM: Double? }
 
 struct VehicleFrame: Codable, Hashable { var state: VehicleState? }
 
@@ -176,6 +184,33 @@ struct ActorState: Codable, Hashable {
     var seatName: String?        // internal, e.g. "GAMA_HYUN_PILOT_SEAT_947999705341"
     var seatDisplay: String?     // added by the PC: "Pilot Seat"
     var uecBalance: Int64?
+    var operatorMode: String? = nil
+    var location: ActorLocation? = nil
+    var trackedContract: ActorContract? = nil
+    var crimeStat: Int? = nil
+    var playerName: String? = nil
+    var missions: [ContractDetails]? = nil
+}
+struct ActorLocation: Codable, Hashable { var hierarchy: [LocationName]?; var jurisdiction: LocationName?; var armisticeZone: Bool?
+    var logArmistice: Bool? = nil
+    var monitored: Bool? = nil
+    var privateProperty: Bool? = nil
+}
+struct ContractObjective: Codable, Hashable { var text: String? }
+struct ContractDetails: Codable, Hashable { var title: String?; var giverName: String?; var currentObjective: ContractObjective?; var objectivesCompleted: Int?; var objectivesTotal: Int?; var endsAtUnixMs: Int64?
+    var contractId: String? = nil
+    var status: String? = nil
+    var revision: Int64? = nil
+    var reputation: String? = nil
+    var result: String? = nil
+    var objectiveState: String? = nil
+    var reward: String? = nil
+    var systems: [String]? = nil
+    var missionType: String? = nil
+    var blueprints: [MissionBlueprint]? = nil
+}
+struct ActorContract: Codable, Hashable { var details: ContractDetails?
+    var revision: Int64? = nil
 }
 struct ActorEnvironment: Codable, Hashable { var externalTemperature: Double?; var ambientRadiationRate: Double?; var breathableAtmosphere: Bool? }
 struct ActorFrame: Codable, Hashable { var vitals: Vitals?; var state: ActorState?; var environment: ActorEnvironment? }
@@ -190,12 +225,77 @@ struct ForceFeedbackFrame: Codable, Hashable {
 }
 struct TurretFrame: Codable, Hashable { var lightAmplification: Bool? }
 
+struct FrameHeader: Codable, Hashable {
+    var gameTimeUnixMs: Int64? = nil
+}
+struct ActivityItem: Codable, Hashable {
+    var time: String? = nil
+    var kind: String? = nil
+    var detail: String? = nil
+}
+struct LogQuantum: Codable, Hashable {
+    var target: String? = nil
+    var fuelRequested: Bool? = nil
+    var phase: String? = nil
+}
+struct MissionBlueprint: Codable, Hashable {
+    var id: String? = nil
+    var name: String? = nil
+}
+struct VideoMemory: Codable, Hashable {
+    var usedMb: Int64? = nil
+    var budgetMb: Int64? = nil
+}
+struct ServerPerformance: Codable, Hashable {
+    var fps: Double? = nil
+    var minFrameTimeMs: Double? = nil
+    var maxFrameTimeMs: Double? = nil
+    var hitchCount: Int64? = nil
+}
+
+struct GameNetwork: Codable, Hashable { var pingMs: Double?; var packetLossPercent: Double?
+    var bitsPerSecondIn: Int64? = nil
+    var bitsPerSecondOut: Int64? = nil
+}
+struct GameDebug: Codable, Hashable { var fps: Double?; var network: GameNetwork?; var shardName: String?
+    var frameTimeMs: Double? = nil
+    var mainThreadMs: Double? = nil
+    var renderThreadMs: Double? = nil
+    var gpuMs: Double? = nil
+    var vram: VideoMemory? = nil
+    var server: ServerPerformance? = nil
+    var universeTimeUnixMs: Int64? = nil
+}
+struct GameFrame: Codable, Hashable {
+    var state: String?
+    var menuOpen: Bool?
+    var gameMode: String?
+    var debug: GameDebug?
+    var logShard: String? = nil
+    var phase: String? {
+        if menuOpen == true || state == "FRONT_END" { return "MENU" }
+        return state == "LOADING" || state == "IN_GAME" ? state : nil
+    }
+}
+
+extension QuantumTravel {
+    var phase: String? {
+        if state == "IDLE", let spoolRatio, spoolRatio > 0, spoolRatio < 1 { return "SPOOLING" }
+        return state
+    }
+}
+
 struct Frames: Codable, Hashable {
     var vehicle: VehicleFrame?
     var weapons: WeaponsFrame?
     var actor: ActorFrame?
     var forceFeedback: ForceFeedbackFrame?
     var turret: TurretFrame?
+    var game: GameFrame? = nil
+    var header: FrameHeader? = nil
+    var logQuantum: LogQuantum? = nil
+    var activity: [ActivityItem]? = nil
+    var transformKnown: Bool? = nil
 }
 
 struct GameEventItem: Codable, Hashable { var type: String; var ago: Double? }
@@ -207,9 +307,26 @@ struct Telemetry: Codable, Hashable {
     var frames: Frames?
     var age: [String: Double]?
     var events: [GameEventItem]?
+    var channel: ChannelInfo? = nil
+
+    func gameDate(at now: Date, received: Date?) -> Date {
+        guard let ms = frames?.header?.gameTimeUnixMs, ms > 0 else { return now }
+        let elapsed = max(0, now.timeIntervalSince(received ?? now)) + (age?["header"] ?? 0)
+        return Date(timeIntervalSince1970: Double(ms) / 1000 + elapsed)
+    }
 
     var vehicle: VehicleState? { frames?.vehicle?.state }
     func isStale(_ frame: String, after seconds: Double = 3) -> Bool { (age?[frame] ?? .infinity) > seconds }
+}
+struct ChannelInfo: Codable, Hashable { var channel: String?; var version: String? }
+
+extension ChannelInfo {
+    /// Compact, stable build badge for the header: `LIVE 4.10`, `PTU 5.0`.
+    var shortLabel: String {
+        let name = channel == "auto" ? "AUTO" : (channel?.isEmpty == false ? channel! : "AUTO")
+        let majorMinor = version?.split(separator: ".").prefix(2).joined(separator: ".")
+        return [name, majorMinor].compactMap { $0 }.joined(separator: " ")
+    }
 }
 
 /// Mode events route between Ship, Scan and On foot.
@@ -218,7 +335,16 @@ struct FlightNavigation {
     private var ship: String?
     private(set) var receivedMode = false
     private(set) var receivedTelemetry = false
-    private var previousTab: String?
+    private(set) var previousTab: String?
+    private(set) var previousOperator: String?
+
+    var shipPage: String {
+        ["TURRET", "MISSILE"].contains(previousOperator ?? "") ? "weapons" : "overview"
+    }
+
+    static func follows(_ target: String, previous: String?, auto: Bool) -> Bool {
+        auto || (previous != nil && (target == "body") != (previous == "body"))
+    }
 
     mutating func updateTelemetry(_ frame: Telemetry?) {
         if frame?.context == "unknown", ship != nil,
@@ -232,11 +358,15 @@ struct FlightNavigation {
         guard event.type == "mode" else { return nil }
         receivedMode = true
         guard let target = event.tab, ["ship", "scanner", "body"].contains(target) else { return nil }
-        defer { previousTab = target }
-        guard target != previousTab, event.routeEdge == true else { return nil }
+        let first = previousTab == nil
+        defer { previousTab = target; previousOperator = event.operator }
+        // Android freshRouteEdge: an explicit `routeEdge: false` never routes; an unmarked edge counts except the
+        // first mode after (re)connect (older PCs replay the current mode); the scanner needs a positive SCN edge.
+        guard target != previousTab || event.operator != previousOperator, event.routeEdge != false else { return nil }
         if target == "scanner" {
-            guard event.activity == "scanning" else { return nil }
+            guard event.routeEdge == true, event.operator == "SCANNING" || event.activity == "scanning" else { return nil }
         }
+        guard event.routeEdge == true || !first else { return nil }
         return target
     }
 }
@@ -248,6 +378,7 @@ struct ControlButton: Codable, Hashable, Identifiable {
     var bound: Bool
     var source: String
     var hint: String?
+    var holdable: Bool? = nil
     var id: String { action }
 }
 struct ControlGroup: Codable, Hashable { var name: String; var buttons: [ControlButton] }
@@ -258,9 +389,22 @@ struct ControlsCatalogue: Codable, Hashable {
 }
 struct CommandResult: Hashable { var action: String; var ok: Bool; var reason: String; var time: Date }
 
+// v2 and v3 heartbeats carry a status string under the same key as full frames.
+enum TelemetryPayload: Decodable {
+    case frame(Telemetry)
+    case status(String)
+
+    init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer()
+        if let word = try? value.decode(String.self) { self = .status(word) }
+        else { self = .frame(try value.decode(Telemetry.self)) }
+    }
+}
+
 /// One incoming message.
 struct Envelope: Decodable {
     var type: String
+    var v: Int? = nil
     var allowed: Bool?
     var groups: [ControlGroup]?
     var actionmaps: String?
@@ -269,13 +413,16 @@ struct Envelope: Decodable {
     var reason: String?
     var scan: ScanPayload?
     var history: [ScanPayload]?
-    var telemetry: Telemetry?
+    var telemetry: TelemetryPayload?
     var server: String?
     var error: String?
     var tab: String?
     var activity: String?
+    var `operator`: String?
     var routeEdge: Bool?
     var shipClass: String?
+    var available: [ChannelInfo]?
+    var active: ChannelInfo?
     // login (docs/PROTOCOL.md "Connection")
     var nonce: String?
     var pairing: Bool?
@@ -334,3 +481,5 @@ enum Fmt {
         return s.replacingOccurrences(of: "_", with: " ").capitalized
     }
 }
+
+let durationActions: Set<String> = ["foip_viewownplayer", "v_scanning_trigger_scan", "v_ifcs_speed_limiter_down", "v_ifcs_speed_limiter_up"]

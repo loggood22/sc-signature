@@ -35,13 +35,14 @@ struct QSection<Content: View>: View {
     @Environment(\.theme) private var t
     let title: String
     var trailing: String? = nil
+    var titleLines: Int = 1
     @ViewBuilder var content: Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(spacing: 6) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(title.uppercased()).font(t.font(Q.s, .semibold)).tracking(2.2).foregroundStyle(t.dim).lineLimit(1)
+                    Text(title.uppercased()).font(t.font(Q.s, .semibold)).tracking(2.2).foregroundStyle(t.dim).lineLimit(titleLines)
                     Spacer(minLength: 8)
                     if let trailing {
                         Text(trailing.uppercased()).font(t.font(Q.s, .medium)).tracking(1.6).foregroundStyle(t.dim.opacity(0.8))
@@ -521,10 +522,6 @@ struct QControlRow: View {
             }
             if let cat = link.controls, !cat.allowed {
                 Text(L("Control is off on the PC (tray → Allow control from iPad)")).font(t.font(Q.s)).foregroundStyle(t.dim)
-            } else if let r = link.lastResult, actions.contains(where: { $0.0 == r.action }) {
-                Text(r.ok ? L("Sent: %@", buttons.first { $0.action == r.action }?.label ?? r.action)
-                          : L("Refused: %@ — %@", buttons.first { $0.action == r.action }?.label ?? r.action, r.reason))
-                    .font(t.font(Q.s, .semibold)).foregroundStyle(r.ok ? t.dim : t.caution)
             }
         }
     }

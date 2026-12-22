@@ -38,8 +38,10 @@ answer right next to my keyboard, on a tablet or phone, the moment I scan. So I 
 |---|---|
 | **Scan** | Turns the signature number into every exact `single-object signature × integer N` answer: rock type and count, salvage or ships, including collisions. |
 | **Ship** | Shows speed, fuel, shields, power and warnings live from the game's local read-only telemetry. |
+| **Ores** | Every ore and every place: filter by system, location type, mining method, rarity, chance and content, and see the refineries of the same system. Data: [SCMDB](https://scmdb.net/). |
+| **Blueprints** | Pick a craftable item: which contracts give its blueprint, what it needs, where each ingredient is mined. Includes a Q0–Q1000 quality planner. Data: [SCMDB](https://scmdb.net/). |
 | **On foot** | Shows vitals and environment, plus big emote buttons that use your own in-game keybinds. |
-| **Buttons** | Provides large touch buttons for your own keybinds, like a Stream Deck. One tap requests one key press, only after you enable control on the PC. |
+| **Buttons** | Large touch buttons, like a Stream Deck. One tap is one action: a game action through the game's own telemetry service on 5.0, or one press of your keybind. Works only after you enable control on the PC. |
 
 <p align="center">
   <img src="docs/images/ship-tour.gif" alt="Ship tab: speed and shields across several ships" width="620">
@@ -67,11 +69,12 @@ tablet control on the PC.
 
 ## Requirements
 
-- **Game:** Star Citizen 4.10 LIVE (current). The scanner works out of the box; ship and on-foot data need the game's
+- **Game:** Star Citizen 5.0 LIVE (current). The scanner works out of the box; ship and on-foot data need the game's
   local telemetry switched on once — see [Telemetry](docs/TELEMETRY.md)
 - **PC:** 64-bit Windows 10 version 2004 (build 19041) or newer, or Windows 11
 - **Tablet or phone (optional):** iPad or iPhone with iOS 17 or newer ([App Store](https://apps.apple.com/app/sc-signature/id6841329179)), or Android 8.0 or newer;
-  on the same local network as the PC or connected with USB tethering. Without one, the PC shows the signature on screen — see [Without a tablet](#without-a-tablet)
+  on the same local network as the PC or connected with USB tethering. The App Store version is 0.6.0 for now: it pairs with
+  this PC client, while Ores, Blueprints and the 5.0 screens are on PC and Android first. Without a tablet, the PC shows the signature on screen — see [Without a tablet](#without-a-tablet)
 
 ## Get started
 
@@ -84,6 +87,19 @@ Pairing is encrypted and certificate-pinned. The devices reconnect automatically
 Windows Firewall rule for this program, its TCP port and the local subnet on every network profile. If that rule is
 declined or blocked, the PC can use the outgoing fallback connection to the tablet. Tablet control stays off until you
 explicitly enable it from the tray or Settings.
+
+### Star Citizen 5.0: the telemetry password
+
+Since 5.0 the game protects its local telemetry with a passphrase. **You do not have to invent or type one.** SC Signature
+reads the passphrase the game already has. If there is none, setup writes one random passphrase into the channel's
+`USER.cfg` next to the telemetry lines. It stays on your PC: it is never shown, logged or sent to the tablet.
+
+1. Install the PC client and leave local telemetry enabled when setup offers it.
+2. Restart Star Citizen once.
+3. For the game-action buttons, also turn on **Trigger Actions** in the game's options, next to Game Telemetry. Without
+   it every screen works, but the game refuses the buttons; the tablet tells you when that is the reason.
+
+If you set your own passphrase in the game or in `USER.cfg`, it is used as it is. Details: [Telemetry](docs/TELEMETRY.md).
 
 ### Without a tablet
 
@@ -131,7 +147,7 @@ see [CONTRIBUTING](.github/CONTRIBUTING.md).
 
 I cannot promise how future game rules will be interpreted. SC Signature reads pixels already rendered on the screen
 and the game's local read-only telemetry, as described in [Telemetry](docs/TELEMETRY.md). It never reads game memory or
-injects anything. A tablet button behaves like a Stream Deck button: one deliberate tap requests one key press. Read the
+injects anything. A tablet button behaves like a Stream Deck button: one deliberate tap requests one action, with no repeats or macros. Read the
 source and decide for yourself.
 </details>
 
@@ -155,16 +171,19 @@ improve*, reproduce the problem, choose *Export…* in the tray or Settings, rev
 
 ## What's next
 
-As soon as I have proper data: a mining solver, ore and refinery information, and ship loadouts. A second-screen mode
-for small under-monitor displays is also in development.
+The 5.0 screens, Ores and Blueprints on iPhone and iPad through the App Store, and ship loadouts once I have proper data.
 
 ## Looking for data
 
-The app is only as good as its data. If you maintain, or have the right to share, an ore/mining database or a ship and
+The app is only as good as its data. If you maintain, or have the right to share, a ship and
 loadout database and would like it to power a free, open, read-only companion, please get in touch. Data will be credited
 and used only under your terms.
 
 ## Data sources
+
+**[Data: SCMDB (scmdb.net)](https://scmdb.net/)** — ores, locations, refineries, blueprints and contracts, used with the
+written permission of its author. The files under `shared/scmdb/` come from the public mirror at a pinned commit; the
+website is never scraped. See [SOURCE.md](shared/scmdb/SOURCE.md). These data are not covered by the MIT License.
 
 `shared/signatures.csv` stores the signature of one object plus its source name and URL. A group is `base × N`, where `N` is an
 integer up to one global search cap, and every exact fit within that cap is shown.

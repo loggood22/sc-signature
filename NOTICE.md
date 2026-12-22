@@ -11,3 +11,5 @@ The in-application notice based on clause 2g is:
 > This site is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd.. Star Citizen®, Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.
 
 No RSI Fankit asset is distributed under the MIT License.
+
+Ore, location, refinery, blueprint and contract data: **[SCMDB (scmdb.net)](https://scmdb.net/)**, used with the written permission of its author. The data under `shared/scmdb/` are not licensed under the MIT License.

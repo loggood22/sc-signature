@@ -1,0 +1,99 @@
+{
+  "version": "5.0.0-ptu.sample",
+  "mineableElements": {
+    "ore-a": {
+      "name": "Astatium (Ore)",
+      "materialName": "Astatium",
+      "rarity": "rare",
+      "scanSignature": 1234,
+      "groundScanSignature": 4000,
+      "resistance": 0.5,
+      "instability": 25.0
+    },
+    "ore-b": {
+      "name": "Boron (Raw)",
+      "scanSignature": 2345
+    },
+    "gem-c": {
+      "name": "Cobaltite",
+      "fpsScanSignature": 3000,
+      "instability": 200.0,
+      "resistance": 0.0
+    }
+  },
+  "compositions": {
+    "composition-a": {
+      "name": "Astatium cluster",
+      "minimumDistinctElements": 1,
+      "parts": [{
+        "elementGuid": "ore-a",
+        "elementName": "Astatium (Ore)",
+        "probability": 1.0,
+        "minPercent": 10.0,
+        "maxPercent": 80.0,
+        "curveExponent": 1.0,
+        "qualityScale": 1.0
+      }]
+    },
+    "composition-b": {
+      "name": "Raw Boron",
+      "minimumDistinctElements": 3,
+      "parts": [
+        {"elementGuid": "ore-b", "elementName": "Boron (Raw)", "probability": 1.0, "minPercent": 5.7, "maxPercent": 11.7, "qualityScale": 1.0},
+        {"elementGuid": "ore-b", "elementName": "Boron (Raw)", "probability": 1.0, "minPercent": 28.3, "maxPercent": 78.3, "qualityScale": 0.49},
+        {"elementGuid": "ore-a", "elementName": "Astatium (Ore)", "probability": 1.0, "minPercent": 2.0, "maxPercent": 5.0, "qualityScale": 0.789},
+        {"elementGuid": "ore-a", "elementName": "Astatium (Ore)", "probability": 1.0, "minPercent": 2.0, "maxPercent": 5.0, "qualityScale": 0.789}
+      ]
+    },
+    "composition-c": {
+      "name": "Cobaltite",
+      "minimumDistinctElements": 1,
+      "parts": [{"elementGuid": "gem-c", "elementName": "Cobaltite", "probability": 1.0, "minPercent": 50.0, "maxPercent": 100.0, "qualityScale": 1.0}]
+    }
+  },
+  "locations": [{
+    "locationName": "Sample belt",
+    "system": "Sample",
+    "locationType": "belt",
+    "groups": [
+      {
+        "groupName": "SpaceShip_Mineables",
+        "groupProbability": 1.0,
+        "deposits": [{"relativeProbability": 2.0, "compositionGuid": "composition-a"}]
+      },
+      {
+        "groupName": "Salvage_FreshDerelicts",
+        "groupProbability": 0.05,
+        "deposits": [{"relativeProbability": 1.0, "presetName": "Salvage Sample"}]
+      },
+      {
+        "groupName": "Unrelated_Group",
+        "groupProbability": 1.0,
+        "deposits": []
+      }
+    ]
+  }, {
+    "locationName": "Sample moon",
+    "system": "Sample",
+    "locationType": "moon",
+    "groups": [
+      {
+        "groupName": "SpaceShip_Mineables",
+        "groupProbability": 6.0,
+        "deposits": [
+          {"relativeProbability": 30.0, "compositionGuid": "composition-a"},
+          {"relativeProbability": 70.0, "compositionGuid": "composition-b"}
+        ]
+      },
+      {
+        "groupName": "FPS_Mineables",
+        "groupProbability": 25.0,
+        "deposits": [{"relativeProbability": 6.0, "compositionGuid": "composition-c"}]
+      }
+    ]
+  }],
+  "terrainLocations": [],
+  "clusteringPresets": {"cluster-a": {"min": 1, "max": 3}},
+  "refineries": [{"name": "Sample refinery", "system": "Sample", "profileId": "fast"}],
+  "refineryProfiles": {"fast": {"Raw Boron": 7, "Astatium (Ore)": -3}}
+}

@@ -6,7 +6,8 @@ import UIKit
 /// Finds the PC client over Bonjour (`_scsig._tcp`), connects by TLS WebSocket, pairs once with the code
 /// shown on the PC (or logs in with the token from that pairing) and then listens. The token is sent only
 /// to the certificate it was pinned to (docs/PROTOCOL.md "Connection"). The only things ever sent after
-/// that: `command` (one tap = one message; the PC presses the key once or refuses).
+/// that: `command` (one tap = one message; the PC presses the key once or refuses) and the paired-device
+/// `set_channel` setting. Selecting a channel never sends game input.
 @Observable
 final class Link {
     enum Phase: Equatable {
@@ -42,22 +43,24 @@ final class Link {
     private(set) var scan: ScanPayload?
     private(set) var history: [ScanPayload] = []
     private(set) var telemetry: Telemetry?
+    private(set) var availableChannels: [ChannelInfo] = []
+    private(set) var activeChannel: ChannelInfo?
     private(set) var lastMessage: Date?
     private(set) var lastTelemetry: Date?
     private(set) var serverName: String?
     private(set) var controls: ControlsCatalogue?
+    private(set) var protocolVersion = 3
+    var supportsV4: Bool { phase == .demo || protocolVersion >= 4 }
     private(set) var lastResult: CommandResult?
     /// Only a fresh PC navigation transition increments modeSeq.
     private(set) var modeTab: String?
     private(set) var modeSeq = 0
+    /// The mode before the last fresh edge (Android `routePrevious`): on foot <-> in a seat always switches.
+    private(set) var routePrevious: String?
     private(set) var navigation = FlightNavigation()
     private(set) var paired: [PairedPC] = PairingStore.load()
     /// The PC this connection logs in to (its pinned fingerprint).
     private(set) var current: PairedPC?
-    private(set) var reverseCode: String?
-    private(set) var reverseAddress: String?
-    private(set) var reverseQR: String?
-    private(set) var oneTap = OneTapConnection()
     private var commandID = 0
     private var lastSent = Date.distantPast
     private var loggedIn = false
@@ -65,10 +68,21 @@ final class Link {
     private var expectHello = false
     /// The code the person typed, used for the next connection only.
     private var pendingCode: String?
+    private var pairingInProgress = false
     private var pendingName = "iPad"
     private var pairNonce: (server: String, device: String, key: Data, fp: String)?
 
+    struct PairOutcome: Equatable { let ok: Bool; let text: String }
+    /// The entry is shared by Settings and the dedicated pairing sheet, so a failed attempt can be corrected.
+    private(set) var codeDraft = ""
+    private(set) var addressDraft = ""
+    private(set) var pairOutcome: PairOutcome?
+    private(set) var pcNotFound = false
+    var pairingPending: Bool { pendingCode != nil }
+
     var hasPairing: Bool { !paired.isEmpty }
+    /// A live link to the PC (data path open), used to enable tablet-control buttons.
+    var isConnected: Bool { if case .connected = phase { return true }; return false }
     var frozenDemo: Bool { phase == .demo && UserDefaults.standard.bool(forKey: "demoShot") }
 
     private var browser: NWBrowser?
@@ -76,9 +90,13 @@ final class Link {
     private var peer = Peer()
     private var target: (name: String, endpoint: NWEndpoint)?
     private var retry: DispatchWorkItem?
+    private var pairTimeout: DispatchWorkItem?
+    private var notFoundTimer: DispatchWorkItem?
+    private var reverseTimer: DispatchWorkItem?
     private var demo: DemoFeed?
     private var reverseListener: ReverseListener?
     private var reverseConnected = false
+    private weak var reverseSession: ReverseSession?
     private let queue = DispatchQueue(label: "link")
 
     /// Screenshots only: show given data without a PC.
@@ -93,12 +111,6 @@ final class Link {
         self.phase = .connected("GAMING-PC")
     }
 
-    func injectOneTapForPreview(code: String) {
-        phase = .searching
-        oneTap = oneTap.comparing(code)
-        reverseCode = code
-    }
-
     // MARK: lifecycle
 
     func start() {
@@ -108,12 +120,12 @@ final class Link {
             return
         }
         stopDemo()
-        oneTap = oneTap.launched()
-        connectPC()
         browse()
+        scheduleReverseFallback()
     }
 
     func restart() {
+        cancelPairing(keepOutcome: false)
         disconnect()
         browser?.cancel()
         browser = nil
@@ -122,62 +134,124 @@ final class Link {
         start()
     }
 
-    /// One action: expose the device listener while the old outbound direction keeps racing it.
+    /// The fallback opens only after the device -> PC direction had four seconds, never as a separate UI mode.
     func connectPC() {
-        if reverseListener == nil {
-            reverseListener = ReverseListener(onState: { [weak self] code, address, qr in
-                guard let self else { return }
-                self.reverseCode = code; self.reverseAddress = address; self.reverseQR = qr
-                if let code { self.oneTap = self.oneTap.comparing(code) }
-                else if address != nil { self.oneTap = self.oneTap.listenerReady() }
-                else { self.oneTap = self.oneTap.stopped() }
-            }, onMessage: { [weak self] data in self?.handleReverse(data) },
-               onDisconnect: { [weak self] in
-                guard let self else { return }
-                self.reverseConnected = false
-                if self.phase != .demo, self.connection == nil {
-                    self.loggedIn = false
-                    if !self.phase.stopsRetrying {
-                        self.phase = .searching
-                        self.browse()
-                    }
-                }
-            })
-        }
-        if reverseListener?.start() != true { phase = .failed(L("Could not open the local listener")) }
+        scheduleReverseFallback(immediately: true)
     }
 
     func appActive(_ active: Bool) {
         if active {
-            if phase != .demo { oneTap = oneTap.launched(); connectPC() }
+            if phase != .demo { scheduleReverseFallback() }
         } else {
-            reverseListener?.stop(); reverseConnected = false; oneTap = oneTap.stopped()
+            reverseListener?.stop(); reverseConnected = false; reverseSession = nil
         }
     }
 
     func settingsClosed() {
-        if phase != .demo, reverseAddress == nil && !reverseConnected { restart() }
+        if phase != .demo, !reverseConnected { scheduleReverseFallback() }
+    }
+
+    private func armPairTimers() {
+        pairTimeout?.cancel(); notFoundTimer?.cancel()
+        let notFound = DispatchWorkItem { [weak self] in
+            guard let self, self.pendingCode != nil, self.found.isEmpty, self.target == nil else { return }
+            self.pcNotFound = true
+        }
+        let timeout = DispatchWorkItem { [weak self] in
+            guard let self, self.pendingCode != nil else { return }
+            let why = self.found.isEmpty && self.target == nil
+                ? L("PC not found on the network. Enter the address shown in the PC’s Pairing window and press Pair again")
+                : L("Could not connect to the PC. Check that SC Signature is running on the PC and that the phone and the PC are on the same Wi-Fi network")
+            self.pairFailed(why, pcNotFound: self.found.isEmpty && self.target == nil)
+        }
+        notFoundTimer = notFound; pairTimeout = timeout
+        DispatchQueue.main.asyncAfter(deadline: .now() + 8, execute: notFound)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20, execute: timeout)
+        scheduleReverseFallback()
+    }
+
+    private func cancelPairing(keepOutcome: Bool) {
+        pairTimeout?.cancel(); pairTimeout = nil
+        notFoundTimer?.cancel(); notFoundTimer = nil
+        pendingCode = nil; pairNonce = nil; pairingInProgress = false
+        if !keepOutcome { pairOutcome = nil }
+    }
+
+    private func pairFailed(_ why: String, pcNotFound: Bool = false) {
+        cancelPairing(keepOutcome: true)
+        self.pcNotFound = pcNotFound
+        pairOutcome = .init(ok: false, text: why)
+        disconnect(); target = nil
+        phase = .needsPairing(why)
+        reverseListener?.stop(); reverseSession = nil; reverseConnected = false
+    }
+
+    private func scheduleReverseFallback(immediately: Bool = false) {
+        reverseTimer?.cancel()
+        guard phase != .demo, connection == nil || !loggedIn,
+              pendingCode != nil || hasPairing else { return }
+        let work = DispatchWorkItem { [weak self] in self?.openReverseFallback() }
+        reverseTimer = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + (immediately ? 0 : 4), execute: work)
+    }
+
+    private func openReverseFallback() {
+        guard phase != .demo, !loggedIn, pendingCode != nil || hasPairing else { return }
+        if reverseListener == nil {
+            reverseListener = ReverseListener(admit: { [weak self] _, fp in
+                guard let self else { return false }
+                return self.pendingCode != nil || self.paired.contains(where: { $0.fp == fp })
+            }, onMessage: { [weak self] session, data in
+                self?.handleReverse(session, data)
+            }, onDisconnect: { [weak self] session in
+                guard let self, self.reverseSession === session else { return }
+                self.reverseSession = nil; self.reverseConnected = false; self.loggedIn = false
+                if self.phase != .demo, !self.phase.stopsRetrying { self.phase = .searching; self.scheduleReverseFallback() }
+            })
+        }
+        if reverseListener?.start() != true, pendingCode != nil {
+            pairFailed(L("Could not connect to the PC. Check that SC Signature is running on the PC and that the phone and the PC are on the same Wi-Fi network"))
+        }
     }
 
     // MARK: pairing
 
-    /// Pair with the code from the PC window: the chosen PC, or the only PC found on the local network.
+    func updateCodeDraft(_ value: String) {
+        codeDraft = value.uppercased().prefix(12).description
+        if pendingCode == nil { pairOutcome = nil }
+    }
+
+    func updateAddressDraft(_ value: String) { addressDraft = value.trimmingCharacters(in: .whitespacesAndNewlines).prefix(64).description }
+
+    /// Pair with the code from the PC window. The address is optional: discovery may still find the PC while the
+    /// person types, and after four seconds the PC may instead find this listener.
     @MainActor
-    func pair(code: String, with pc: Found? = nil) {
+    func pair(code: String, with pc: Found? = nil, address: String? = nil) {
         guard let c = Pairing.normalize(code) else {
             phase = .needsPairing(L("That is not a pairing code: 8 letters and digits, as shown on the PC"))
             return
         }
-        guard let chosen = pc ?? (found.count == 1 ? found.first : nil) else {
-            phase = .needsPairing(found.isEmpty ? L("No PC found yet — check the Wi-Fi and open SC Signature on the PC")
-                                                : L("Several PCs found — choose one in Settings"))
-            if browser == nil { browse() }
-            return
+        var chosen = pc
+        let typed = address?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !typed.isEmpty {
+            guard let endpoint = Self.endpoint(typed) else {
+                let why = L("Address not understood: %@ — type it as 192.168.1.20 or 192.168.1.20:8765", typed)
+                phase = .needsPairing(why); pairOutcome = .init(ok: false, text: why); return
+            }
+            chosen = Found(name: typed, endpoint: endpoint, pcID: nil)
         }
+        if chosen == nil, found.count == 1 { chosen = found.first }
         pendingCode = c
+        pairingInProgress = true
         pendingName = UIDevice.current.model
+        pairOutcome = nil; pcNotFound = false
         stopDemo()
-        connect(name: chosen.name, endpoint: chosen.endpoint)
+        target = nil
+        disconnect()
+        phase = .searching
+        armPairTimers()
+        if let chosen { connect(name: chosen.name, endpoint: chosen.endpoint) }
+        else if browser == nil { browse() }
     }
 
     func forget(_ pc: PairedPC) {
@@ -188,6 +262,30 @@ final class Link {
             current = nil
             phase = .needsPairing(L("Not paired — pair with the PC"))
         }
+    }
+
+    private static func endpoint(_ typed: String) -> NWEndpoint? {
+        let value = typed.trimmingCharacters(in: .whitespacesAndNewlines)
+        let host: String; let portText: String?
+        if value.hasPrefix("[") {
+            guard let end = value.firstIndex(of: "]") else { return nil }
+            host = String(value[value.index(after: value.startIndex)..<end])
+            let rest = value[value.index(after: end)...]
+            guard rest.isEmpty || rest.first == ":" else { return nil }
+            portText = rest.isEmpty ? nil : String(rest.dropFirst())
+        } else if value.filter({ $0 == ":" }).count == 1 {
+            host = String(value.prefix(while: { $0 != ":" })); portText = String(value.drop { $0 != ":" }.dropFirst())
+        } else { host = value; portText = nil }
+        guard !host.isEmpty, Self.localHost(host), let port = NWEndpoint.Port(rawValue: UInt16(portText ?? "8765") ?? 0) else { return nil }
+        return .hostPort(host: NWEndpoint.Host(host), port: port)
+    }
+
+    private static func localHost(_ host: String) -> Bool {
+        let h = host.lowercased()
+        if h.hasSuffix(".local") || !h.contains(".") { return true }
+        let bits = h.split(separator: ".").compactMap { UInt8($0) }
+        guard bits.count == 4 else { return h.contains(":") && (h.hasPrefix("fe80:") || h.hasPrefix("fc") || h.hasPrefix("fd")) }
+        return bits[0] == 10 || (bits[0] == 192 && bits[1] == 168) || (bits[0] == 172 && (16...31).contains(bits[1]))
     }
 
     private func pairedMatching(pcID: String?) -> PairedPC? {
@@ -256,14 +354,21 @@ final class Link {
             DispatchQueue.main.async {
                 guard let self else { return }
                 self.found = list
+                if !list.isEmpty { self.pcNotFound = false }
+                // A Pair press without an address waits for discovery instead of failing immediately.
+                if self.pendingCode != nil, self.connection == nil, self.reverseSession == nil, list.count == 1,
+                   let pick = list.first {
+                    self.connect(name: pick.name, endpoint: pick.endpoint)
+                    return
+                }
                 // On its own the app joins only a PC it is paired with (by its id), the one used last time first.
-                guard self.connection == nil, !self.phase.stopsRetrying else { return }
+                guard self.pendingCode == nil, self.connection == nil, !self.phase.stopsRetrying else { return }
                 let last = UserDefaults.standard.string(forKey: "lastServer")
                 let mine = list.filter { self.pairedMatching(pcID: $0.pcID) != nil }
                 if let pick = mine.first(where: { $0.name == last }) ?? mine.first {
                     self.connect(name: pick.name, endpoint: pick.endpoint)
                 } else if !list.isEmpty {
-                    self.phase = .needsPairing(L("Not paired — on the PC: tray → Pair a new device, then Settings → Pair"))
+                    self.phase = .needsPairing(L("Not paired — on the PC: Settings → Connection → “Pair a new device…”, then enter the code here"))
                 }
             }
         }
@@ -292,6 +397,7 @@ final class Link {
         }, queue)
         let params = NWParameters(tls: tls, tcp: NWProtocolTCP.Options())
         let ws = NWProtocolWebSocket.Options()
+        ws.maximumMessageSize = 1024 * 1024
         ws.autoReplyPing = true
         params.defaultProtocolStack.applicationProtocols.insert(ws, at: 0)
         return params
@@ -310,7 +416,10 @@ final class Link {
             case .ready:
                 self.receiveLoop(on: c)
             case .failed(let e), .waiting(let e):
-                DispatchQueue.main.async { if !self.phase.stopsRetrying { self.phase = .failed(e.localizedDescription) } }
+                DispatchQueue.main.async {
+                    if self.pendingCode != nil { self.phase = .searching }
+                    else if !self.phase.stopsRetrying { self.phase = .failed(e.localizedDescription) }
+                }
                 self.scheduleRetry()
             default:
                 break
@@ -318,6 +427,7 @@ final class Link {
         }
         connection = c          // before start: the handlers check that they belong to this connection
         c.start(queue: queue)
+        scheduleReverseFallback()
     }
 
     func disconnect() {
@@ -347,7 +457,7 @@ final class Link {
     private func sendJSON(_ obj: [String: Any], on c: NWConnection? = nil) {
         guard let body = try? JSONSerialization.data(withJSONObject: obj) else { return }
         if c == nil, reverseConnected {
-            _ = reverseListener?.send(body)
+            _ = reverseSession?.send(body)
             return
         }
         guard let c = c ?? connection else { return }
@@ -356,8 +466,17 @@ final class Link {
         c.send(content: body, contentContext: ctx, isComplete: true, completion: .contentProcessed { _ in })
     }
 
+    private func sendJSON(_ obj: [String: Any], to session: ReverseSession) {
+        guard let body = try? JSONSerialization.data(withJSONObject: obj) else { return }
+        _ = session.send(body)
+    }
+
     /// One tap = one command message. Taps closer than 150 ms are dropped here too (the PC drops them anyway).
-    func send(action: String) {
+    func send(action: String, holdMs: Int = 0) {
+        if holdMs != 0 {
+            guard durationActions.contains(action),
+                  controls?.groups.flatMap(\.buttons).contains(where: { $0.action == action && $0.holdable == true }) == true else { return }
+        }
         guard (connection != nil || reverseConnected), loggedIn, case .connected = phase else {
             showCommandResult(CommandResult(action: action, ok: false, reason: L("not connected to the PC"), time: Date()))
             return
@@ -366,7 +485,16 @@ final class Link {
         guard now.timeIntervalSince(lastSent) >= 0.15 else { return }
         lastSent = now
         commandID += 1
-        sendJSON(["type": "command", "action": action, "id": commandID])
+        var message: [String: Any] = ["type": "command", "action": action, "id": commandID]
+        if holdMs > 0 { message["hold_ms"] = holdMs }
+        sendJSON(message)
+    }
+
+    /// A settings message from a paired device. The PC publishes `channels` again after applying it.
+    func setChannel(_ channel: String) {
+        guard (connection != nil || reverseConnected), loggedIn, case .connected = phase else { return }
+        guard channel == "auto" || availableChannels.contains(where: { $0.channel == channel }) else { return }
+        sendJSON(["type": "set_channel", "channel": channel])
     }
 
     /// Command feedback is useful for a moment; an old refusal must not look like the current state forever.
@@ -396,73 +524,89 @@ final class Link {
     /// On the link queue: the login steps (challenge / paired) need this socket's certificate and the crypto.
     private func handle(_ data: Data, on c: NWConnection) {
         guard let env = try? Wire.decoder.decode(Envelope.self, from: data) else { return }
-        switch env.type {
-        case "challenge": challenge(env, on: c)
-        case "paired": pairedReply(env, on: c)
-        case "error": refused(env.error ?? "", on: c)
-        case "hello":
-            guard expectHello else { return }                   // only the pinned / just-paired PC can log in
-            expectHello = false
-            loggedIn = true
-            DispatchQueue.main.async { self.apply(env) }
-        default:
-            guard loggedIn else { return }                      // nothing is believed before the login
-            DispatchQueue.main.async { self.apply(env) }
-        }
+        handleLogin(env, fingerprint: peer.fp, name: target?.name ?? "PC",
+                    send: { self.sendJSON($0, on: c) }, close: { c.cancel() }, reverse: nil)
     }
 
-    private func handleReverse(_ data: Data) {
+    private func handleReverse(_ session: ReverseSession, _ data: Data) {
         guard let env = try? Wire.decoder.decode(Envelope.self, from: data) else { return }
-        DispatchQueue.main.async {
-            guard self.phase != .demo else { return }
-            if env.type == "hello" && !self.reverseConnected {
-                self.reverseConnected = true             // both directions raced; authenticated hello wins
-                self.connection?.cancel(); self.connection = nil
-                self.loggedIn = true
-                self.paired = PairingStore.load()
+        handleLogin(env, fingerprint: session.pcFingerprint, name: "PC", send: { self.sendJSON($0, to: session) },
+                    close: { session.close() }, reverse: session)
+    }
+
+    /// Shared PC protocol for both TCP directions. `hello` is the only event that marks the UI connected.
+    private func handleLogin(_ env: Envelope, fingerprint: String?, name: String,
+                             send: @escaping ([String: Any]) -> Void, close: @escaping () -> Void,
+                             reverse: ReverseSession?) {
+        switch env.type {
+        case "challenge":
+            challenge(env, fingerprint: fingerprint, name: name, send: send, close: close)
+        case "paired":
+            pairedReply(env, name: name, close: close)
+        case "error":
+            close(); refused(env.error ?? "", fingerprint: fingerprint)
+        case "hello":
+            guard expectHello else { return }
+            expectHello = false; loggedIn = true
+            DispatchQueue.main.async {
+                if let reverse {
+                    self.reverseConnected = true; self.reverseSession = reverse
+                    self.connection?.cancel(); self.connection = nil
+                    self.reverseListener?.close(except: reverse)
+                } else if self.reverseSession != nil {
+                    self.reverseSession?.close(); self.reverseSession = nil; self.reverseConnected = false
+                    self.reverseListener?.stop()
+                }
+                self.apply(env)
             }
-            if self.reverseConnected { self.apply(env) }
+        default:
+            guard loggedIn else { return }
+            DispatchQueue.main.async { self.apply(env) }
         }
     }
 
-    private func challenge(_ env: Envelope, on c: NWConnection) {
-        guard let nonce = env.nonce, nonce.count == 32, let fp = peer.fp else { c.cancel(); return }
+    private func challenge(_ env: Envelope, fingerprint: String?, name: String,
+                           send: @escaping ([String: Any]) -> Void, close: @escaping () -> Void) {
+        guard let nonce = env.nonce, nonce.range(of: "^[0-9a-f]{32}$", options: .regularExpression) != nil,
+              let fp = fingerprint else { close(); return }
         if let pc = paired.first(where: { $0.fp == fp }) {
             DispatchQueue.main.async { self.current = pc }
             expectHello = true
-            sendJSON(["type": "hello", "device": pc.device, "token": pc.token], on: c)
+            var hello: [String: Any] = ["type": "hello", "v": 4, "device": pc.device, "token": pc.token]
+            if let listener = reverseListener?.fingerprint, listener.count == 64 { hello["listener"] = listener }
+            send(hello)
             return
         }
         guard let code = pendingCode else {
-            let name = target?.name ?? "this PC"
             let known = paired.contains { $0.name == name }
-            c.cancel()
+            close()
             DispatchQueue.main.async {
                 self.phase = .needsPairing(known
                     ? L("PC identity changed for %@ — if you reinstalled SC Signature there, forget it and pair again", name)
-                    : L("Not paired with %@ — on the PC: tray → Pair a new device, then Settings → Pair", name))
+                    : L("Not paired with %@ — on the PC: Settings → Connection → “Pair a new device…”, then enter the code here", name))
             }
             return
         }
         let dn = Pairing.randomHex(16)
         let key = Pairing.key(code: code, serverNonce: nonce)
         pairNonce = (nonce, dn, key, fp)
-        sendJSON(["type": "pair", "nonce": dn, "name": pendingName,
-                  "proof": Pairing.proof("device", key: key, fp: fp, serverNonce: nonce, deviceNonce: dn)], on: c)
+        var pair: [String: Any] = ["type": "pair", "v": 4, "nonce": dn, "name": pendingName,
+                                    "proof": Pairing.proof("device", key: key, fp: fp, serverNonce: nonce, deviceNonce: dn)]
+        if let listener = reverseListener?.fingerprint, listener.count == 64 { pair["listener"] = listener }
+        send(pair)
     }
 
-    private func pairedReply(_ env: Envelope, on c: NWConnection) {
+    private func pairedReply(_ env: Envelope, name: String, close: @escaping () -> Void) {
         guard let p = pairNonce, let device = env.device, let token = env.token, let proof = env.proof,
               proof == Pairing.proof("server", key: p.key, fp: p.fp, serverNonce: p.server, deviceNonce: p.device)
         else {
-            c.cancel()
-            DispatchQueue.main.async { self.phase = .needsPairing(L("The PC could not prove the code — not paired. Try again")) }
+            close(); DispatchQueue.main.async { self.pairFailed(L("The PC could not prove the code — not paired. Try again")) }
             return
         }
         pendingCode = nil
         pairNonce = nil
         expectHello = true
-        let pc = PairedPC(fp: p.fp, name: env.server ?? target?.name ?? "PC", device: device, token: token, paired: Date())
+        let pc = PairedPC(fp: p.fp, name: env.server ?? target?.name ?? name, device: device, token: token, paired: Date())
         DispatchQueue.main.async {
             self.paired.removeAll { $0.fp == pc.fp }
             self.paired.append(pc)
@@ -471,22 +615,26 @@ final class Link {
         }
     }
 
-    private func refused(_ error: String, on c: NWConnection) {
-        let fp = peer.fp
+    private func refused(_ error: String, fingerprint: String?) {
+        let fp = fingerprint
         pendingCode = nil
-        c.cancel()
         DispatchQueue.main.async {
             switch error {
             case "not_paired", "revoked":
                 if let fp { self.paired.removeAll { $0.fp == fp }; PairingStore.save(self.paired) }
-                self.phase = .needsPairing(error == "revoked" ? L("Removed on the PC — pair again to reconnect")
-                                                              : L("This PC does not know this device (any more) — pair again"))
+                let why = error == "revoked" ? L("Removed on the PC — pair again to reconnect")
+                                               : L("This PC does not know this device (any more) — pair again")
+                if self.pairingInProgress { self.pairFailed(why) } else { self.phase = .needsPairing(why) }
             case "bad_code":
-                self.phase = .needsPairing(L("Wrong code — check it on the PC and try again"))
+                self.pairFailed(L("Wrong code — check the code on the PC screen and enter it again"))
+            case "code_expired":
+                self.pairFailed(L("The code is out of date — the PC already shows a new one. Enter it"))
+            case "too_many_devices":
+                self.pairFailed(L("The PC already has as many devices as it allows — remove one on the PC, then pair again"))
             case "pairing_closed":
-                self.phase = .needsPairing(L("Pairing is not open on the PC — tray → Pair a new device, then try again"))
+                self.pairFailed(L("The Pairing window is not open on the PC — on the PC: Settings → Connection → “Pair a new device…”"))
             default:
-                self.phase = .failed(error)
+                self.pairFailed(L("The PC refused the connection"))
             }
         }
     }
@@ -495,6 +643,9 @@ final class Link {
         lastMessage = Date()
         switch env.type {
         case "hello":
+            protocolVersion = env.v ?? 3
+            controls = nil
+            telemetry = nil
             lastTelemetry = nil
             navigation = FlightNavigation()
             modeTab = nil
@@ -502,23 +653,39 @@ final class Link {
             serverName = env.server ?? target?.name ?? "PC"
             if let n = target?.name { UserDefaults.standard.set(n, forKey: "lastServer") }
             phase = .connected(serverName ?? "PC")
-            oneTap = oneTap.connected()
+            if pairingInProgress {
+                pairOutcome = .init(ok: true, text: L("Connection established: %@", serverName ?? "PC"))
+                pairingInProgress = false
+                pairTimeout?.cancel(); notFoundTimer?.cancel()
+            }
         case "scan":
             if let h = env.history { history = h }
             if let s = env.scan { scan = s }
+        case "status":
+            if case .status("unauthenticated") = env.telemetry {
+                telemetry = Telemetry(status: "unauthenticated")
+            }
         case "telemetry":
-            navigation.updateTelemetry(env.telemetry)
-            telemetry = env.telemetry
-            lastTelemetry = env.telemetry == nil ? nil : Date()
+            guard case .frame(let frame) = env.telemetry else { return }
+            navigation.updateTelemetry(frame)
+            telemetry = frame
+            if let channel = frame.channel { activeChannel = channel }
+            lastTelemetry = Date()
+        case "channels":
+            if let available = env.available { availableChannels = available }
+            if let active = env.active { activeChannel = active }
         case "controls":
             if let g = env.groups {
                 controls = ControlsCatalogue(allowed: env.allowed ?? false, groups: g, actionmaps: env.actionmaps)
             }
         case "command_result":
-            showCommandResult(CommandResult(action: env.action ?? "", ok: env.ok ?? false,
-                                            reason: env.reason ?? "", time: Date()))
+            if env.ok == true { lastResult = nil }
+            else if let reason = env.reason {
+                showCommandResult(CommandResult(action: env.action ?? "", ok: false, reason: reason, time: Date()))
+            }
         case "mode":
-            if let route = navigation.updateMode(env) { modeTab = route; modeSeq += 1 }
+            let before = navigation.previousTab
+            if let route = navigation.updateMode(env) { routePrevious = before; modeTab = route; modeSeq += 1 }
         default:
             break
         }

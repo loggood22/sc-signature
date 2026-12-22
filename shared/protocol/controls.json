@@ -8,66 +8,281 @@
         {
           "action": "v_toggle_landing_system",
           "label": "Landing gear",
-          "binding": "N",
+          "binding": "Game action",
           "bound": true,
-          "source": "default",
-          "hint": "gear"
+          "source": "game",
+          "hint": "gear",
+          "holdable": false
         },
         {
           "action": "v_vtol_toggle",
           "label": "VTOL",
-          "binding": "K",
+          "binding": "Game action",
           "bound": true,
-          "source": "default",
-          "hint": "vtol"
+          "source": "game",
+          "hint": "vtol",
+          "holdable": false
         },
         {
           "action": "v_lights",
           "label": "Lights",
-          "binding": "L",
+          "binding": "Game action",
           "bound": true,
-          "source": "default",
-          "hint": "lights"
+          "source": "game",
+          "hint": "lights",
+          "holdable": false
         },
         {
           "action": "v_ifcs_toggle_esp",
           "label": "ESP",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": "esp"
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "esp",
+          "holdable": false
         },
         {
           "action": "v_ifcs_speed_limiter_toggle",
           "label": "Speed limiter",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": "limiter"
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "limiter",
+          "holdable": false
         },
         {
           "action": "v_ifcs_vector_decoupling_toggle",
           "label": "Coupled / decoupled",
-          "binding": "C",
+          "binding": "Game action",
           "bound": true,
-          "source": "default",
-          "hint": "coupled"
+          "source": "game",
+          "hint": "coupled",
+          "holdable": false
         },
         {
-          "action": "v_toggle_quantum_mode",
+          "action": "v_set_quantum_mode",
           "label": "Quantum mode",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_set_flight_mode",
+          "label": "Flight",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_set_guns_mode",
+          "label": "Guns",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_set_mining_mode",
+          "label": "Mining",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_set_salvage_mode",
+          "label": "Salvage",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_set_refuel_mode",
+          "label": "Refuel",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_master_mode_set_nav",
+          "label": "NAV",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_master_mode_set_scm",
+          "label": "SCM",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_toggle_qdrive_engagement",
+          "label": "Quantum jump",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "quantum",
+          "holdable": false
         },
         {
           "action": "v_flightready",
           "label": "Flight ready",
-          "binding": "RAlt + R",
+          "binding": "Game action",
           "bound": true,
-          "source": "default",
-          "hint": ""
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_flight_advanced_hud_toggle",
+          "label": "Advanced HUD",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_ifcs_command_toggle",
+          "label": "Command behaviour",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_ifcs_core_toggle",
+          "label": "IFCS core",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_ifcs_gravity_compensation_toggle",
+          "label": "Gravity compensation",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_ifcs_proximity_assist_toggle",
+          "label": "Proximity assist",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_ifcs_reset_gmeter_max",
+          "label": "Reset peak G",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_ifcs_speed_limiter_down",
+          "label": "Limiter −",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": true
+        },
+        {
+          "action": "v_ifcs_speed_limiter_up",
+          "label": "Limiter +",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": true
+        },
+        {
+          "action": "v_ifcs_stability_toggle",
+          "label": "Stability",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_ifcs_throttle_set_normal",
+          "label": "Normal throttle",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_ifcs_throttle_set_sticky",
+          "label": "Sticky throttle",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_ifcs_toggle_gforce_safety",
+          "label": "G-safe",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_ifcs_wind_compensation_toggle",
+          "label": "Wind compensation",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_transform_deploy",
+          "label": "Deploy",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_transform_retract",
+          "label": "Retract",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         }
       ]
     },
@@ -80,7 +295,8 @@
           "binding": "F5",
           "bound": true,
           "source": "default",
-          "hint": ""
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "v_engineering_assignment_weapons_decrease",
@@ -88,7 +304,8 @@
           "binding": "LAlt + F5",
           "bound": true,
           "source": "default",
-          "hint": ""
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "v_engineering_assignment_engine_increase",
@@ -96,7 +313,8 @@
           "binding": "F6",
           "bound": true,
           "source": "default",
-          "hint": ""
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "v_engineering_assignment_engine_decrease",
@@ -104,7 +322,8 @@
           "binding": "LAlt + F6",
           "bound": true,
           "source": "default",
-          "hint": ""
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "v_engineering_assignment_shields_increase",
@@ -112,7 +331,8 @@
           "binding": "F7",
           "bound": true,
           "source": "default",
-          "hint": ""
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "v_engineering_assignment_shields_decrease",
@@ -120,7 +340,8 @@
           "binding": "LAlt + F7",
           "bound": true,
           "source": "default",
-          "hint": ""
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "v_engineering_assignment_reset",
@@ -128,7 +349,8 @@
           "binding": "F8",
           "bound": true,
           "source": "default",
-          "hint": ""
+          "hint": "",
+          "holdable": false
         }
       ]
     },
@@ -138,82 +360,110 @@
         {
           "action": "v_power_toggle",
           "label": "Power",
-          "binding": "U",
+          "binding": "Game action",
           "bound": true,
-          "source": "default",
-          "hint": "power"
+          "source": "game",
+          "hint": "power",
+          "holdable": false
         },
         {
           "action": "v_power_toggle_shields",
           "label": "Shields",
-          "binding": "O",
+          "binding": "Game action",
           "bound": true,
-          "source": "default",
-          "hint": "shields"
+          "source": "game",
+          "hint": "shields",
+          "holdable": false
         },
         {
           "action": "v_power_toggle_thrusters",
           "label": "Engines",
-          "binding": "I",
+          "binding": "Game action",
           "bound": true,
-          "source": "default",
-          "hint": "engines"
+          "source": "game",
+          "hint": "engines",
+          "holdable": false
         },
         {
           "action": "v_power_toggle_weapons",
           "label": "Weapons power",
-          "binding": "P",
+          "binding": "Game action",
           "bound": true,
-          "source": "default",
-          "hint": "weapons_power"
+          "source": "game",
+          "hint": "weapons_power",
+          "holdable": false
         },
         {
           "action": "v_toggle_all_doors",
           "label": "Doors",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": "doors"
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "doors",
+          "holdable": false
         },
         {
           "action": "v_open_all_doors",
           "label": "Open doors",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": "doors"
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "doors",
+          "holdable": false
         },
         {
           "action": "v_close_all_doors",
           "label": "Close doors",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": "doors"
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "doors",
+          "holdable": false
         },
         {
           "action": "v_toggle_all_doorlocks",
           "label": "Lock / unlock",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": "locks"
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "locks",
+          "holdable": false
         },
         {
           "action": "v_lock_all_doors",
           "label": "Lock doors",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": "locks"
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "locks",
+          "holdable": false
         },
         {
           "action": "v_unlock_all_doors",
           "label": "Unlock doors",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": "locks"
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "locks",
+          "holdable": false
+        },
+        {
+          "action": "v_lock_all_ports",
+          "label": "Lock ports",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_unlock_all_ports",
+          "label": "Unlock ports",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         }
       ]
     },
@@ -226,7 +476,8 @@
           "binding": "H",
           "bound": true,
           "source": "default",
-          "hint": "decoy"
+          "hint": "decoy",
+          "holdable": false
         },
         {
           "action": "v_weapon_countermeasure_noise_launch",
@@ -234,15 +485,17 @@
           "binding": "J",
           "bound": true,
           "source": "default",
-          "hint": "noise"
+          "hint": "noise",
+          "holdable": false
         },
         {
           "action": "v_weapon_gimbals_state_toggle",
           "label": "Gimbal lock",
-          "binding": "G",
+          "binding": "Game action",
           "bound": true,
-          "source": "default",
-          "hint": "gimbal"
+          "source": "game",
+          "hint": "gimbal",
+          "holdable": false
         },
         {
           "action": "v_weapon_preset_next",
@@ -250,7 +503,8 @@
           "binding": "Wheel down",
           "bound": true,
           "source": "default",
-          "hint": ""
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "v_weapon_preset_prev",
@@ -258,7 +512,71 @@
           "binding": "Wheel up",
           "bound": true,
           "source": "default",
-          "hint": ""
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_target_hail",
+          "label": "Hail target",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_weapon_pip_combination_type_toggle",
+          "label": "Single pips",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_weapon_pip_fade_toggle",
+          "label": "Fading pips",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_weapon_pip_prec_line_toggle",
+          "label": "Precision lines",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_weapon_pip_toggle_lead_lag",
+          "label": "Lag pips",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_weapon_staggered_fire_toggle",
+          "label": "Staggered fire",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_weapon_ui_scale_toggle",
+          "label": "Magnified UI",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         }
       ]
     },
@@ -266,20 +584,49 @@
       "name": "Scanner",
       "buttons": [
         {
-          "action": "v_toggle_scan_mode",
+          "action": "v_set_scan_mode",
           "label": "Scan mode",
-          "binding": "V",
+          "binding": "Game action",
           "bound": true,
-          "source": "default",
-          "hint": ""
+          "source": "game",
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "v_invoke_ping",
           "label": "Ping",
-          "binding": "Tab",
+          "binding": "Game action",
           "bound": true,
-          "source": "default",
-          "hint": ""
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_dec_scan_focus_level",
+          "label": "Focus −",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_inc_scan_focus_level",
+          "label": "Focus +",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_scanning_trigger_scan",
+          "label": "Scan target",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": true
         }
       ]
     },
@@ -289,98 +636,712 @@
         {
           "action": "emote_wave",
           "label": "Wave",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "emote_salute",
           "label": "Salute",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "emote_agree",
           "label": "Agree",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "emote_disagree",
           "label": "Disagree",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "emote_point",
           "label": "Point",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "emote_come",
           "label": "Come here",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "emote_cheer",
           "label": "Cheer",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "emote_clap",
           "label": "Clap",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "emote_laugh",
           "label": "Laugh",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "emote_dance",
           "label": "Dance",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "emote_sit",
           "label": "Sit",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         },
         {
           "action": "emote_wait",
           "label": "Wait",
-          "binding": "no key bound",
-          "bound": false,
-          "source": "default",
-          "hint": ""
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_angry",
+          "label": "Angry",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_atease",
+          "label": "At ease",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_attention",
+          "label": "Attention",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_blah",
+          "label": "Blah blah",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_bored",
+          "label": "Bored",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_bow",
+          "label": "Bow",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_burp",
+          "label": "Burp",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_chicken",
+          "label": "Chicken",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_cry",
+          "label": "Cry",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_failure",
+          "label": "Failure",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_flex",
+          "label": "Flex",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_flirt",
+          "label": "Flirt",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_gasp",
+          "label": "Gasp",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_gloat",
+          "label": "Gloat",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_greet",
+          "label": "Greet",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_launch",
+          "label": "Launch",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_rude",
+          "label": "Rude",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_sleep",
+          "label": "Sleep",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_smell",
+          "label": "Smell",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_taunt",
+          "label": "Taunt",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_threaten",
+          "label": "Threaten",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "emote_whistle",
+          "label": "Whistle",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        }
+      ]
+    },
+    {
+      "name": "Player",
+      "buttons": [
+        {
+          "action": "mobiglas",
+          "label": "mobiGlas",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "toggleEquipHelmet",
+          "label": "Helmet",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "toggle_flashlight",
+          "label": "Flashlight",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_starmap",
+          "label": "Star map",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "visor_wipe",
+          "label": "Wipe visor",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "pc_pit_inventory",
+          "label": "Inventory",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        }
+      ]
+    },
+    {
+      "name": "Head tracking & VR",
+      "buttons": [
+        {
+          "action": "foip_cyclechannel",
+          "label": "FOIP channel",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "foip_viewownplayer",
+          "label": "View self",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": true
+        },
+        {
+          "action": "headtrack_enabled",
+          "label": "Head tracking",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "headtrack_recenter_device",
+          "label": "Centre tracking",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "hmd_recenter",
+          "label": "Centre VR",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "hmd_theater_mode_toggle",
+          "label": "Theatre mode",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "hmd_toggle",
+          "label": "VR headset",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        }
+      ]
+    },
+    {
+      "name": "Seat",
+      "buttons": [
+        {
+          "action": "v_enter_remote_turret_1",
+          "label": "Remote turret 1",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_enter_remote_turret_2",
+          "label": "Remote turret 2",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_enter_remote_turret_3",
+          "label": "Remote turret 3",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        }
+      ]
+    },
+    {
+      "name": "Lights",
+      "buttons": [
+        {
+          "action": "v_light_amplification_toggle",
+          "label": "Night vision",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        }
+      ]
+    },
+    {
+      "name": "Docking",
+      "buttons": [
+        {
+          "action": "v_toggle_docking_request",
+          "label": "Docking request",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_atc_loading_area_request",
+          "label": "Loading area",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_atc_request",
+          "label": "Call ATC",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        }
+      ]
+    },
+    {
+      "name": "Mining",
+      "buttons": [
+        {
+          "action": "v_mining_use_consumable1",
+          "label": "Consumable 1",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_mining_use_consumable2",
+          "label": "Consumable 2",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_mining_use_consumable3",
+          "label": "Consumable 3",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_mining_use_permanent_modifier",
+          "label": "Permanent module",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_toggle_mining_laser_type",
+          "label": "Laser type",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        }
+      ]
+    },
+    {
+      "name": "Salvage",
+      "buttons": [
+        {
+          "action": "tractor_beam_vehicle_decrease_distance",
+          "label": "Tractor closer",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "tractor_beam_vehicle_increase_distance",
+          "label": "Tractor farther",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_cycle_modifiers_focused",
+          "label": "Focused module",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_cycle_modifiers_left",
+          "label": "Left module",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_cycle_modifiers_right",
+          "label": "Right module",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_cycle_modifiers_structural",
+          "label": "Structural module",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_decrease_beam_spacing",
+          "label": "Spacing −",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_focus_all_heads",
+          "label": "All heads",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_focus_disintegrate",
+          "label": "Disintegrate",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_focus_fracture",
+          "label": "Fracture",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_focus_left",
+          "label": "Focus left",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_focus_right",
+          "label": "Focus right",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_increase_beam_spacing",
+          "label": "Spacing +",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_reset_gimbal",
+          "label": "Reset gimbal",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_toggle_beam_spacing_axis",
+          "label": "Spacing axis",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
+        },
+        {
+          "action": "v_salvage_toggle_gimbal_mode",
+          "label": "Gimbal mode",
+          "binding": "Game action",
+          "bound": true,
+          "source": "game",
+          "hint": "",
+          "holdable": false
         }
       ]
     }

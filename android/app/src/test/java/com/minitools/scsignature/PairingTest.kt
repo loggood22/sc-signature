@@ -45,10 +45,10 @@ class PairingTest {
         assertEquals("hello", login["type"]!!.jsonPrimitive.content)
         assertNull(login["pin"])
         val pair = Wire.json.parseToJsonElement(Outgoing.pair("f".repeat(32), "Pixel", "5".repeat(64))).jsonObject
-        assertEquals(setOf("type", "nonce", "name", "proof"), pair.keys)
+        assertEquals(setOf("type", "nonce", "name", "proof", "v"), pair.keys)
         val ch = Wire.decode(File(shared, "protocol/challenge.json").readText())
         assertEquals("challenge", ch.type)
-        assertEquals(2, ch.v)
+        assertEquals(4, ch.v)   // protocol 4 since 0.9.1 (docs/PROTOCOL.md "Version 4"); v2 devices do not gate on it
         assertTrue(ch.pairing == true)
         assertEquals(32, ch.nonce!!.length)
     }

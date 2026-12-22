@@ -13,7 +13,7 @@ import pytest
 
 from sc_signature import netguard, pairing
 from sc_signature.lanserver import (LanServer, Lockout, RateLimit, bind_allowed, local_addresses, local_networks,
-                                    parse_command, peer_allowed)
+                                    parse_command, parse_set_channel, peer_allowed)
 
 from lanclient import login, open_ws, pair, tls_context
 
@@ -310,7 +310,7 @@ def test_code_pairing_integration_uses_the_device_protocol_and_writes_safe_link_
         assert ws is not None
         hello = json.loads(await ws.recv())
         scan = json.loads(await ws.recv())
-        assert hello["type"] == "hello" and hello["v"] == 2
+        assert hello["type"] == "hello" and hello["v"] == 4
         assert hello["device"] == paired["device"] and scan["type"] == "scan"
         await ws.close()
         return paired
@@ -319,7 +319,7 @@ def test_code_pairing_integration_uses_the_device_protocol_and_writes_safe_link_
     text = server.link_log.path.read_text(encoding="utf-8")
     assert "TLS established" in text
     assert "WebSocket handshake accepted" in text
-    assert "challenge sent protocol=2 pairing_window=open" in text
+    assert "challenge sent protocol=4 pairing_window=open" in text
     assert "code pairing accepted" in text
     assert "authenticated; sending hello" in text
     assert code not in text and pairing.show_code(code) not in text
@@ -450,6 +450,24 @@ def test_only_checked_messages_do_anything(server):
     assert commands == [("v_lights", "Max's iPad")]
 
 
+def test_paired_channel_setting_does_not_use_the_game_command_callback(server):
+    selected, commands = [], []
+    server.on_set_channel = selected.append
+    server.on_command = lambda action, source: (commands.append(action), (True, "pressed"))[1]
+    code = server.window.open()
+
+    async def go():
+        ws, _ = await pair(server.port, code)
+        await ws.recv()                            # hello
+        await ws.recv()                            # scan
+        await ws.send(json.dumps({"type": "set_channel", "channel": "PTU"}))
+        await asyncio.sleep(0.05)
+        await ws.close()
+
+    run(go())
+    assert selected == ["PTU"] and commands == []
+
+
 def test_message_flood_is_cut(server):
     calls = []
     server.on_command = lambda action, source: (calls.append(action), (True, ""))[1]
@@ -469,6 +487,11 @@ def test_parsers():
     assert parse_command({"action": "v_lights", "id": 5}) == ("v_lights", 5)
     assert parse_command({"action": "v_lights", "id": True}) == ("v_lights", None)
     assert parse_command({"action": "V_LIGHTS"}) is None and parse_command({"action": ["v_lights"]}) is None
+    # This has its own narrow grammar and never reaches the game-control callback.
+    assert parse_set_channel({"type": "set_channel", "channel": "auto"}) == "auto"
+    assert parse_set_channel({"type": "set_channel", "channel": "PTU"}) == "PTU"
+    assert parse_set_channel({"type": "set_channel", "channel": "ptu"}) is None
+    assert parse_set_channel({"type": "set_channel", "channel": "../LIVE"}) is None
 
 
 def test_lockout_and_rate_limit_units():

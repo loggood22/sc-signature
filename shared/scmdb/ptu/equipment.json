@@ -1,0 +1,1336 @@
+{
+  "channel": "ptu",
+  "dataChannel": "live",
+  "fpsTools": [
+    {
+      "manufacturer": "Greycat Industrial",
+      "miningBeam": {
+        "damagePerSecond": 0.1,
+        "fullDamageRange": 10.0,
+        "zeroDamageRange": 10.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Pyro RYT Multi-Tool",
+      "throttleLerpSpeed": 10.0,
+      "throttleMinimum": 0.001
+    }
+  ],
+  "gadgets": [
+    {
+      "manufacturer": "Shubin Interstellar",
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 60.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": -30.0,
+        "resistance": -25.0,
+        "shatterDamage": 0.0
+      },
+      "name": "OptiMax"
+    },
+    {
+      "manufacturer": "Shubin Interstellar",
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": -35.0,
+        "optimalChargeRate": -30.0,
+        "optimalChargeWindowSize": 100.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Waveshift"
+    },
+    {
+      "manufacturer": "Shubin Interstellar",
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": -20.0,
+        "instability": 0.0,
+        "optimalChargeRate": 100.0,
+        "optimalChargeWindowSize": 50.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Okunis"
+    },
+    {
+      "manufacturer": "Shubin Interstellar",
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 15.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 50.0,
+        "resistance": -50.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Sabir"
+    },
+    {
+      "manufacturer": "Thermyte Concern",
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 30.0,
+        "instability": -70.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 10.0,
+        "shatterDamage": 0.0
+      },
+      "name": "BoreMax"
+    },
+    {
+      "manufacturer": "Thermyte Concern",
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 30.0,
+        "instability": -35.0,
+        "optimalChargeRate": 50.0,
+        "optimalChargeWindowSize": -30.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Stalwart"
+    }
+  ],
+  "gameVersion": "5.0.0-live.13468618",
+  "globalParams": {
+    "fps": {
+      "cSCUPerVolume": 3.0,
+      "controlledBreakingDecayRate": 0.5,
+      "controlledBreakingFillRate": 0.5,
+      "controlledBreakingFillRateDanger": 0.7,
+      "dangerBreakingDecayRate": 0.3,
+      "dangerBreakingFillRate": 0.3,
+      "dangerBreakingFillRateExponent": 2.0,
+      "dangerPoolFactor": 80.0,
+      "decayPerMass": 0.2,
+      "defaultMass": 0.001,
+      "defaultVolume": 1.0,
+      "instabilityCurveFactor": 1.0,
+      "instabilityWavePeriod": 3.0,
+      "instabilityWaveVariance": 1.0,
+      "optimalWindowFactor": 0.5,
+      "optimalWindowMaxSize": 0.7,
+      "optimalWindowSize": 0.5,
+      "optimalWindowThinnessCurveFactor": 0.7,
+      "powerCapacityPerMass": 5.0,
+      "resistanceCurveFactor": 0.33
+    },
+    "laser": {
+      "throttleAccFactor": 2.0,
+      "throttleAccPeriod": 0.1,
+      "throttleChangePerAction": 0.01,
+      "throttleHoldAccFactor": 0.25
+    },
+    "ship": {
+      "cSCUPerVolume": 0.7,
+      "controlledBreakingDecayRate": 0.5,
+      "controlledBreakingFillRate": 0.5,
+      "controlledBreakingFillRateDanger": 0.7,
+      "dangerBreakingDecayRate": 0.1,
+      "dangerBreakingFillRate": 0.3,
+      "dangerBreakingFillRateExponent": 2.0,
+      "dangerPoolFactor": 560.0,
+      "decayPerMass": 0.2,
+      "defaultMass": 100.0,
+      "defaultVolume": 5122.499,
+      "instabilityCurveFactor": 1.0,
+      "instabilityWavePeriod": 3.0,
+      "instabilityWaveVariance": 1.0,
+      "optimalWindowFactor": 0.75,
+      "optimalWindowMaxSize": 0.5,
+      "optimalWindowSize": 0.1,
+      "optimalWindowThinnessCurveFactor": 0.7,
+      "powerCapacityPerMass": 10.0,
+      "resistanceCurveFactor": 0.6
+    },
+    "vehicle": {
+      "cSCUPerVolume": 3.0,
+      "controlledBreakingDecayRate": 0.5,
+      "controlledBreakingFillRate": 0.5,
+      "controlledBreakingFillRateDanger": 0.7,
+      "dangerBreakingDecayRate": 0.3,
+      "dangerBreakingFillRate": 0.3,
+      "dangerBreakingFillRateExponent": 2.0,
+      "dangerPoolFactor": 560.0,
+      "decayPerMass": 0.2,
+      "defaultMass": 0.001,
+      "defaultVolume": 4.0,
+      "instabilityCurveFactor": 1.0,
+      "instabilityWavePeriod": 3.0,
+      "instabilityWaveVariance": 1.0,
+      "optimalWindowFactor": 0.5,
+      "optimalWindowMaxSize": 0.5,
+      "optimalWindowSize": 0.4,
+      "optimalWindowThinnessCurveFactor": 1.0,
+      "powerCapacityPerMass": 4.0,
+      "resistanceCurveFactor": 0.33
+    }
+  },
+  "lasers": [
+    {
+      "extractionBeam": {
+        "damagePerSecond": 1295.0,
+        "fullDamageRange": 40.0,
+        "zeroDamageRange": 45.0
+      },
+      "grade": 1,
+      "manufacturer": "Drake Interplanetary",
+      "miningBeam": {
+        "damagePerSecond": 3900.0,
+        "fullDamageRange": 40.0,
+        "zeroDamageRange": 45.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 40.0,
+        "instability": 35.0,
+        "optimalChargeRate": -40.0,
+        "optimalChargeWindowSize": 40.0,
+        "resistance": 25.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 2,
+      "name": "Pitman Mining Laser",
+      "size": 1,
+      "throttleLerpSpeed": 7.0,
+      "throttleMinimum": 0.2,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 1295.0,
+        "fullDamageRange": 40.0,
+        "zeroDamageRange": 45.0
+      },
+      "grade": 1,
+      "manufacturer": "31907472-a884-4ebc-86db-cd4f7797e514",
+      "miningBeam": {
+        "damagePerSecond": 3150.0,
+        "fullDamageRange": 40.0,
+        "zeroDamageRange": 45.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 40.0,
+        "instability": 35.0,
+        "optimalChargeRate": -40.0,
+        "optimalChargeWindowSize": 40.0,
+        "resistance": 25.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 2,
+      "name": "item_Mining_MiningLaser_GAMA_Hyun_S1_Name",
+      "size": 1,
+      "throttleLerpSpeed": 7.0,
+      "throttleMinimum": 0.2,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": null,
+      "grade": 1,
+      "manufacturer": "Shubin Interstellar",
+      "miningBeam": {
+        "damagePerSecond": 0.8,
+        "fullDamageRange": 5.0,
+        "zeroDamageRange": 15.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": -40.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 2,
+      "name": "Arbor MHV Mining Laser",
+      "size": 0,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.2,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 1850.0,
+        "fullDamageRange": 60.0,
+        "zeroDamageRange": 180.0
+      },
+      "grade": 1,
+      "manufacturer": "Greycat Industrial",
+      "miningBeam": {
+        "damagePerSecond": 2340.0,
+        "fullDamageRange": 60.0,
+        "zeroDamageRange": 180.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 30.0,
+        "instability": -35.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 40.0,
+        "resistance": 25.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 1,
+      "name": "Arbor MH1 Mining Laser",
+      "size": 1,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.05,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 2590.0,
+        "fullDamageRange": 90.0,
+        "zeroDamageRange": 270.0
+      },
+      "grade": 1,
+      "manufacturer": "Greycat Industrial",
+      "miningBeam": {
+        "damagePerSecond": 2900.0,
+        "fullDamageRange": 90.0,
+        "zeroDamageRange": 270.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 40.0,
+        "instability": -35.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 40.0,
+        "resistance": 25.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 2,
+      "name": "Arbor MH2 Mining Laser",
+      "size": 2,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.05,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 1850.0,
+        "fullDamageRange": 30.0,
+        "zeroDamageRange": 90.0
+      },
+      "grade": 1,
+      "manufacturer": "Shubin Interstellar",
+      "miningBeam": {
+        "damagePerSecond": 3120.0,
+        "fullDamageRange": 30.0,
+        "zeroDamageRange": 90.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 30.0,
+        "instability": -10.0,
+        "optimalChargeRate": 40.0,
+        "optimalChargeWindowSize": -60.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 1,
+      "name": "Lancet MH1 Mining Laser",
+      "size": 1,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.2,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 2590.0,
+        "fullDamageRange": 45.0,
+        "zeroDamageRange": 135.0
+      },
+      "grade": 1,
+      "manufacturer": "Shubin Interstellar",
+      "miningBeam": {
+        "damagePerSecond": 4350.0,
+        "fullDamageRange": 45.0,
+        "zeroDamageRange": 135.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 40.0,
+        "instability": -10.0,
+        "optimalChargeRate": 40.0,
+        "optimalChargeWindowSize": -60.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 2,
+      "name": "Lancet MH2 Mining Laser",
+      "size": 2,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.3,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 1000.0,
+        "fullDamageRange": 100.0,
+        "zeroDamageRange": 150.0
+      },
+      "grade": 1,
+      "manufacturer": "Greycat Industrial",
+      "miningBeam": {
+        "damagePerSecond": 1850.0,
+        "fullDamageRange": 30.0,
+        "zeroDamageRange": 150.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 1,
+      "name": "Arbor MH1 Mining Laser",
+      "size": 1,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.001,
+      "vehicleBuiltIn": "ARGO MPUV-1T"
+    },
+    {
+      "extractionBeam": null,
+      "grade": 1,
+      "manufacturer": "Shubin Interstellar",
+      "miningBeam": {
+        "damagePerSecond": 0.8,
+        "fullDamageRange": 8.0,
+        "zeroDamageRange": 18.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": 30.0,
+        "optimalChargeRate": 20.0,
+        "optimalChargeWindowSize": 40.0,
+        "resistance": -40.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 2,
+      "name": "S00 Hofstede",
+      "size": 0,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.2,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 1295.0,
+        "fullDamageRange": 45.0,
+        "zeroDamageRange": 135.0
+      },
+      "grade": 1,
+      "manufacturer": "Shubin Interstellar",
+      "miningBeam": {
+        "damagePerSecond": 2600.0,
+        "fullDamageRange": 45.0,
+        "zeroDamageRange": 135.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 30.0,
+        "instability": 10.0,
+        "optimalChargeRate": 20.0,
+        "optimalChargeWindowSize": 60.0,
+        "resistance": -30.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 1,
+      "name": "Hofstede-S1 Mining Laser",
+      "size": 1,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.05,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 1295.0,
+        "fullDamageRange": 60.0,
+        "zeroDamageRange": 180.0
+      },
+      "grade": 1,
+      "manufacturer": "Shubin Interstellar",
+      "miningBeam": {
+        "damagePerSecond": 4060.0,
+        "fullDamageRange": 60.0,
+        "zeroDamageRange": 180.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 40.0,
+        "instability": 10.0,
+        "optimalChargeRate": 20.0,
+        "optimalChargeWindowSize": 60.0,
+        "resistance": -30.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 2,
+      "name": "Hofstede-S2 Mining Laser",
+      "size": 2,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.1,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": null,
+      "grade": 1,
+      "manufacturer": "Shubin Interstellar",
+      "miningBeam": {
+        "damagePerSecond": 0.8,
+        "fullDamageRange": 5.0,
+        "zeroDamageRange": 15.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": 30.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 40.0,
+        "resistance": -40.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 2,
+      "name": "Lawson Mining Laser",
+      "size": 0,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.2,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 2220.0,
+        "fullDamageRange": 45.0,
+        "zeroDamageRange": 135.0
+      },
+      "grade": 1,
+      "manufacturer": "Shubin Interstellar",
+      "miningBeam": {
+        "damagePerSecond": 3120.0,
+        "fullDamageRange": 45.0,
+        "zeroDamageRange": 135.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 30.0,
+        "instability": 35.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 20.0,
+        "resistance": -45.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 0,
+      "name": "Klein-S1 Mining Laser",
+      "size": 1,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.15,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 2775.0,
+        "fullDamageRange": 60.0,
+        "zeroDamageRange": 180.0
+      },
+      "grade": 1,
+      "manufacturer": "Shubin Interstellar",
+      "miningBeam": {
+        "damagePerSecond": 4350.0,
+        "fullDamageRange": 60.0,
+        "zeroDamageRange": 180.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 40.0,
+        "instability": 35.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 20.0,
+        "resistance": -45.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 1,
+      "name": "Klein-S2 Mining Laser",
+      "size": 2,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.2,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": null,
+      "grade": 1,
+      "manufacturer": "Thermyte Concern",
+      "miningBeam": {
+        "damagePerSecond": 1.0,
+        "fullDamageRange": 8.0,
+        "zeroDamageRange": 18.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 20.0,
+        "optimalChargeWindowSize": -40.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 2,
+      "name": "S0 Helix",
+      "size": 0,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.15,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 1850.0,
+        "fullDamageRange": 15.0,
+        "zeroDamageRange": 45.0
+      },
+      "grade": 1,
+      "manufacturer": "Thermyte Concern",
+      "miningBeam": {
+        "damagePerSecond": 3900.0,
+        "fullDamageRange": 15.0,
+        "zeroDamageRange": 45.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 30.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": -40.0,
+        "resistance": -30.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 2,
+      "name": "Helix I Mining Laser",
+      "size": 1,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.2,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 2590.0,
+        "fullDamageRange": 30.0,
+        "zeroDamageRange": 90.0
+      },
+      "grade": 1,
+      "manufacturer": "Thermyte Concern",
+      "miningBeam": {
+        "damagePerSecond": 4930.0,
+        "fullDamageRange": 30.0,
+        "zeroDamageRange": 90.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 40.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": -40.0,
+        "resistance": -30.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 3,
+      "name": "Helix II Mining Laser",
+      "size": 2,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.3,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 2775.0,
+        "fullDamageRange": 45.0,
+        "zeroDamageRange": 135.0
+      },
+      "grade": 1,
+      "manufacturer": "Thermyte Concern",
+      "miningBeam": {
+        "damagePerSecond": 2600.0,
+        "fullDamageRange": 45.0,
+        "zeroDamageRange": 135.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 30.0,
+        "instability": -10.0,
+        "optimalChargeRate": -40.0,
+        "optimalChargeWindowSize": 20.0,
+        "resistance": 10.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 2,
+      "name": "Impact I Mining Laser",
+      "size": 1,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.2,
+      "vehicleBuiltIn": null
+    },
+    {
+      "extractionBeam": {
+        "damagePerSecond": 3145.0,
+        "fullDamageRange": 60.0,
+        "zeroDamageRange": 180.0
+      },
+      "grade": 1,
+      "manufacturer": "Thermyte Concern",
+      "miningBeam": {
+        "damagePerSecond": 4060.0,
+        "fullDamageRange": 60.0,
+        "zeroDamageRange": 180.0
+      },
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 40.0,
+        "instability": -10.0,
+        "optimalChargeRate": -40.0,
+        "optimalChargeWindowSize": 20.0,
+        "resistance": 10.0,
+        "shatterDamage": 0.0
+      },
+      "moduleSlots": 3,
+      "name": "Impact II Mining Laser",
+      "size": 2,
+      "throttleLerpSpeed": 6.5,
+      "throttleMinimum": 0.3,
+      "vehicleBuiltIn": null
+    }
+  ],
+  "modules": [
+    {
+      "charges": 5,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": 60.0,
+      "manufacturer": "Greycat Industrial",
+      "miningDamageMultiplier": 1.35,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 15.5,
+        "shatterDamage": -30.0
+      },
+      "name": "Brandt Module",
+      "size": 1,
+      "type": "active"
+    },
+    {
+      "charges": 6,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": 30.0,
+      "manufacturer": "Greycat Industrial",
+      "miningDamageMultiplier": 1.15,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 30.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Clearcut Module",
+      "size": 1,
+      "type": "active"
+    },
+    {
+      "charges": 6,
+      "extractionMultiplier": 1.5,
+      "grade": 1,
+      "lifetime": 60.0,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": -60.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 15.5,
+        "shatterDamage": 0.0
+      },
+      "name": "Forel Module",
+      "size": 1,
+      "type": "active"
+    },
+    {
+      "charges": 3,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": 15.0,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 60.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": -20.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": -15.5,
+        "shatterDamage": 0.0
+      },
+      "name": "Lifeline Module",
+      "size": 1,
+      "type": "active"
+    },
+    {
+      "charges": 5,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": 60.0,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 0.85,
+      "modifiers": {
+        "catastrophicChargeRate": -80.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": -10.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Optimum Module",
+      "size": 1,
+      "type": "active"
+    },
+    {
+      "charges": 10,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": 20.0,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 0.85,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": -24.8,
+        "shatterDamage": -10.0
+      },
+      "name": "Rime Module",
+      "size": 1,
+      "type": "active"
+    },
+    {
+      "charges": 6,
+      "extractionMultiplier": 0.85,
+      "grade": 1,
+      "lifetime": 30.0,
+      "manufacturer": "Thermyte Concern",
+      "miningDamageMultiplier": 1.35,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": -10.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 0.0,
+        "shatterDamage": -10.0
+      },
+      "name": "Stampede Module",
+      "size": 1,
+      "type": "active"
+    },
+    {
+      "charges": 7,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": 15.0,
+      "manufacturer": "Thermyte Concern",
+      "miningDamageMultiplier": 1.5,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": 10.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": -15.5,
+        "shatterDamage": 0.0
+      },
+      "name": "Surge Module",
+      "size": 1,
+      "type": "active"
+    },
+    {
+      "charges": 5,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": 60.0,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": -60.0,
+        "clusterFactor": 0.0,
+        "filter": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 60.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 0.0,
+        "shatterDamage": 40.0
+      },
+      "name": "Torpid Module",
+      "size": 1,
+      "type": "active"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 0.85,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Greycat Industrial",
+      "miningDamageMultiplier": 1.15,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": -15.5,
+        "shatterDamage": 0.0
+      },
+      "name": "Deluge Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 0.85,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 20.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "FLTR Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 0.9,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 23.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "FLTR-L Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 0.95,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 24.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "FLTR-XL Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Thermyte Concern",
+      "miningDamageMultiplier": 0.85,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 30.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Focus Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Thermyte Concern",
+      "miningDamageMultiplier": 0.9,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 37.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Focus II Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Thermyte Concern",
+      "miningDamageMultiplier": 0.95,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 40.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Focus III Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 0.85,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Greycat Industrial",
+      "miningDamageMultiplier": 1.02,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": -24.8,
+        "shatterDamage": 0.0
+      },
+      "name": "Overrun Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.15,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": -10.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Rieger Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.2,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": -3.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Rieger-C2 Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.25,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": -1.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Rieger-C3 Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Thermyte Concern",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 30.0,
+        "optimalChargeWindowSize": -10.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Torrent Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Thermyte Concern",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 35.0,
+        "optimalChargeWindowSize": -3.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Torrent II Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 1.0,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Thermyte Concern",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": 45.0,
+        "optimalChargeWindowSize": -1.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Torrent III Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 1.15,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": -20.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Vaux Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 1.2,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": -15.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Vaux-C2 Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 1.25,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "instability": 0.0,
+        "optimalChargeRate": -5.0,
+        "optimalChargeWindowSize": 0.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "Vaux-C3 Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 0.85,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 5.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 15.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "XTR Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 0.9,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 5.75,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 22.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "XTR-L Module",
+      "size": 1,
+      "type": "passive"
+    },
+    {
+      "charges": 1,
+      "extractionMultiplier": 0.95,
+      "grade": 1,
+      "lifetime": null,
+      "manufacturer": "Shubin Interstellar",
+      "miningDamageMultiplier": 1.0,
+      "modifiers": {
+        "catastrophicChargeRate": 0.0,
+        "clusterFactor": 0.0,
+        "filter": 6.0,
+        "instability": 0.0,
+        "optimalChargeRate": 0.0,
+        "optimalChargeWindowSize": 25.0,
+        "resistance": 0.0,
+        "shatterDamage": 0.0
+      },
+      "name": "XTR-XL Module",
+      "size": 1,
+      "type": "passive"
+    }
+  ],
+  "schema": 1
+}

@@ -48,7 +48,58 @@ class DemoTourGenerator(private val seed: Long = DEFAULT_SEED) {
         return telemetry(ships[shipIndex], safeTick % TICKS_PER_SHIP, shipIndex)
     }
 
-    fun stillTelemetry(): Telemetry = telemetry(ships[1], 31, 1)
+    fun stillTelemetry(scene: String? = null): Telemetry {
+        val base = telemetry(ships[1], 31, 1)
+        val live = ChannelInfo("LIVE", "5.0.205.33738")
+        if (scene == "auth") return Telemetry(status = "unauthenticated", channel = live)
+        // Only public location names from the anonymised New Babbage fixture. No identity or balance.
+        if (scene == "foot") {
+            val location = ActorLocation(listOf("Stanton System", "Stanton", "microTech", "New Babbage")
+                .map { LocationName(displayName = it) }, LocationName(displayName = "microTech"), false)
+            val actor = ActorFrame(Vitals(Gauge(100.0, 100.0), Gauge(1.0, 1.0), Gauge(100.0, 100.0),
+                Gauge(100.0, 100.0), Gauge(36.5, 100.0), 62.68, 1.0, 1.0),
+                ActorState(locomotion = "ON_FOOT", location = location), ActorEnvironment(21.0, null, true))
+            return Telemetry(status = "demo", context = "on_foot", channel = live,
+                frames = Frames(actor = actor, game = GameFrame("IN_GAME", false, "SC_Default")))
+        }
+        if (scene == "contract") {
+            val details = ContractDetails("Delivery: Port Tressler", "Covalex",
+                ContractObjective("Deliver the package to Port Tressler"), 1, 2)
+            val actor = base.frames?.actor
+            return base.copy(channel = live, frames = base.frames?.copy(
+                actor = actor?.copy(state = actor.state?.copy(trackedContract = ActorContract(details))),
+                game = GameFrame("IN_GAME")))
+        }
+        val vehicle = base.vehicle ?: return base
+        val shotVehicle = vehicle.copy(
+            health = .87,
+            masterMode = MasterMode("NAVIGATION", true),
+            quantumTravel = QuantumTravel("ALIGNING", 1.0, .64, LocationName(displayName = "ARC-L1"), 200.0, 21_400_000_000.0),
+        )
+        val game = GameFrame("IN_GAME", scene == "menu", "SC_Default",
+            if (scene == "game") GameDebug(59.8, GameNetwork(42.0, .1), "Stanton Simulator") else null)
+        val frames = base.frames ?: return base
+        val actor = frames.actor
+        val shot = frames.copy(vehicle = VehicleFrame(shotVehicle), game = game)
+        val result = when (scene) {
+            "mining", "salvage", "turret" -> shot.copy(actor = actor?.copy(state = actor.state?.copy(operatorMode = scene.uppercase())))
+            "performance" -> shot.copy(game = game.copy(debug = GameDebug(60.0, GameNetwork(42.0, null, 240000, 84000),
+                frameTimeMs = 16.7, mainThreadMs = 9.0, renderThreadMs = 11.0, gpuMs = 14.0,
+                vram = VideoMemory(8120, 12000), server = ServerPerformance(30.0, 29.0, 49.0, 2),
+                universeTimeUnixMs = 30928536000000)))
+            "mission", "data" -> shot.copy(header = FrameHeader(1795000000000),
+                actor = actor?.copy(state = actor.state?.copy(missions = listOf(
+                    ContractDetails("Delivery", "Covalex", ContractObjective("Deliver to Port Tressler"), 1, 3,
+                        1795002520000, "a", "tracked", reward = "12500", systems = listOf("Stanton"),
+                        blueprints = listOf(MissionBlueprint("87e05846-69fd-4328-a809-5fd78c31c86c", "Aves Arms"))),
+                    ContractDetails("Patrol", currentObjective = ContractObjective("Reach the beacon"), contractId = "b", status = "active"),
+                    ContractDetails("Survey", contractId = "c", status = "done", reputation = "50")))))
+            "activity" -> shot.copy(activity = listOf(ActivityItem("09:41:00", "hangar"),
+                ActivityItem("09:34:07", "shop", "MedPen · 100 aUEC · Success")))
+            else -> shot
+        }
+        return base.copy(channel = live, frames = result)
+    }
 
     fun telemetry(profile: DemoShipProfile, localTick: Int, shipIndex: Int = 0): Telemetry {
         val tick = localTick.coerceIn(0, TICKS_PER_SHIP - 1)
@@ -76,10 +127,32 @@ class DemoTourGenerator(private val seed: Long = DEFAULT_SEED) {
             shields[sector] = value.coerceIn(.35, 1.0)
         }
 
+        val quantumState: String
+        val spool: Double
+        val calibration: Double
+        val eta: Double
+        val distance: Double
+        when (tick) {
+            in 0..7 -> { quantumState = "OFF"; spool = 0.0; calibration = 0.0; eta = 0.0; distance = 0.0 }
+            in 8..15 -> { quantumState = "IDLE"; spool = 0.0; calibration = 0.0; eta = 0.0; distance = 12_345_678.0 }
+            in 16..25 -> {
+                quantumState = "ALIGNING"; spool = (tick - 16) / 9.0; calibration = (tick - 16) / 12.0
+                eta = 42.0; distance = 12_345_678.0
+            }
+            in 26..40 -> {
+                quantumState = "TRAVELING"; spool = 1.0; calibration = 1.0
+                eta = (41 - tick) * 3.0; distance = (41 - tick) / 15.0 * 12_345_678.0
+            }
+            in 41..50 -> {
+                quantumState = "COOLDOWN"; spool = 0.0; calibration = (50 - tick) / 9.0
+                eta = 0.0; distance = 0.0
+            }
+            else -> { quantumState = "IDLE"; spool = 0.0; calibration = 0.0; eta = 0.0; distance = 0.0 }
+        }
         val ann = linkedMapOf(
             "pwr" to "NOMINAL", "wpn" to "NOMINAL", "thr" to "NOMINAL",
             "shld" to if (tick in 22..42) "MINOR_ON" else "NOMINAL",
-            "cool" to "NOMINAL", "qdrv" to "OFF", "radr" to "NOMINAL",
+            "cool" to "NOMINAL", "qdrv" to if (quantumState == "OFF") "OFF" else "NOMINAL", "radr" to "NOMINAL",
             "prox" to "NOMINAL", "hit" to if (tick in 21..25) "MAJOR_ON" else "NOMINAL", "misl" to "NOMINAL",
         )
         val boostOn = tick in 13..23
@@ -102,7 +175,19 @@ class DemoTourGenerator(private val seed: Long = DEFAULT_SEED) {
             "ifcsCoupled" to availability(true, true),
             "ifcsEsp" to availability(true, true),
             "ifcsGSafe" to availability(true, true),
-            "ifcsCruiseMode" to availability(true, tick in 20..39),
+            "ifcsGravityCompensation" to JsonPrimitive(true),
+            "ifcsSpacebreakEnablesBoost" to JsonPrimitive(true),
+            "ifcsProximityAssistLanding" to JsonPrimitive(true),
+            "ifcsStability" to JsonPrimitive(true),
+            "ifcsCore" to JsonPrimitive(false),
+            "ifcsWindCompensation" to JsonPrimitive(true),
+            "ifcsCommandBehaviour" to JsonPrimitive(true),
+            "ifcsGSafeDisabledByBoost" to JsonPrimitive(false),
+            "advancedHudEnabledScm" to JsonPrimitive(true),
+            "advancedHudEnabledNav" to JsonPrimitive(true),
+            "advancedHudLabels" to JsonPrimitive(false),
+            "coursePrediction" to JsonPrimitive(true),
+            "flightLightAmplification" to JsonPrimitive(true),
             "ifcsSpeedLimiter" to availability(true, false),
             "ifcsProximityAssist" to availability(true, true),
         )
@@ -123,8 +208,12 @@ class DemoTourGenerator(private val seed: Long = DEFAULT_SEED) {
                 "shieldGenerators" to true, "shieldEmitters" to true,
             ),
             shieldSectors = shields,
+            shields = Shields(shields.values.average(), shields.values.toList()), health = .94,
+            masterMode = MasterMode(if (tick < 20) "NAVIGATION" else if (tick < 40) "SCM" else "STEALTH", spool > 0),
+            quantumTravel = QuantumTravel(quantumState, spool, calibration, LocationName(displayName = "ARC-L1"), eta, distance),
         )
         val weapons = WeaponsFrame(
+            settings = mapOf("gimbalsLocked" to true, "precisionLines" to false, "staggeredFire" to true, "useLagPips" to false, "useSinglePips" to true, "useFadingPips" to false, "magnifiedUi" to true, "fallbackConvergenceDistance" to false),
             presetIndex = 1,
             presetName = "Primary",
             weapons = listOf(Weapon("CF-337_Panther", "Panther repeater S3", true, true, true)),
@@ -136,14 +225,16 @@ class DemoTourGenerator(private val seed: Long = DEFAULT_SEED) {
                 thirst = Gauge(57.0, 100.0), bodyTemperature = Gauge(36.8, 42.0),
                 heartRate = 72.0 + 5.0 * sin(seconds * .9), gravity = 1.0, pressure = 1.0, intoxicationLevel = 0,
             ),
-            ActorState("SEATED", "PILOT", "Pilot seat", "Pilot Seat", null),
+            ActorState("SEATED", "PILOT", "Pilot seat", "Pilot Seat", null,
+                operatorMode = "FLIGHT", location = ActorLocation(listOf(LocationName(displayName = "Stanton"), LocationName(displayName = "Crusader")), LocationName(displayName = "Crusader Security"), false),
+                trackedContract = ActorContract(ContractDetails("Demo delivery", "Covalex", ContractObjective("Deliver the package"), 1, 3, null)), crimeStat = 2, playerName = "Demo Pilot"),
             ActorEnvironment(-12.5, .02 + .006 * sin(seconds), false),
         )
         return Telemetry(
             status = "demo", source = "on-device synthetic demo", context = "ship",
             frames = Frames(VehicleFrame(vehicle), weapons, actor),
             age = mapOf("vehicle" to .05, "weapons" to .05, "actor" to .05),
-            events = listOf(GameEventItem("ACTOR_ENTER_SEAT", seconds)),
+            events = listOf(GameEventItem("ACTOR_ENTER_SEAT", seconds)), channel = ChannelInfo("LIVE", "5.0.205.33738"),
         )
     }
 
@@ -181,6 +272,7 @@ class DemoFeed(
     private val cautionDemo: String? = null,
     private val playback: DemoPlayback = DemoPlayback.LOOP,
     seed: Long = DemoTourGenerator.DEFAULT_SEED,
+    private val liveShot: String? = null,
 ) {
     var onScan: ((ScanPayload) -> Unit)? = null
     var onTelemetry: ((Telemetry) -> Unit)? = null
@@ -200,6 +292,7 @@ class DemoFeed(
     )
     private var tick = 0
     private var running = false
+    private val contractEndsAtUnixMs = System.currentTimeMillis() + 42 * 60 * 1000L
 
     val controls: ControlsCatalogue? = read(ctx, "protocol/controls.json")?.let { Wire.decode(it) }?.let { env ->
         env.groups?.let { ControlsCatalogue(true, it, env.actionmaps) }
@@ -239,13 +332,24 @@ class DemoFeed(
     private fun frame(i: Int): Telemetry {
         val base = when (playback) {
             DemoPlayback.TOUR -> generator.telemetry(i)
-            DemoPlayback.SHOT -> generator.stillTelemetry()
+            DemoPlayback.SHOT -> generator.stillTelemetry(liveShot)
             DemoPlayback.LOOP -> generator.telemetry(fixedProfile, i % DemoTourGenerator.TICKS_PER_SHIP)
         }
-        val forced = cautionDemo?.lowercase()?.takeIf { it == "prox" || it == "misl" } ?: return base
-        val vehicle = base.vehicle ?: return base
+        val relativeContract = withDemoContractEnd(base)
+        val forced = cautionDemo?.lowercase()?.takeIf { it == "prox" || it == "misl" } ?: return relativeContract
+        val vehicle = relativeContract.vehicle ?: return relativeContract
         val ann = vehicle.annunciators.orEmpty().mapValues { "NOMINAL" }.toMutableMap().also { it[forced] = "MAJOR_FLASHING" }
-        return base.copy(frames = base.frames?.copy(vehicle = VehicleFrame(vehicle.copy(annunciators = ann))))
+        return relativeContract.copy(frames = relativeContract.frames?.copy(vehicle = VehicleFrame(vehicle.copy(annunciators = ann))))
+    }
+
+    private fun withDemoContractEnd(telemetry: Telemetry): Telemetry {
+        val frames = telemetry.frames ?: return telemetry
+        val actor = frames.actor ?: return telemetry
+        val state = actor.state ?: return telemetry
+        val contract = state.trackedContract ?: return telemetry
+        val details = contract.details ?: return telemetry
+        val updatedActor = actor.copy(state = state.copy(trackedContract = contract.copy(details = details.copy(endsAtUnixMs = contractEndsAtUnixMs))))
+        return telemetry.copy(frames = frames.copy(actor = updatedActor))
     }
 
     private fun emitScan() {

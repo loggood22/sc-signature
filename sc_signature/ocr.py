@@ -576,6 +576,6 @@ def make_reader(name: str = "auto", tesseract_cmd: Optional[str] = None,
 
 def plausibility(table, max_count: int = 10) -> Callable[[int], bool]:
     """True when `value` is an exact multiple (1..max_count) of any table signature."""
-    # 0.6.0: a group is one-object signature × N, the same 1..max_count as the matcher.
+    # 0.7.0: a group is one-object signature × N, the same 1..max_count as the matcher.
     allowed = {e.base * k for e in table for k in range(1, max_count + 1)}
     return allowed.__contains__

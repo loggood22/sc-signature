@@ -35,10 +35,12 @@ def test_tray_has_settings_help_improve_and_export():
     menu = next(node.value for node in ast.walk(tray_method) if isinstance(node, ast.Return))
     assert isinstance(menu, ast.Call) and isinstance(menu.func, ast.Attribute) and menu.func.attr == "Menu"
     tray_item_keys = _literal(APP, "TRAY_ITEM_KEYS")
-    assert len(tray_item_keys) == len(set(tray_item_keys)) == 7
+    assert len(tray_item_keys) == len(set(tray_item_keys)) == 10
     # owner 25.11: "control from the tablet" is one tap in the tray, as every hint says
-    assert tray_item_keys == ("tablet_link", "control", "overlay", "threat", "settings", "export", "quit")
-    assert len(menu.args) == 7
+    assert tray_item_keys == ("tablet_link", "control", "channel", "overlay", "threat", "settings", "blueprints", "reference", "export",
+                              "quit")
+    # The disabled title precedes ten actionable entries.
+    assert len(menu.args) == 11
 
 
 def test_tray_action_accepts_native_callback_arguments_and_queues_tk_work():
@@ -110,7 +112,7 @@ def test_every_requested_setting_is_reachable_in_settings():
         "tablet_link", "paired_devices", "pairing_code",
         "overlay_enabled", "overlay_opacity", "overlay_position", "overlay_hold",
         "threat_enabled", "threat_levels", "threat_flashing",
-        "game_folder", "telemetry", "screen_area", "recognition_mode", "mode_keys", "hold_on_zoom",
+        "game_folder", "telemetry", "game_channel", "screen_area", "recognition_mode", "mode_keys", "hold_on_zoom",
         "tablet_control", "key_bindings", "language", "diagnostic_usage", "about",
     } <= reachable
 
@@ -155,6 +157,8 @@ def test_settings_lifecycle_and_concept_are_local(tmp_path):
     app.root, app.cfg, app.font_name = root, Config(tmp_path / "config.json"), "Arial"
     app.hub.telemetry_on = False
     app.hub.telemetry.status = "off"
+    app.hub.active_channel = {"channel": "LIVE", "version": "4.10"}
+    app.hub.channels_message.return_value = {"available": [], "active": {}}
     app.hub.devices.all.return_value = []
     app.hub.controller.catalogue.return_value = {"groups": []}
     app.tablet_link_enabled.return_value = False
@@ -387,19 +391,25 @@ def test_tray_control_tick_switches_the_flag_the_tablet_sees_and_settings_follow
     hub = Hub(cfg)
     sent = []
     monkeypatch.setattr(hub, "_publish", sent.append)
+    monkeypatch.setattr(hub, "channels_message", lambda: {
+        "type": "channels", "available": [{"channel": "auto"}], "active": {"channel": "", "version": ""},
+    })
     refreshed, ticks = [], []
     app = SimpleNamespace(hub=hub, cfg=cfg, _set_status=lambda _s: None, _update_tray=lambda: ticks.append(1),
                           _settings=SimpleNamespace(refresh=lambda: refreshed.append(1)), ui_queue=queue.Queue(),
                           _tray_tablet_text=lambda: "", tablet_link_enabled=lambda: False,
-                          toggle_lan=None, toggle_overlay=None, toggle_threat_frame=None, show_settings=None,
+                          toggle_lan=None, toggle_overlay=None, toggle_threat_frame=None, show_settings=None, show_blueprints=None, open_reference=None,
                           save_diagnostics=None, quit=None)
+    app._channel_text = lambda: App._channel_text(app)
+    app._tray_channel_menu = lambda: App._tray_channel_menu(app)
+    app.set_game_channel = lambda channel: App.set_game_channel(app, channel)
     app.toggle_control = lambda: App.toggle_control(app)
     app._pystray = SimpleNamespace(MenuItem=lambda text, action, **kw: SimpleNamespace(text=text, action=action, **kw),
                                    Menu=lambda *items: list(items))
     try:
         i18n.set_language("ru")
         menu = App._tray_menu(app)
-        item = menu[1]
+        item = menu[2]                              # title, tablet link, then channel submenu
         assert item.text(None) == "Разрешить управление с планшета" and item.checked(None) is False
         assert cfg["control"]["allow"] is False
         item.action()                                  # the tray click: queued for the Tk thread
